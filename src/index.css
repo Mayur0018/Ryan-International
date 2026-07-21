@@ -1,23 +1,26 @@
 @import "tailwindcss";
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Barlow+Condensed:wght@500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
 @theme {
-  --color-primary-red: #FF675B;
-  --color-primary-red-dark: #E8524A;
-  --color-dark-bg: #111111;
-  --color-dark-card: #1A1A1A;
-  --color-dark-section: #0D0D0D;
-  --color-mid-gray: #222222;
-  --color-border-dark: #2A2A2A;
-  --color-text-white: #FFFFFF;
-  --color-text-light: #AAAAAA;
-  --color-text-muted: #777777;
-  --color-accent-gold: #F5A623;
-  --color-bg-light: #F5F5F5;
-  --color-bg-white: #FFFFFF;
+  --color-primary-blue: #2563EB;
+  --color-hover-blue: #1D4ED8;
+  --color-light-blue: #DBEAFE;
+  
+  --color-bg-primary: #FFFFFF;
+  --color-bg-secondary: #F8FAFC;
+  --color-bg-section: #F1F5F9;
+  
+  --color-text-primary: #111827;
+  --color-text-secondary: #6B7280;
+  --color-text-muted: #94A3B8;
+
+  --color-border-color: #E5E7EB;
+
+  --color-success: #22C55E;
+  --color-warning: #F59E0B;
+  --color-error: #EF4444;
 }
 
-/* ── Base ── */
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -27,221 +30,107 @@ html, body {
   padding: 0;
   overflow-x: hidden;
   scroll-behavior: smooth;
-}
-
-body {
   font-family: 'Inter', sans-serif;
-  color: #333333;
-  background-color: #FFFFFF;
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-primary);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: 'Barlow Condensed', 'Inter', sans-serif;
-  letter-spacing: 0.01em;
+  color: var(--color-text-primary);
+  font-weight: 600;
+  line-height: 1.2;
 }
 
-/* ── Scrollbar ── */
+p {
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+/* -- Scrollbar -- */
 .hide-scrollbar::-webkit-scrollbar { display: none; }
 .hide-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
 
-/* ── Section tag / badge ── */
-.section-tag {
+/* -- Button styles -- */
+.btn-primary {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #FF675B;
-  background: transparent;
+  justify-content: center;
+  gap: 8px;
+  background: var(--color-primary-blue);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 14px 28px;
+  border-radius: 12px;
   border: none;
-  border-radius: 0;
-  padding: 0 0 8px 0;
-  margin-bottom: 12px;
-  position: relative;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
 }
 
-.section-tag::before {
-  content: '';
-  display: inline-block;
-  width: 20px;
-  height: 2px;
-  background: #FF675B;
-  vertical-align: middle;
+.btn-primary:hover {
+  background: var(--color-hover-blue);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
 }
 
-/* ── Red text highlight ── */
-.text-red-accent {
-  color: #FF675B;
-}
-
-/* ── Gradient overlays ── */
-.overlay-dark {
-  background: linear-gradient(to right, rgba(0,0,0,0.85) 40%, rgba(0,0,0,0.4) 100%);
-}
-
-.overlay-dark-full {
-  background: rgba(0,0,0,0.72);
-}
-
-/* ── Button styles ── */
-.btn-red {
+.btn-secondary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  background: #FF675B;
-  color: #ffffff;
-  font-family: 'Inter', sans-serif;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 0 24px;
-  height: 44px;
-  border: 2px solid #FF675B;
+  background: #ffffff;
+  color: var(--color-text-primary);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 14px 28px;
+  border-radius: 12px;
+  border: 1px solid var(--color-border-color);
   cursor: pointer;
-  transition: all 0.22s ease;
-  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  transition: all 0.3s ease-in-out;
 }
 
-.btn-red:hover {
-  background: #E8524A;
-  border-color: #E8524A;
+.btn-secondary:hover {
+  background: var(--color-bg-secondary);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
 }
 
-.btn-outline-white {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  background: transparent;
-  color: #ffffff;
-  font-family: 'Inter', sans-serif;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 0 24px;
-  height: 44px;
-  border: 2px solid rgba(255,255,255,0.5);
-  cursor: pointer;
-  transition: all 0.22s ease;
+/* -- Input fields -- */
+.form-input {
+  height: 52px;
+  border-radius: 12px;
+  border: 1px solid var(--color-border-color);
+  padding: 0 16px;
+  font-size: 16px;
+  color: var(--color-text-primary);
+  background: #ffffff;
+  transition: all 0.3s ease-in-out;
+  width: 100%;
 }
 
-.btn-outline-white:hover {
-  border-color: #ffffff;
-  background: rgba(255,255,255,0.08);
+.form-input:focus {
+  outline: none;
+  border-color: var(--color-primary-blue);
+  box-shadow: 0 0 0 3px var(--color-light-blue);
 }
 
-/* ── Shadow utilities ── */
-.shadow-dark-card {
-  box-shadow: 0 4px 24px rgba(0,0,0,0.35);
+/* -- Card styling -- */
+.saas-card {
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1px solid var(--color-border-color);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  padding: 24px;
+  transition: all 0.3s ease-in-out;
 }
 
-/* ── Number tag for services ── */
-.service-number {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 64px;
-  font-weight: 800;
-  color: rgba(255,255,255,0.06);
-  line-height: 1;
-  position: absolute;
-  top: 16px;
-  right: 20px;
-  pointer-events: none;
-  user-select: none;
+.saas-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 35px rgba(0,0,0,0.12);
 }
 
-/* ── Fade-in animation ── */
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-fade-in-up {
-  animation: fadeInUp 0.55s ease both;
-}
-
-/* ── Red underline accent ── */
-.heading-underline {
-  position: relative;
-  display: inline-block;
-}
-
-.heading-underline::after {
-  content: '';
-  position: absolute;
-  bottom: -6px;
-  left: 0;
-  width: 50px;
-  height: 3px;
-  background: #FF675B;
-}
-
-/* ── Diagonal clip for hero ── */
-.hero-clip {
-  clip-path: polygon(0 0, 100% 0, 100% 92%, 0 100%);
-}
-
-/* ── Dark section divider ── */
-.section-divider {
-  width: 40px;
-  height: 3px;
-  background: #FF675B;
-  margin: 12px 0 20px 0;
-}
-
-.section-divider-center {
-  width: 40px;
-  height: 3px;
-  background: #FF675B;
-  margin: 12px auto 20px auto;
-}
-
-/* ── Transition smooth ── */
-.transition-smooth {
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-/* ── Industrial card hover ── */
-.industrial-card {
-  transition: all 0.28s ease;
-  border-bottom: 3px solid transparent;
-}
-
-.industrial-card:hover {
-  border-bottom-color: #FF675B;
-  transform: translateY(-4px);
-}
-
-/* ── Red gradient bg ── */
-.bg-red-gradient {
-  background: linear-gradient(135deg, #FF675B 0%, #8B0000 100%);
-}
-
-/* ── Marquee animation ── */
-@keyframes marquee {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
-.marquee-track {
-  animation: marquee 22s linear infinite;
-}
-
-.marquee-track:hover {
-  animation-play-state: paused;
-}

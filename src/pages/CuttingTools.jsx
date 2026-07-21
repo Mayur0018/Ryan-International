@@ -1,8 +1,14 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CheckCircle2, ArrowLeft, Phone, Mail, Globe } from 'lucide-react';
 import Container from '../components/Container/Container';
 import Button from '../components/Button/Button';
+
+import blade1 from '../assets/Cutter Blade/blade-1.png';
+import blade2 from '../assets/Cutter Blade/blade-2.png';
+import blade3 from '../assets/Cutter Blade/blade-3.png';
+import blade4 from '../assets/Cutter Blade/blade-4.png';
+import blade5 from '../assets/Cutter Blade/blade-5.png';
 
 const specs = [
   { label: 'Material', value: 'Premium Diamond Segment' },
@@ -20,13 +26,16 @@ const features = [
 ];
 
 const gallery = [
-  'https://images.unsplash.com/photo-1504148455328-c376907d081c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
-  'https://images.unsplash.com/photo-1572981779307-38b8cabb2407?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
-  'https://images.unsplash.com/photo-1530124566582-a618bc2615dc?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
-  'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+  blade1,
+  blade2,
+  blade3,
+  blade4,
+  blade5,
 ];
 
 const CuttingTools = () => {
+  const [selectedImage, setSelectedImage] = useState(0);
+
   return (
     <div className="bg-white min-h-screen">
 
@@ -82,21 +91,26 @@ const CuttingTools = () => {
             {/* Left: Gallery */}
             <div className="flex flex-col gap-4">
               {/* Main image */}
-              <div className="w-full aspect-[4/3] rounded-[16px] overflow-hidden shadow-[0_8px_30px_rgba(15,23,42,0.1)] border border-[#E6EDF5]">
+              <div className="w-full aspect-[4/3] rounded-[16px] overflow-hidden shadow-[0_8px_30px_rgba(15,23,42,0.1)] border border-[#E6EDF5] bg-[#F7F9FC] flex items-center justify-center p-4">
                 <img
-                  src={gallery[0]}
+                  src={gallery[selectedImage]}
                   alt="Cutting Tools Main"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-contain transition-opacity duration-300"
                 />
               </div>
               {/* Thumbnail grid */}
-              <div className="grid grid-cols-3 gap-3">
-                {gallery.slice(1).map((img, i) => (
+              <div className="grid grid-cols-5 gap-3">
+                {gallery.map((img, i) => (
                   <div
                     key={i}
-                    className="aspect-square rounded-[10px] overflow-hidden border border-[#E6EDF5] hover:border-[#0D3B82]/40 transition-colors cursor-pointer"
+                    onClick={() => setSelectedImage(i)}
+                    className={`aspect-square rounded-[10px] overflow-hidden border bg-[#F7F9FC] transition-all duration-300 cursor-pointer ${
+                      selectedImage === i 
+                        ? 'border-[#0D3B82] ring-2 ring-[#0D3B82]/20 opacity-100' 
+                        : 'border-[#E6EDF5] hover:border-[#0D3B82]/40 opacity-70 hover:opacity-100'
+                    }`}
                   >
-                    <img src={img} alt={`Cutting Tool ${i + 2}`} className="w-full h-full object-cover" />
+                    <img src={img} alt={`Cutting Tool ${i + 1}`} className="w-full h-full object-contain p-2" />
                   </div>
                 ))}
               </div>
@@ -180,7 +194,7 @@ const CuttingTools = () => {
       <div className="bg-[#F7F9FC] border-t border-[#E6EDF5] py-10">
         <Container>
           <h3 className="text-[18px] font-bold text-[#0F172A] mb-6">You may also like</h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-lg">
             <Link
               to="/products/drilling-tools"
               className="group bg-white rounded-[14px] border border-[#E6EDF5] overflow-hidden flex gap-4 items-center p-4 hover:border-[#0D3B82]/30 hover:shadow-md transition-all"
@@ -196,24 +210,6 @@ const CuttingTools = () => {
                 <span className="text-[10px] font-bold uppercase tracking-widest text-[#0D3B82] bg-[#EAF4FF] px-2 py-0.5 rounded-full">Tools</span>
                 <h4 className="text-[15px] font-semibold text-[#0F172A] mt-1">Drilling Tools</h4>
                 <p className="text-[#64748B] text-[12px] font-medium mt-0.5">6.5mm – 75mm & 2" – 8" Corebits</p>
-              </div>
-              <ArrowLeft size={16} className="ml-auto text-[#94A3B8] rotate-180 group-hover:text-[#0D3B82] transition-colors shrink-0" />
-            </Link>
-            <Link
-              to="/"
-              className="group bg-white rounded-[14px] border border-[#E6EDF5] overflow-hidden flex gap-4 items-center p-4 hover:border-[#0D3B82]/30 hover:shadow-md transition-all"
-            >
-              <div className="w-[90px] h-[70px] rounded-[10px] overflow-hidden shrink-0">
-                <img
-                  src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80"
-                  alt="Glass Products"
-                  className="w-full h-full object-cover group-hover:scale-[1.05] transition-transform duration-300"
-                />
-              </div>
-              <div>
-                <span className="text-[10px] font-bold uppercase tracking-widest text-[#0D3B82] bg-[#EAF4FF] px-2 py-0.5 rounded-full">Glass</span>
-                <h4 className="text-[15px] font-semibold text-[#0F172A] mt-1">Premium Glass Products</h4>
-                <p className="text-[#64748B] text-[12px] font-medium mt-0.5">Clear, Frosted, Tinted & more</p>
               </div>
               <ArrowLeft size={16} className="ml-auto text-[#94A3B8] rotate-180 group-hover:text-[#0D3B82] transition-colors shrink-0" />
             </Link>
