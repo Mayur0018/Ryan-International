@@ -44,32 +44,32 @@ const productsList = [
 
 const Products = () => {
   return (
-    <section id="products" className="py-[60px] md:py-[80px] bg-white">
+    <section id="products" className="py-10 sm:py-14 md:py-[70px] bg-white">
       <Container>
         {/* Heading */}
-        <div className="text-center mb-14">
-          <div className="flex items-center justify-center gap-3 mb-4">
-            <div className="w-8 h-[2px] bg-[#FF675B]" />
-            <span className="text-[12px] font-bold text-[#FF675B] uppercase tracking-[0.2em]">
+        <div className="text-center mb-8 sm:mb-12">
+          <div className="flex items-center justify-center gap-3 mb-3">
+            <div className="w-6 h-[2px] bg-[#FF675B]" />
+            <span className="text-[10px] sm:text-[12px] font-bold text-[#FF675B] uppercase tracking-[0.18em]">
               Our Products
             </span>
-            <div className="w-8 h-[2px] bg-[#FF675B]" />
+            <div className="w-6 h-[2px] bg-[#FF675B]" />
           </div>
           <h2
-            className="font-black text-[#111111] leading-tight mb-4"
-            style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 'clamp(28px, 4vw, 44px)', textTransform: 'uppercase' }}
+            className="font-black text-[#111111] leading-tight mb-3"
+            style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 'clamp(22px, 5vw, 44px)', textTransform: 'uppercase' }}
           >
             Premium Glass & Industrial Tools
           </h2>
-          <div className="w-[50px] h-[3px] bg-[#FF675B] mx-auto mb-4" />
-          <p className="text-[#777777] text-[14px] font-medium max-w-lg mx-auto leading-[170%]">
+          <div className="w-[40px] h-[3px] bg-[#FF675B] mx-auto mb-3" />
+          <p className="text-[#777777] text-[13px] font-medium max-w-lg mx-auto leading-[165%]">
             Top-tier imported materials and professional-grade tools to ensure
             your projects meet the highest standards.
           </p>
         </div>
 
         {/* Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5 md:gap-6">
           {productsList.map((product) => (
             <div
               key={product.id}
@@ -77,43 +77,41 @@ const Products = () => {
               style={{ boxShadow: '0 2px 16px rgba(0,0,0,0.06)' }}
             >
               {/* Image */}
-              <div className="relative w-full h-[230px] overflow-hidden">
+              <div className="relative w-full overflow-hidden" style={{ height: 'clamp(170px, 25vw, 230px)' }}>
                 <img
                   src={product.image}
                   alt={product.title}
-                  className="w-full h-full object-cover group-hover:scale-[1.05] transition-transform duration-600"
+                  className="w-full h-full object-cover group-hover:scale-[1.05] transition-transform duration-500"
                 />
-                {/* Dark overlay on hover */}
-                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-all duration-300" />
-                {/* Tag badge */}
-                <span className="absolute top-4 left-0 bg-[#FF675B] text-white text-[10px] font-black uppercase tracking-[0.12em] px-4 py-1.5">
+                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all duration-300" />
+                <span className="absolute top-3 left-0 bg-[#FF675B] text-white text-[9px] sm:text-[10px] font-black uppercase tracking-[0.12em] px-3 py-1">
                   {product.tag}
                 </span>
               </div>
 
               {/* Content */}
-              <div className="p-6 flex flex-col flex-grow bg-white">
+              <div className="p-4 sm:p-5 md:p-6 flex flex-col flex-grow">
                 <h3
-                  className="font-black text-[#111111] mb-4 leading-tight"
-                  style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: '22px', textTransform: 'uppercase' }}
+                  className="font-black text-[#111111] mb-3 leading-tight"
+                  style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 'clamp(17px, 3vw, 22px)', textTransform: 'uppercase' }}
                 >
                   {product.title}
                 </h3>
 
-                <ul className="flex flex-col gap-3 mb-6 flex-grow">
+                <ul className="flex flex-col gap-2 sm:gap-3 mb-4 sm:mb-5 flex-grow">
                   {product.features.map((feat, i) => (
-                    <li key={i} className="flex items-start gap-3 text-[#555555] text-[13px] font-medium">
+                    <li key={i} className="flex items-start gap-2 sm:gap-3 text-[#555555] text-[12px] sm:text-[13px] font-medium">
                       <div className="w-4 h-4 bg-[#FF675B] flex items-center justify-center flex-shrink-0 mt-[2px]">
-                        <CheckCircle2 size={10} className="text-white" strokeWidth={3} />
+                        <CheckCircle2 size={9} className="text-white" strokeWidth={3} />
                       </div>
-                      <span>{feat}</span>
+                      <span className="leading-[160%]">{feat}</span>
                     </li>
                   ))}
                 </ul>
 
                 <Link to={product.link || '/'} className="w-full block mt-auto">
-                  <button className="btn-red w-full justify-center">
-                    View Details <ArrowRight size={14} />
+                  <button className="btn-red w-full justify-center" style={{ fontSize: '11px', height: '38px' }}>
+                    View Details <ArrowRight size={13} />
                   </button>
                 </Link>
               </div>

@@ -1,10 +1,10 @@
 import React from 'react';
 import Container from '../Container/Container';
-import { ArrowRight, Shield } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 const Hero = () => {
   return (
-    <section className="relative w-full overflow-hidden" style={{ minHeight: '88vh' }}>
+    <section className="relative w-full overflow-hidden" style={{ minHeight: 'min(88vh, 700px)' }}>
 
       {/* Background Image */}
       <div className="absolute inset-0 z-0">
@@ -13,61 +13,59 @@ const Hero = () => {
           alt="Industrial Manufacturing"
           className="w-full h-full object-cover object-center"
         />
-        {/* Dark overlay */}
-        <div className="absolute inset-0" style={{ background: 'linear-gradient(105deg, rgba(0,0,0,0.90) 0%, rgba(0,0,0,0.75) 50%, rgba(0,0,0,0.45) 100%)' }} />
-        {/* Red accent line at top */}
+        <div className="absolute inset-0" style={{ background: 'linear-gradient(105deg, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.78) 55%, rgba(0,0,0,0.50) 100%)' }} />
         <div className="absolute top-0 left-0 right-0 h-[4px] bg-[#FF675B]" />
       </div>
 
-      <Container className="relative z-10 w-full flex items-center" style={{ minHeight: '88vh' }}>
-        <div className="w-full max-w-[700px] flex flex-col py-20">
+      <Container className="relative z-10 w-full flex items-center" style={{ minHeight: 'min(88vh, 700px)' }}>
+        <div className="w-full flex flex-col py-14 sm:py-16 md:py-20">
 
           {/* Tag */}
-          <div className="flex items-center gap-3 mb-6">
-            <div className="w-8 h-[2px] bg-[#FF675B]" />
-            <span className="text-[12px] font-bold text-[#FF675B] uppercase tracking-[0.2em]">
+          <div className="flex items-center gap-2 mb-4 sm:mb-6">
+            <div className="w-6 sm:w-8 h-[2px] bg-[#FF675B] flex-shrink-0" />
+            <span className="text-[10px] sm:text-[11px] font-bold text-[#FF675B] uppercase tracking-[0.18em]">
               Welcome to Ryan International
             </span>
           </div>
 
           {/* Headline */}
           <h1
-            className="font-black text-white leading-[1.05] mb-6"
+            className="font-black text-white leading-[1.05] mb-4 sm:mb-6"
             style={{
               fontFamily: "'Barlow Condensed', sans-serif",
-              fontSize: 'clamp(40px, 6vw, 80px)',
+              fontSize: 'clamp(28px, 7vw, 80px)',
               textTransform: 'uppercase',
               letterSpacing: '0.02em',
             }}
           >
             YOUR ONE STOP FOR{' '}
-            <span style={{ color: '#FF675B' }}>
-              PREMIUM GLASS
-            </span>
+            <span style={{ color: '#FF675B' }}>PREMIUM GLASS</span>
             {' '}&{' '}
             <span className="text-white">INDUSTRIAL TOOLS</span>
           </h1>
 
           {/* Sub-copy */}
-          <p className="text-[#AAAAAA] text-[15px] font-medium leading-[180%] mb-10 max-w-[540px]">
+          <p className="text-[#AAAAAA] text-[13px] sm:text-[14px] md:text-[15px] font-medium leading-[175%] mb-7 sm:mb-10 max-w-[540px]">
             Discover our premium range of glass products and industrial tools
             crafted for excellence and durability. Bringing innovation and
             quality to your architecture since 2009.
           </p>
 
           {/* CTA Row */}
-          <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto mb-14">
+          <div className="flex flex-row gap-3 sm:gap-4 mb-10 sm:mb-14">
             <button
-              className="btn-red text-[13px]"
+              className="btn-red text-[11px] sm:text-[13px]"
+              style={{ padding: '0 16px', height: '40px' }}
               onClick={() => {
                 const el = document.getElementById('products');
                 if (el) el.scrollIntoView({ behavior: 'smooth' });
               }}
             >
-              Explore Products <ArrowRight size={16} />
+              Explore Products <ArrowRight size={14} />
             </button>
             <button
-              className="btn-outline-white text-[13px]"
+              className="btn-outline-white text-[11px] sm:text-[13px]"
+              style={{ padding: '0 16px', height: '40px' }}
               onClick={() => {
                 const el = document.getElementById('about');
                 if (el) el.scrollIntoView({ behavior: 'smooth' });
@@ -78,23 +76,23 @@ const Hero = () => {
           </div>
 
           {/* Stats Row */}
-          <div className="flex flex-wrap gap-0 border-t border-white/10 pt-8">
+          <div className="flex flex-row gap-0 border-t border-white/10 pt-6 sm:pt-8">
             {[
-              { value: '15+', label: 'Years Experience' },
-              { value: '500+', label: 'Projects Done' },
+              { value: '15+', label: 'Years Exp.' },
+              { value: '500+', label: 'Projects' },
               { value: '3', label: 'Certifications' },
             ].map((stat, i) => (
               <div
                 key={i}
-                className="flex flex-col pr-8 mr-8 border-r border-white/15 last:border-0 last:mr-0 last:pr-0"
+                className="flex flex-col pr-4 sm:pr-8 mr-4 sm:mr-8 border-r border-white/15 last:border-0 last:mr-0 last:pr-0"
               >
                 <span
-                  className="font-black text-white leading-none mb-1"
-                  style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: '40px', color: '#FF675B' }}
+                  className="font-black leading-none mb-1"
+                  style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 'clamp(24px, 5vw, 40px)', color: '#FF675B' }}
                 >
                   {stat.value}
                 </span>
-                <span className="text-[12px] text-[#AAAAAA] font-medium uppercase tracking-[0.1em]">
+                <span className="text-[9px] sm:text-[11px] text-[#AAAAAA] font-medium uppercase tracking-[0.08em]">
                   {stat.label}
                 </span>
               </div>
@@ -106,7 +104,7 @@ const Hero = () => {
 
       {/* Bottom diagonal slash */}
       <div
-        className="absolute bottom-0 left-0 right-0 h-[60px] bg-white"
+        className="absolute bottom-0 left-0 right-0 h-[40px] sm:h-[60px] bg-white"
         style={{ clipPath: 'polygon(0 100%, 100% 0, 100% 100%)' }}
       />
     </section>

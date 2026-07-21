@@ -6,8 +6,8 @@ const CTA = () => {
   const [email, setEmail] = useState('');
 
   return (
-    <section id="contact" className="relative py-[60px] md:py-[80px] overflow-hidden">
-      {/* Background image with dark overlay */}
+    <section id="contact" className="relative py-10 sm:py-14 md:py-[70px] overflow-hidden">
+      {/* Background */}
       <div className="absolute inset-0 z-0">
         <img
           src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80"
@@ -15,7 +15,6 @@ const CTA = () => {
           className="w-full h-full object-cover object-center"
         />
         <div className="absolute inset-0 bg-[#FF675B]/90" />
-        {/* Diagonal overlay on right side */}
         <div
           className="absolute inset-y-0 right-0 w-1/2 bg-[#111111]/80 hidden lg:block"
           style={{ clipPath: 'polygon(20% 0, 100% 0, 100% 100%, 0% 100%)' }}
@@ -23,45 +22,45 @@ const CTA = () => {
       </div>
 
       <Container className="relative z-10">
-        <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
+        <div className="flex flex-col lg:flex-row items-center gap-8 sm:gap-10 lg:gap-16">
 
           {/* ── Left Text ── */}
           <div className="w-full lg:w-1/2">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-8 h-[2px] bg-white" />
-              <span className="text-[12px] font-bold text-white uppercase tracking-[0.2em]">
+            <div className="flex items-center gap-2 mb-3 sm:mb-4">
+              <div className="w-6 h-[2px] bg-white" />
+              <span className="text-[10px] sm:text-[12px] font-bold text-white uppercase tracking-[0.18em]">
                 Get in Touch
               </span>
             </div>
             <h2
-              className="font-black text-white leading-tight mb-4"
-              style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 'clamp(30px, 5vw, 56px)', textTransform: 'uppercase' }}
+              className="font-black text-white leading-tight mb-3 sm:mb-4"
+              style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 'clamp(26px, 6vw, 56px)', textTransform: 'uppercase' }}
             >
               Ready to Start Your Project?
             </h2>
-            <div className="w-[50px] h-[3px] bg-white mb-6" />
-            <p className="text-white/80 text-[14px] font-medium leading-[170%] max-w-md mb-8">
+            <div className="w-[40px] h-[3px] bg-white mb-4 sm:mb-6" />
+            <p className="text-white/80 text-[12px] sm:text-[14px] font-medium leading-[170%] max-w-md mb-5 sm:mb-8">
               Connect with our experts to discuss your project requirements,
               get a tailored quote, or explore our full range of premium
               glass and industrial tools.
             </p>
-            <div className="flex flex-col gap-4">
+            <div className="flex flex-col gap-3 sm:gap-4">
               <a href="tel:+919510105435" className="flex items-center gap-3 text-white group">
-                <div className="w-10 h-10 bg-white/20 group-hover:bg-white flex items-center justify-center flex-shrink-0 transition-colors">
-                  <Phone size={18} className="text-white group-hover:text-[#FF675B] transition-colors" strokeWidth={2} />
+                <div className="w-9 h-9 sm:w-10 sm:h-10 bg-white/20 group-hover:bg-white flex items-center justify-center flex-shrink-0 transition-colors">
+                  <Phone size={16} className="text-white group-hover:text-[#FF675B] transition-colors" strokeWidth={2} />
                 </div>
                 <div>
-                  <p className="text-[11px] font-bold text-white/60 uppercase tracking-[0.1em]">Call Us</p>
-                  <p className="text-[15px] font-bold text-white">+91 9510105435</p>
+                  <p className="text-[9px] sm:text-[11px] font-bold text-white/60 uppercase tracking-[0.1em]">Call Us</p>
+                  <p className="text-[13px] sm:text-[15px] font-bold text-white">+91 9510105435</p>
                 </div>
               </a>
               <a href="mailto:theryan0007@gmail.com" className="flex items-center gap-3 text-white group">
-                <div className="w-10 h-10 bg-white/20 group-hover:bg-white flex items-center justify-center flex-shrink-0 transition-colors">
-                  <Mail size={18} className="text-white group-hover:text-[#FF675B] transition-colors" strokeWidth={2} />
+                <div className="w-9 h-9 sm:w-10 sm:h-10 bg-white/20 group-hover:bg-white flex items-center justify-center flex-shrink-0 transition-colors">
+                  <Mail size={16} className="text-white group-hover:text-[#FF675B] transition-colors" strokeWidth={2} />
                 </div>
                 <div>
-                  <p className="text-[11px] font-bold text-white/60 uppercase tracking-[0.1em]">Email Us</p>
-                  <p className="text-[15px] font-bold text-white">theryan0007@gmail.com</p>
+                  <p className="text-[9px] sm:text-[11px] font-bold text-white/60 uppercase tracking-[0.1em]">Email Us</p>
+                  <p className="text-[12px] sm:text-[14px] font-bold text-white break-all">theryan0007@gmail.com</p>
                 </div>
               </a>
             </div>
@@ -70,55 +69,50 @@ const CTA = () => {
           {/* ── Right Form ── */}
           <div className="w-full lg:w-1/2">
             <div
-              className="bg-[#111111] p-8 border border-[#2A2A2A] relative"
+              className="bg-[#111111] p-5 sm:p-6 md:p-8 border border-[#2A2A2A] relative"
               style={{ boxShadow: '0 10px 40px rgba(0,0,0,0.5)' }}
             >
-              {/* Red top accent */}
-              <div className="absolute top-0 left-0 right-0 h-[4px] bg-[#FF675B]" />
+              <div className="absolute top-0 left-0 right-0 h-[3px] sm:h-[4px] bg-[#FF675B]" />
 
               <h3
-                className="font-black text-white mb-6"
-                style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: '26px', textTransform: 'uppercase' }}
+                className="font-black text-white mb-4 sm:mb-6"
+                style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 'clamp(20px, 4vw, 26px)', textTransform: 'uppercase' }}
               >
                 Send Enquiry
               </h3>
 
-              <div className="flex flex-col gap-4">
-                {/* Email Row */}
+              <div className="flex flex-col gap-3 sm:gap-4">
                 <div className="flex flex-col sm:flex-row gap-3">
                   <input
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Enter your email address"
-                    className="flex-1 px-4 h-[46px] bg-[#1A1A1A] text-white placeholder:text-[#555555] border border-[#2A2A2A] focus:outline-none focus:border-[#FF675B] text-[13px] font-medium transition-all"
+                    className="flex-1 px-4 h-[42px] sm:h-[46px] bg-[#1A1A1A] text-white placeholder:text-[#555555] border border-[#2A2A2A] focus:outline-none focus:border-[#FF675B] text-[12px] sm:text-[13px] font-medium transition-all"
                   />
-                  <button className="btn-red whitespace-nowrap shrink-0">
-                    Send <ArrowRight size={15} />
+                  <button className="btn-red whitespace-nowrap shrink-0" style={{ fontSize: '11px', height: '42px' }}>
+                    Send <ArrowRight size={13} />
                   </button>
                 </div>
 
-                {/* Divider */}
                 <div className="flex items-center gap-3">
                   <div className="flex-1 h-px bg-[#2A2A2A]" />
-                  <span className="text-[#555555] text-[11px] font-bold uppercase tracking-[0.1em]">or call us directly</span>
+                  <span className="text-[#555555] text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.1em]">or call us</span>
                   <div className="flex-1 h-px bg-[#2A2A2A]" />
                 </div>
 
-                {/* Phone CTA */}
                 <a
                   href="tel:+919510105435"
-                  className="w-full h-[46px] bg-[#1A1A1A] border border-[#2A2A2A] text-white font-bold text-[13px] flex items-center justify-center gap-3 hover:border-[#FF675B] hover:bg-[#FF675B] transition-all uppercase tracking-[0.08em]"
+                  className="w-full h-[42px] sm:h-[46px] bg-[#1A1A1A] border border-[#2A2A2A] text-white font-bold text-[11px] sm:text-[13px] flex items-center justify-center gap-2 sm:gap-3 hover:border-[#FF675B] hover:bg-[#FF675B] transition-all uppercase tracking-[0.08em]"
                 >
-                  <Phone size={16} strokeWidth={2} /> +91 9510105435
+                  <Phone size={14} strokeWidth={2} /> +91 9510105435
                 </a>
 
-                {/* Website link */}
                 <a
                   href="http://www.theryaninternational.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-center text-[#777777] text-[12px] font-medium hover:text-[#FF675B] transition-colors"
+                  className="text-center text-[#777777] text-[11px] sm:text-[12px] font-medium hover:text-[#FF675B] transition-colors"
                 >
                   www.theryaninternational.com
                 </a>
