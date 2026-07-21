@@ -6,59 +6,58 @@ const FeatureStrip = () => {
   const features = [
     {
       id: 1,
-      icon: <Globe size={28} className="text-[#0D3B82]" strokeWidth={1.5} />,
+      icon: <Globe size={26} className="text-white" strokeWidth={1.5} />,
       title: "15+",
       description: "Years Experience"
     },
     {
       id: 2,
-      icon: <Layers size={28} className="text-[#0D3B82]" strokeWidth={1.5} />,
+      icon: <Layers size={26} className="text-white" strokeWidth={1.5} />,
       title: "Premium",
       description: "Imported Products"
     },
     {
       id: 3,
-      icon: <Users size={28} className="text-[#0D3B82]" strokeWidth={1.5} />,
+      icon: <Users size={26} className="text-white" strokeWidth={1.5} />,
       title: "Trusted by",
       description: "Builders & Architects"
     },
     {
       id: 4,
-      icon: <Award size={28} className="text-[#0D3B82]" strokeWidth={1.5} />,
+      icon: <Award size={26} className="text-white" strokeWidth={1.5} />,
       title: "Wholesale",
       description: "Competitive Pricing"
     }
   ];
 
   return (
-    <div className="relative w-full -mt-[44px] z-20 mb-16">
+    <div className="relative w-full z-20 bg-[#111111]" style={{ marginTop: '-1px' }}>
       <Container>
-        <div className="bg-white rounded-[16px] shadow-[0_8px_30px_rgba(15,23,42,0.08)] border border-[#E6EDF5] px-6 py-6 lg:py-8 flex flex-col lg:flex-row items-center justify-between gap-6 lg:gap-0">
+        <div className="grid grid-cols-2 lg:grid-cols-4">
           {features.map((item, index) => (
-            <React.Fragment key={item.id}>
-              <div className="flex items-center justify-center lg:justify-start gap-4 w-full lg:w-auto px-2 lg:px-4 group">
-                <div className="w-14 h-14 flex items-center justify-center rounded-full border-2 border-[#0D3B82] bg-white text-[#0D3B82] group-hover:bg-[#0D3B82] group-hover:text-white transition-colors shrink-0">
-                  {item.icon}
-                </div>
-                <div className="flex flex-col text-left">
-                  <span className="text-[18px] lg:text-[20px] font-bold text-[#0F172A] leading-tight mb-0.5">
-                    {item.title}
-                  </span>
-                  <span className="text-[14px] font-medium text-[#64748B]">
-                    {item.description}
-                  </span>
-                </div>
+            <div
+              key={item.id}
+              className={`flex items-center gap-4 px-6 py-6 lg:py-8 border-r border-[#2A2A2A] last:border-r-0 group hover:bg-[#FF675B] transition-all duration-300 cursor-default
+                ${index % 2 === 0 ? 'border-b lg:border-b-0 border-[#2A2A2A]' : 'border-b lg:border-b-0 border-[#2A2A2A]'}
+              `}
+            >
+              <div className="w-12 h-12 flex items-center justify-center bg-[#FF675B] group-hover:bg-white/20 transition-colors duration-300 flex-shrink-0"
+                style={{ clipPath: 'polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px))' }}
+              >
+                {item.icon}
               </div>
-              
-              {/* Divider - Hidden on mobile, visible on lg screens */}
-              {index < features.length - 1 && (
-                <div className="hidden lg:block w-px h-[50px] bg-[#E6EDF5]" />
-              )}
-              {/* Horizontal Divider - Visible on mobile, hidden on lg screens */}
-              {index < features.length - 1 && (
-                <div className="block lg:hidden w-full h-px bg-[#E6EDF5]" />
-              )}
-            </React.Fragment>
+              <div className="flex flex-col">
+                <span
+                  className="font-black text-white leading-none mb-1"
+                  style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: '22px' }}
+                >
+                  {item.title}
+                </span>
+                <span className="text-[12px] font-medium text-[#AAAAAA] group-hover:text-white/80 transition-colors uppercase tracking-[0.08em]">
+                  {item.description}
+                </span>
+              </div>
+            </div>
           ))}
         </div>
       </Container>

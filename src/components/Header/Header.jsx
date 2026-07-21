@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Menu, X, Phone, Mail, ChevronRight } from 'lucide-react';
+import { Menu, X, Phone, Mail, ChevronRight, ChevronDown } from 'lucide-react';
 import Container from '../Container/Container';
-import Button from '../Button/Button';
 
 const Header = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -30,45 +29,74 @@ const Header = () => {
 
   return (
     <>
+      {/* ── Top Bar ── */}
+      <div className="hidden lg:flex bg-[#111111] border-b border-[#2A2A2A] h-[38px] items-center">
+        <Container className="w-full flex justify-between items-center">
+          <div className="flex items-center gap-6">
+            <a href="tel:+918799600155" className="flex items-center gap-2 text-[12px] text-[#AAAAAA] hover:text-[#FF675B] transition-colors font-medium">
+              <Phone size={12} className="text-[#FF675B]" strokeWidth={2.5} />
+              +91 8799600155
+            </a>
+            <a href="mailto:theryan0007@gmail.com" className="flex items-center gap-2 text-[12px] text-[#AAAAAA] hover:text-[#FF675B] transition-colors font-medium">
+              <Mail size={12} className="text-[#FF675B]" strokeWidth={2.5} />
+              theryan0007@gmail.com
+            </a>
+          </div>
+          <div className="text-[12px] text-[#AAAAAA] font-medium">
+            Premium Glass & Industrial Tools Since 2009
+          </div>
+        </Container>
+      </div>
+
+      {/* ── Main Header ── */}
       <header
-        className={`sticky top-0 z-50 bg-white h-[64px] flex items-center transition-all duration-300 ${
-          isScrolled ? 'shadow-header' : 'border-b border-[#E6EDF5]'
+        className={`sticky top-0 z-50 transition-all duration-300 ${
+          isScrolled
+            ? 'bg-[#0D0D0D]/97 backdrop-blur-md shadow-[0_2px_20px_rgba(0,0,0,0.5)]'
+            : 'bg-[#0D0D0D]'
         }`}
+        style={{ height: '68px', display: 'flex', alignItems: 'center' }}
       >
         <Container className="w-full flex justify-between items-center">
 
           {/* ── Logo ── */}
-          <Link to="/" className="flex items-center gap-2 shrink-0">
-            <span className="text-[10px] font-black tracking-[0.18em] text-white bg-gradient-to-br from-[#0D3B82] to-[#2F80ED] rounded-[6px] px-[7px] py-[4px] leading-tight">
-              RI
-            </span>
-            <span className="text-[18px] md:text-[20px] font-bold text-[#0D3B82] tracking-tight leading-none">
-              RYAN<span className="text-[#0F172A] font-medium"> INTERNATIONAL</span>
-            </span>
+          <Link to="/" className="flex items-center gap-3 shrink-0">
+            <div className="w-10 h-10 bg-[#FF675B] flex items-center justify-center flex-shrink-0"
+              style={{ clipPath: 'polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px))' }}
+            >
+              <span className="text-[11px] font-black text-white tracking-wider">RI</span>
+            </div>
+            <div className="flex flex-col leading-none">
+              <span className="text-[18px] font-black text-white tracking-[0.08em] leading-tight" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>
+                RYAN <span className="text-[#FF675B]">INTERNATIONAL</span>
+              </span>
+              <span className="text-[9px] text-[#777777] font-medium tracking-[0.2em] uppercase">Glass & Industrial Tools</span>
+            </div>
           </Link>
 
           {/* ── Desktop Navigation ── */}
-          <nav className="hidden lg:flex items-center gap-7">
+          <nav className="hidden lg:flex items-center gap-1">
             {navLinks.map((link, index) => (
               link.children ? (
                 <div key={index} className="relative group">
                   <a
                     href={link.path}
-                    className="relative text-[14px] font-medium text-[#64748B] hover:text-[#0D3B82] transition-colors duration-200 flex items-center gap-1"
+                    className="flex items-center gap-1 px-4 py-2 text-[13px] font-semibold text-[#AAAAAA] hover:text-white hover:bg-[#1A1A1A] transition-all duration-200 uppercase tracking-[0.08em]"
                   >
                     {link.name}
-                    <ChevronRight size={13} className="rotate-90 transition-transform duration-200 group-hover:rotate-[270deg]" />
-                    <span className="absolute -bottom-1 left-0 w-0 h-[2px] bg-gradient-to-r from-[#0D3B82] to-[#2F80ED] rounded-full transition-all duration-300 group-hover:w-full" />
+                    <ChevronDown size={12} className="transition-transform duration-200 group-hover:rotate-180" />
                   </a>
                   {/* Dropdown */}
-                  <div className="absolute top-full left-0 mt-3 w-[180px] bg-white rounded-[12px] shadow-[0_8px_30px_rgba(15,23,42,0.12)] border border-[#E6EDF5] overflow-hidden opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 translate-y-1 group-hover:translate-y-0 z-50">
+                  <div className="absolute top-full left-0 mt-0 w-[190px] bg-[#1A1A1A] border border-[#2A2A2A] overflow-hidden opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 translate-y-2 group-hover:translate-y-0 z-50 shadow-[0_8px_30px_rgba(0,0,0,0.5)]">
+                    {/* Red top border */}
+                    <div className="h-[3px] bg-[#FF675B] w-full" />
                     {link.children.map((child, ci) => (
                       <a
                         key={ci}
                         href={child.path}
-                        className="flex items-center gap-2 px-4 py-3 text-[13px] font-medium text-[#64748B] hover:text-[#0D3B82] hover:bg-[#F7F9FC] transition-colors border-b border-[#F1F5F9] last:border-0"
+                        className="flex items-center gap-2 px-4 py-3 text-[12px] font-semibold text-[#AAAAAA] hover:text-white hover:bg-[#FF675B] transition-all border-b border-[#2A2A2A] last:border-0 uppercase tracking-[0.06em] group/item"
                       >
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#0D3B82]/40 shrink-0" />
+                        <ChevronRight size={12} className="opacity-0 group-hover/item:opacity-100 transition-opacity" />
                         {child.name}
                       </a>
                     ))}
@@ -78,39 +106,46 @@ const Header = () => {
                 <a
                   key={index}
                   href={link.path}
-                  className="relative text-[14px] font-medium text-[#64748B] hover:text-[#0D3B82] transition-colors duration-200 group"
+                  className="relative px-4 py-2 text-[13px] font-semibold text-[#AAAAAA] hover:text-white hover:bg-[#1A1A1A] transition-all duration-200 uppercase tracking-[0.08em] group"
                 >
                   {link.name}
-                  <span className="absolute -bottom-1 left-0 w-0 h-[2px] bg-gradient-to-r from-[#0D3B82] to-[#2F80ED] rounded-full transition-all duration-300 group-hover:w-full" />
+                  <span className="absolute bottom-0 left-4 right-4 h-[2px] bg-[#FF675B] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
                 </a>
               )
             ))}
           </nav>
 
-          {/* ── Desktop Right Actions ── */}
-          <div className="hidden xl:flex items-center gap-5">
-            <div className="flex flex-col gap-[3px] text-[12px] text-[#64748B] border-r border-[#E6EDF5] pr-5">
-              <a href="tel:+918799600155" className="flex items-center gap-2 hover:text-[#0D3B82] transition-colors font-medium">
-                <Phone size={13} className="text-[#0D3B82]" strokeWidth={2.5} />
-                +91 8799600155
-              </a>
-              <a href="mailto:theryan0007@gmail.com" className="flex items-center gap-2 hover:text-[#0D3B82] transition-colors font-medium">
-                <Mail size={13} className="text-[#0D3B82]" strokeWidth={2.5} />
-                theryan0007@gmail.com
-              </a>
-            </div>
-            <Button variant="primary" showArrow>Enquiry Now</Button>
+          {/* ── Desktop CTA ── */}
+          <div className="hidden xl:flex items-center gap-3">
+            <a
+              href="tel:+918799600155"
+              className="flex items-center gap-2 text-[13px] font-semibold text-[#AAAAAA] hover:text-white transition-colors"
+            >
+              <div className="w-8 h-8 bg-[#FF675B] flex items-center justify-center flex-shrink-0">
+                <Phone size={14} className="text-white" strokeWidth={2.5} />
+              </div>
+              +91 8799600155
+            </a>
+            <button
+              className="btn-red ml-2"
+              onClick={() => {
+                const el = document.getElementById('contact');
+                if (el) el.scrollIntoView({ behavior: 'smooth' });
+              }}
+            >
+              Enquiry Now
+            </button>
           </div>
 
           {/* ── Mobile Hamburger ── */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-label="Toggle menu"
-            className="lg:hidden flex items-center justify-center w-10 h-10 rounded-[10px] text-[#0F172A] hover:bg-[#F7F9FC] transition-colors focus:outline-none"
+            className="lg:hidden flex items-center justify-center w-10 h-10 text-white hover:bg-[#FF675B] transition-colors"
           >
             {isMobileMenuOpen
-              ? <X size={24} strokeWidth={2} />
-              : <Menu size={24} strokeWidth={2} />
+              ? <X size={22} strokeWidth={2} />
+              : <Menu size={22} strokeWidth={2} />
             }
           </button>
 
@@ -123,34 +158,34 @@ const Header = () => {
           className="fixed inset-0 z-40 lg:hidden"
           onClick={() => setIsMobileMenuOpen(false)}
         >
-          {/* Backdrop */}
-          <div className="absolute inset-0 bg-[#0F172A]/40 backdrop-blur-[2px]" />
+          <div className="absolute inset-0 bg-black/60 backdrop-blur-[2px]" />
 
-          {/* Drawer */}
           <div
-            className="absolute top-[64px] left-0 right-0 bg-white shadow-[0_8px_40px_rgba(15,23,42,0.12)] flex flex-col"
+            className="absolute top-[68px] left-0 right-0 bg-[#0D0D0D] border-t border-[#2A2A2A] flex flex-col max-h-[calc(100vh-68px)] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
+            {/* Red line at top */}
+            <div className="h-[3px] bg-[#FF675B] w-full" />
+
             <nav className="flex flex-col">
               {navLinks.map((link, index) => (
                 <React.Fragment key={index}>
                   <a
                     href={link.path}
-                    className="flex items-center justify-between px-5 py-3.5 text-[14px] font-semibold text-[#0F172A] border-b border-[#F1F5F9] hover:bg-[#F7F9FC] hover:text-[#0D3B82] transition-colors"
+                    className="flex items-center justify-between px-5 py-4 text-[13px] font-bold text-[#AAAAAA] border-b border-[#1A1A1A] hover:bg-[#1A1A1A] hover:text-white transition-colors uppercase tracking-[0.1em]"
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
                     {link.name}
-                    <ChevronRight size={16} className="text-[#94A3B8]" />
+                    <ChevronRight size={15} className="text-[#FF675B]" />
                   </a>
-                  {/* Mobile sub-items for Products */}
                   {link.children && link.children.map((child, ci) => (
                     <a
                       key={ci}
                       href={child.path}
-                      className="flex items-center gap-3 pl-10 pr-5 py-3 text-[13px] font-medium text-[#64748B] border-b border-[#F1F5F9] hover:bg-[#F7F9FC] hover:text-[#0D3B82] transition-colors"
+                      className="flex items-center gap-3 pl-10 pr-5 py-3.5 text-[12px] font-semibold text-[#777777] border-b border-[#1A1A1A] hover:bg-[#FF675B]/10 hover:text-white transition-colors uppercase tracking-[0.08em]"
                       onClick={() => setIsMobileMenuOpen(false)}
                     >
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#0D3B82]/40 shrink-0" />
+                      <span className="w-1 h-1 rounded-full bg-[#FF675B] shrink-0" />
                       {child.name}
                     </a>
                   ))}
@@ -158,21 +193,20 @@ const Header = () => {
               ))}
             </nav>
 
-            {/* Mobile Contact + CTA */}
-            <div className="px-5 py-5 bg-[#F7F9FC] flex flex-col gap-3">
-              <a href="tel:+918799600155" className="flex items-center gap-3 text-[14px] font-medium text-[#64748B]">
-                <span className="w-8 h-8 rounded-full bg-[#EAF4FF] flex items-center justify-center shrink-0">
-                  <Phone size={15} className="text-[#0D3B82]" strokeWidth={2.5} />
+            <div className="px-5 py-5 bg-[#111111] flex flex-col gap-3">
+              <a href="tel:+918799600155" className="flex items-center gap-3 text-[13px] font-medium text-[#AAAAAA]">
+                <span className="w-8 h-8 bg-[#FF675B] flex items-center justify-center shrink-0">
+                  <Phone size={15} className="text-white" strokeWidth={2.5} />
                 </span>
                 +91 8799600155
               </a>
-              <a href="mailto:theryan0007@gmail.com" className="flex items-center gap-3 text-[14px] font-medium text-[#64748B]">
-                <span className="w-8 h-8 rounded-full bg-[#EAF4FF] flex items-center justify-center shrink-0">
-                  <Mail size={15} className="text-[#0D3B82]" strokeWidth={2.5} />
+              <a href="mailto:theryan0007@gmail.com" className="flex items-center gap-3 text-[13px] font-medium text-[#AAAAAA]">
+                <span className="w-8 h-8 bg-[#FF675B] flex items-center justify-center shrink-0">
+                  <Mail size={15} className="text-white" strokeWidth={2.5} />
                 </span>
                 theryan0007@gmail.com
               </a>
-              <Button variant="primary" showArrow className="w-full mt-2">Enquiry Now</Button>
+              <button className="btn-red w-full mt-1 justify-center">Enquiry Now</button>
             </div>
           </div>
         </div>

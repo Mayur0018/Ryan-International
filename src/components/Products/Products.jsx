@@ -1,8 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import Container from '../Container/Container';
-import Button from '../Button/Button';
-import { CheckCircle2 } from 'lucide-react';
+import { CheckCircle2, ArrowRight } from 'lucide-react';
 
 const productsList = [
   {
@@ -45,15 +44,25 @@ const productsList = [
 
 const Products = () => {
   return (
-    <section id="products" className="py-[40px] md:py-[50px] bg-white">
+    <section id="products" className="py-[60px] md:py-[80px] bg-white">
       <Container>
         {/* Heading */}
-        <div className="text-center mb-12">
-          <span className="section-tag mx-auto">Our Products</span>
-          <h2 className="text-[20px] md:text-[24px] font-bold text-[#0F172A] mb-4 leading-tight">
-            Premium Glass &amp; Industrial Tools
+        <div className="text-center mb-14">
+          <div className="flex items-center justify-center gap-3 mb-4">
+            <div className="w-8 h-[2px] bg-[#FF675B]" />
+            <span className="text-[12px] font-bold text-[#FF675B] uppercase tracking-[0.2em]">
+              Our Products
+            </span>
+            <div className="w-8 h-[2px] bg-[#FF675B]" />
+          </div>
+          <h2
+            className="font-black text-[#111111] leading-tight mb-4"
+            style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 'clamp(28px, 4vw, 44px)', textTransform: 'uppercase' }}
+          >
+            Premium Glass & Industrial Tools
           </h2>
-          <p className="text-[#64748B] text-[14px] font-medium max-w-xl mx-auto leading-[165%]">
+          <div className="w-[50px] h-[3px] bg-[#FF675B] mx-auto mb-4" />
+          <p className="text-[#777777] text-[14px] font-medium max-w-lg mx-auto leading-[170%]">
             Top-tier imported materials and professional-grade tools to ensure
             your projects meet the highest standards.
           </p>
@@ -64,38 +73,48 @@ const Products = () => {
           {productsList.map((product) => (
             <div
               key={product.id}
-              className="group bg-white rounded-[20px] shadow-card border border-[#E6EDF5] overflow-hidden flex flex-col hover:-translate-y-1 hover:shadow-premium transition-all duration-300"
+              className="group bg-white overflow-hidden flex flex-col industrial-card border border-[#EEEEEE]"
+              style={{ boxShadow: '0 2px 16px rgba(0,0,0,0.06)' }}
             >
               {/* Image */}
-              <div className="relative w-full h-[220px] md:h-[240px] overflow-hidden">
+              <div className="relative w-full h-[230px] overflow-hidden">
                 <img
                   src={product.image}
                   alt={product.title}
-                  className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500"
+                  className="w-full h-full object-cover group-hover:scale-[1.05] transition-transform duration-600"
                 />
+                {/* Dark overlay on hover */}
+                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-all duration-300" />
                 {/* Tag badge */}
-                <span className="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-[#0D3B82] text-[11px] font-bold uppercase tracking-widest px-3 py-1 rounded-full border border-[#C3DEFF]">
+                <span className="absolute top-4 left-0 bg-[#FF675B] text-white text-[10px] font-black uppercase tracking-[0.12em] px-4 py-1.5">
                   {product.tag}
                 </span>
               </div>
 
               {/* Content */}
-              <div className="p-5 md:p-6 flex flex-col flex-grow">
-                <h3 className="text-[18px] font-semibold text-[#0F172A] mb-4">{product.title}</h3>
+              <div className="p-6 flex flex-col flex-grow bg-white">
+                <h3
+                  className="font-black text-[#111111] mb-4 leading-tight"
+                  style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: '22px', textTransform: 'uppercase' }}
+                >
+                  {product.title}
+                </h3>
 
                 <ul className="flex flex-col gap-3 mb-6 flex-grow">
                   {product.features.map((feat, i) => (
-                    <li key={i} className="flex items-start gap-3 text-[#64748B] text-[14px] font-medium">
-                      <CheckCircle2 size={17} className="text-[#16A34A] shrink-0 mt-[2px]" strokeWidth={2.5} />
+                    <li key={i} className="flex items-start gap-3 text-[#555555] text-[13px] font-medium">
+                      <div className="w-4 h-4 bg-[#FF675B] flex items-center justify-center flex-shrink-0 mt-[2px]">
+                        <CheckCircle2 size={10} className="text-white" strokeWidth={3} />
+                      </div>
                       <span>{feat}</span>
                     </li>
                   ))}
                 </ul>
 
-                <Link to={product.link || '/'} className="w-full block">
-                  <Button variant="secondary" className="w-full text-[13px] h-[40px]">
-                    View Details
-                  </Button>
+                <Link to={product.link || '/'} className="w-full block mt-auto">
+                  <button className="btn-red w-full justify-center">
+                    View Details <ArrowRight size={14} />
+                  </button>
                 </Link>
               </div>
             </div>

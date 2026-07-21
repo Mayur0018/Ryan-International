@@ -1,18 +1,20 @@
 @import "tailwindcss";
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Barlow+Condensed:wght@500;600;700;800&display=swap');
 
 @theme {
-  --color-primary-blue: #0D3B82;
-  --color-dark-navy: #102A43;
-  --color-royal-blue: #1F5FAF;
-  --color-accent-blue: #2F80ED;
-  --color-light-blue: #EAF4FF;
-  --color-bg-primary: #FFFFFF;
-  --color-bg-secondary: #F7F9FC;
-  --color-border-light: #E6EDF5;
-  --color-heading: #0F172A;
-  --color-body: #64748B;
-  --color-success: #16A34A;
+  --color-primary-red: #FF675B;
+  --color-primary-red-dark: #E8524A;
+  --color-dark-bg: #111111;
+  --color-dark-card: #1A1A1A;
+  --color-dark-section: #0D0D0D;
+  --color-mid-gray: #222222;
+  --color-border-dark: #2A2A2A;
+  --color-text-white: #FFFFFF;
+  --color-text-light: #AAAAAA;
+  --color-text-muted: #777777;
+  --color-accent-gold: #F5A623;
+  --color-bg-light: #F5F5F5;
+  --color-bg-white: #FFFFFF;
 }
 
 /* ── Base ── */
@@ -28,16 +30,17 @@ html, body {
 }
 
 body {
-  font-family: 'Poppins', sans-serif;
-  color: #64748B;
+  font-family: 'Inter', sans-serif;
+  color: #333333;
   background-color: #FFFFFF;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: 'Poppins', sans-serif;
-  color: #0F172A;
+  font-family: 'Barlow Condensed', 'Inter', sans-serif;
+  color: #111111;
+  letter-spacing: 0.01em;
 }
 
 /* ── Scrollbar ── */
@@ -47,59 +50,121 @@ h1, h2, h3, h4, h5, h6 {
   scrollbar-width: none;
 }
 
-/* ── Shadow utilities ── */
-.shadow-premium {
-  box-shadow: 0px 4px 24px rgba(13, 59, 130, 0.08);
-}
-
-.shadow-card {
-  box-shadow: 0px 2px 12px rgba(15, 23, 42, 0.06), 0px 8px 32px rgba(13, 59, 130, 0.07);
-}
-
-.shadow-header {
-  box-shadow: 0px 1px 0px #E6EDF5, 0px 4px 16px rgba(13, 59, 130, 0.04);
-}
-
-/* ── Section label tag ── */
+/* ── Section tag / badge ── */
 .section-tag {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #2F80ED;
-  background: #EAF4FF;
-  border: 1px solid #C3DEFF;
-  border-radius: 100px;
-  padding: 4px 14px;
-  margin-bottom: 16px;
+  color: #FF675B;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0 0 8px 0;
+  margin-bottom: 12px;
+  position: relative;
 }
 
-/* ── Gradient text ── */
-.text-gradient {
-  background: linear-gradient(135deg, #0D3B82 0%, #2F80ED 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+.section-tag::before {
+  content: '';
+  display: inline-block;
+  width: 20px;
+  height: 2px;
+  background: #FF675B;
+  vertical-align: middle;
 }
 
-/* ── Button hover glow ── */
-.btn-glow:hover {
-  box-shadow: 0 0 0 4px rgba(47, 128, 237, 0.18);
+/* ── Red text highlight ── */
+.text-red-accent {
+  color: #FF675B;
 }
 
-/* ── Smooth transitions ── */
-.transition-smooth {
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+/* ── Gradient overlays ── */
+.overlay-dark {
+  background: linear-gradient(to right, rgba(0,0,0,0.85) 40%, rgba(0,0,0,0.4) 100%);
+}
+
+.overlay-dark-full {
+  background: rgba(0,0,0,0.72);
+}
+
+/* ── Button styles ── */
+.btn-red {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #FF675B;
+  color: #ffffff;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0 24px;
+  height: 44px;
+  border: 2px solid #FF675B;
+  cursor: pointer;
+  transition: all 0.22s ease;
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+}
+
+.btn-red:hover {
+  background: #E8524A;
+  border-color: #E8524A;
+}
+
+.btn-outline-white {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: transparent;
+  color: #ffffff;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0 24px;
+  height: 44px;
+  border: 2px solid rgba(255,255,255,0.5);
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.btn-outline-white:hover {
+  border-color: #ffffff;
+  background: rgba(255,255,255,0.08);
+}
+
+/* ── Shadow utilities ── */
+.shadow-dark-card {
+  box-shadow: 0 4px 24px rgba(0,0,0,0.35);
+}
+
+/* ── Number tag for services ── */
+.service-number {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 64px;
+  font-weight: 800;
+  color: rgba(255,255,255,0.06);
+  line-height: 1;
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  pointer-events: none;
+  user-select: none;
 }
 
 /* ── Fade-in animation ── */
 @keyframes fadeInUp {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(24px);
   }
   to {
     opacity: 1;
@@ -108,5 +173,76 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .animate-fade-in-up {
-  animation: fadeInUp 0.5s ease both;
+  animation: fadeInUp 0.55s ease both;
+}
+
+/* ── Red underline accent ── */
+.heading-underline {
+  position: relative;
+  display: inline-block;
+}
+
+.heading-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 50px;
+  height: 3px;
+  background: #FF675B;
+}
+
+/* ── Diagonal clip for hero ── */
+.hero-clip {
+  clip-path: polygon(0 0, 100% 0, 100% 92%, 0 100%);
+}
+
+/* ── Dark section divider ── */
+.section-divider {
+  width: 40px;
+  height: 3px;
+  background: #FF675B;
+  margin: 12px 0 20px 0;
+}
+
+.section-divider-center {
+  width: 40px;
+  height: 3px;
+  background: #FF675B;
+  margin: 12px auto 20px auto;
+}
+
+/* ── Transition smooth ── */
+.transition-smooth {
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Industrial card hover ── */
+.industrial-card {
+  transition: all 0.28s ease;
+  border-bottom: 3px solid transparent;
+}
+
+.industrial-card:hover {
+  border-bottom-color: #FF675B;
+  transform: translateY(-4px);
+}
+
+/* ── Red gradient bg ── */
+.bg-red-gradient {
+  background: linear-gradient(135deg, #FF675B 0%, #8B0000 100%);
+}
+
+/* ── Marquee animation ── */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  animation: marquee 22s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
 }

@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { Phone, Mail, ChevronRight } from "lucide-react";
+import { Phone, Mail, ChevronRight, MapPin } from "lucide-react";
 import Container from "../Container/Container";
 
 /* ── Custom SVG brand icons ── */
@@ -65,157 +65,180 @@ const Footer = () => {
   ];
 
   const socials = [
-    { icon: <LinkedInIcon size={18} />, href: "#", label: "LinkedIn" },
-    { icon: <FacebookIcon size={18} />, href: "#", label: "Facebook" },
-    { icon: <WhatsAppIcon size={18} />, href: "#", label: "WhatsApp" },
+    { icon: <LinkedInIcon size={16} />, href: "#", label: "LinkedIn" },
+    { icon: <FacebookIcon size={16} />, href: "#", label: "Facebook" },
+    { icon: <WhatsAppIcon size={16} />, href: "#", label: "WhatsApp" },
   ];
 
   return (
-    <footer className="bg-[#102A43] pt-[50px] pb-8">
-      <Container>
-        {/* ── Top Grid ── */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
-          {/* Brand block */}
-          <div className="sm:col-span-2 lg:col-span-1">
-            <Link
-              to="/"
-              className="block text-[18px] font-bold text-white mb-4 tracking-wide"
-            >
-              RYAN INTERNATIONAL
-            </Link>
-            <p className="text-white/60 text-[13px] font-medium leading-[165%] mb-6">
-              Transforming spaces with premium quality architectural glass and
-              industrial tools since 2009.
-            </p>
-            {/* Social icons */}
-            <div className="flex gap-3">
-              {socials.map(({ icon, href, label }) => (
-                <a
-                  key={label}
-                  href={href}
-                  aria-label={label}
-                  className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-[#2F80ED] transition-colors"
+    <footer>
+      {/* ── Main Footer ── */}
+      <div className="bg-[#0D0D0D] pt-[56px] pb-10 border-t border-[#FF675B]" style={{ borderTopWidth: '4px' }}>
+        <Container>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+            {/* Brand block */}
+            <div className="sm:col-span-2 lg:col-span-1">
+              {/* Logo */}
+              <div className="flex items-center gap-3 mb-5">
+                <div
+                  className="w-10 h-10 bg-[#FF675B] flex items-center justify-center flex-shrink-0"
+                  style={{ clipPath: 'polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px))' }}
                 >
-                  {icon}
-                </a>
-              ))}
+                  <span className="text-[11px] font-black text-white tracking-wider">RI</span>
+                </div>
+                <div className="flex flex-col leading-none">
+                  <span
+                    className="font-black text-white tracking-[0.08em] leading-tight"
+                    style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: '18px' }}
+                  >
+                    RYAN <span className="text-[#FF675B]">INTERNATIONAL</span>
+                  </span>
+                  <span className="text-[9px] text-[#555555] font-medium tracking-[0.2em] uppercase">Glass & Industrial Tools</span>
+                </div>
+              </div>
+
+              <p className="text-[#777777] text-[13px] font-medium leading-[170%] mb-6">
+                Transforming spaces with premium quality architectural glass and
+                industrial tools since 2009.
+              </p>
+
+              {/* Social icons */}
+              <div className="flex gap-2">
+                {socials.map(({ icon, href, label }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    aria-label={label}
+                    className="w-9 h-9 bg-[#1A1A1A] border border-[#2A2A2A] flex items-center justify-center text-[#777777] hover:bg-[#FF675B] hover:text-white hover:border-[#FF675B] transition-all"
+                  >
+                    {icon}
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            {/* Quick Links */}
+            <div>
+              <h4
+                className="font-black text-white text-[14px] uppercase tracking-[0.15em] mb-5 pb-3 border-b border-[#1A1A1A] relative"
+                style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
+              >
+                Quick Links
+                <span className="absolute bottom-0 left-0 w-[30px] h-[2px] bg-[#FF675B]" />
+              </h4>
+              <ul className="flex flex-col gap-3">
+                {quickLinks.map(({ label, href }) => (
+                  <li key={label}>
+                    <a
+                      href={href}
+                      className="flex items-center gap-2 text-[#777777] text-[13px] font-medium hover:text-[#FF675B] transition-colors group"
+                    >
+                      <ChevronRight
+                        size={13}
+                        className="text-[#FF675B] group-hover:translate-x-1 transition-transform"
+                      />
+                      {label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Products */}
+            <div>
+              <h4
+                className="font-black text-white text-[14px] uppercase tracking-[0.15em] mb-5 pb-3 border-b border-[#1A1A1A] relative"
+                style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
+              >
+                Products
+                <span className="absolute bottom-0 left-0 w-[30px] h-[2px] bg-[#FF675B]" />
+              </h4>
+              <ul className="flex flex-col gap-3">
+                {productLinks.map(({ label, href }) => (
+                  <li key={label}>
+                    <a
+                      href={href}
+                      className="flex items-center gap-2 text-[#777777] text-[13px] font-medium hover:text-[#FF675B] transition-colors group"
+                    >
+                      <ChevronRight
+                        size={13}
+                        className="text-[#FF675B] group-hover:translate-x-1 transition-transform"
+                      />
+                      {label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Contact info */}
+            <div id="contact-footer">
+              <h4
+                className="font-black text-white text-[14px] uppercase tracking-[0.15em] mb-5 pb-3 border-b border-[#1A1A1A] relative"
+                style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
+              >
+                Contact
+                <span className="absolute bottom-0 left-0 w-[30px] h-[2px] bg-[#FF675B]" />
+              </h4>
+              <ul className="flex flex-col gap-4">
+                <li>
+                  <a
+                    href="tel:+918799600155"
+                    className="flex items-center gap-3 text-[#777777] text-[13px] font-medium hover:text-[#FF675B] transition-colors group"
+                  >
+                    <div className="w-8 h-8 bg-[#1A1A1A] border border-[#2A2A2A] group-hover:bg-[#FF675B] group-hover:border-[#FF675B] flex items-center justify-center flex-shrink-0 transition-all">
+                      <Phone size={14} className="text-[#FF675B] group-hover:text-white transition-colors" strokeWidth={2} />
+                    </div>
+                    +91 8799600155
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="mailto:theryan0007@gmail.com"
+                    className="flex items-start gap-3 text-[#777777] text-[13px] font-medium hover:text-[#FF675B] transition-colors break-all group"
+                  >
+                    <div className="w-8 h-8 bg-[#1A1A1A] border border-[#2A2A2A] group-hover:bg-[#FF675B] group-hover:border-[#FF675B] flex items-center justify-center flex-shrink-0 transition-all mt-[1px]">
+                      <Mail size={14} className="text-[#FF675B] group-hover:text-white transition-colors" strokeWidth={2} />
+                    </div>
+                    theryan0007@gmail.com
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="http://www.theryaninternational.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#777777] text-[13px] font-medium leading-[160%] hover:text-[#FF675B] transition-colors"
+                  >
+                    www.theryaninternational.com
+                  </a>
+                </li>
+              </ul>
             </div>
           </div>
 
-          {/* Quick Links */}
-          <div>
-            <h4 className="!text-white font-semibold text-[14px] uppercase tracking-widest mb-5">
-              Quick Links
-            </h4>
-            <ul className="flex flex-col gap-3">
-              {quickLinks.map(({ label, href }) => (
-                <li key={label}>
-                  <a
-                    href={href}
-                    className="flex items-center gap-2 text-white/60 text-[13px] font-medium hover:text-white transition-colors group"
-                  >
-                    <ChevronRight
-                      size={13}
-                      className="text-[#2F80ED] opacity-0 group-hover:opacity-100 transition-opacity -ml-1"
-                    />
-                    {label}
-                  </a>
-                </li>
-              ))}
-            </ul>
+          {/* ── Bottom bar ── */}
+          <div className="border-t border-[#1A1A1A] pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-center sm:text-left">
+            <p className="text-[#555555] text-[12px] font-medium">
+              © {new Date().getFullYear()} <span className="text-[#FF675B]">Ryan International</span>. All rights reserved.
+            </p>
+            <div className="flex gap-6">
+              <a
+                href="#"
+                className="text-[#555555] text-[12px] font-medium hover:text-[#FF675B] transition-colors"
+              >
+                Privacy Policy
+              </a>
+              <a
+                href="#"
+                className="text-[#555555] text-[12px] font-medium hover:text-[#FF675B] transition-colors"
+              >
+                Terms of Service
+              </a>
+            </div>
           </div>
-
-          {/* Products */}
-          <div>
-            <h4 className="!text-white font-semibold text-[14px] uppercase tracking-widest mb-5">
-              Products
-            </h4>
-            <ul className="flex flex-col gap-3">
-              {productLinks.map(({ label, href }) => (
-                <li key={label}>
-                  <a
-                    href={href}
-                    className="flex items-center gap-2 text-white/60 text-[13px] font-medium hover:text-white transition-colors group"
-                  >
-                    <ChevronRight
-                      size={13}
-                      className="text-[#2F80ED] opacity-0 group-hover:opacity-100 transition-opacity -ml-1"
-                    />
-                    {label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Contact info */}
-          <div id="contact">
-            <h4 className="!text-white font-semibold text-[14px] uppercase tracking-widest mb-5">
-              Contact
-            </h4>
-            <ul className="flex flex-col gap-4">
-              <li>
-                <a
-                  href="tel:+918799600155"
-                  className="flex items-center gap-3 text-white/60 text-[13px] font-medium hover:text-white transition-colors"
-                >
-                  <Phone
-                    size={15}
-                    className="text-[#2F80ED] shrink-0"
-                    strokeWidth={2}
-                  />
-                  +91 8799600155
-                </a>
-              </li>
-              <li>
-                <a
-                  href="mailto:theryan0007@gmail.com"
-                  className="flex items-start gap-3 text-white/60 text-[13px] font-medium hover:text-white transition-colors break-all"
-                >
-                  <Mail
-                    size={15}
-                    className="text-[#2F80ED] shrink-0 mt-[2px]"
-                    strokeWidth={2}
-                  />
-                  theryan0007@gmail.com
-                </a>
-              </li>
-              <li>
-                <a
-                  href="http://www.theryaninternational.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-white/60 text-[13px] font-medium leading-[160%] hover:text-white transition-colors"
-                >
-                  www.theryaninternational.com
-                </a>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        {/* ── Bottom bar ── */}
-        <div className="border-t border-white/10 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-center sm:text-left">
-          <p className="text-white/40 text-[12px] font-medium">
-            © {new Date().getFullYear()} Ryan International. All rights
-            reserved.
-          </p>
-          <div className="flex gap-6">
-            <a
-              href="#"
-              className="text-white/40 text-[12px] font-medium hover:text-white/70 transition-colors"
-            >
-              Privacy Policy
-            </a>
-            <a
-              href="#"
-              className="text-white/40 text-[12px] font-medium hover:text-white/70 transition-colors"
-            >
-              Terms of Service
-            </a>
-          </div>
-        </div>
-      </Container>
+        </Container>
+      </div>
     </footer>
   );
 };

@@ -1,67 +1,114 @@
 import React from 'react';
 import Container from '../Container/Container';
-import Button from '../Button/Button';
-import { Shield, Award, Globe } from 'lucide-react';
-
-const stats = [
-  { value: '15+', label: 'Years Experience' },
-  { value: '500+', label: 'Projects Done' },
-  { value: '3',   label: 'Certifications' },
-];
+import { ArrowRight, Shield } from 'lucide-react';
 
 const Hero = () => {
   return (
-    <section className="relative w-full min-h-[680px] md:min-h-[780px] bg-white overflow-hidden flex items-center">
+    <section className="relative w-full overflow-hidden" style={{ minHeight: '88vh' }}>
 
-      {/* Background Image with Gradient Overlay */}
+      {/* Background Image */}
       <div className="absolute inset-0 z-0">
         <img
-          src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80"
-          alt="Modern Glass Building"
+          src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80"
+          alt="Industrial Manufacturing"
           className="w-full h-full object-cover object-center"
         />
-        {/* Left-to-Right fade for desktop / Top-to-Bottom for mobile */}
-        <div className="absolute inset-0 bg-gradient-to-b from-white/98 via-white/90 to-white/60 md:bg-gradient-to-r md:from-white/98 md:via-white/88 md:to-white/20" />
-        {/* Subtle blue tint on far right for depth */}
-        <div className="absolute inset-0 bg-gradient-to-l from-[#0D3B82]/10 to-transparent" />
+        {/* Dark overlay */}
+        <div className="absolute inset-0" style={{ background: 'linear-gradient(105deg, rgba(0,0,0,0.90) 0%, rgba(0,0,0,0.75) 50%, rgba(0,0,0,0.45) 100%)' }} />
+        {/* Red accent line at top */}
+        <div className="absolute top-0 left-0 right-0 h-[4px] bg-[#FF675B]" />
       </div>
 
-      <Container className="relative z-10 w-full py-10 md:py-16">
-        <div className="w-full md:w-[58%] lg:w-[52%] flex flex-col">
+      <Container className="relative z-10 w-full flex items-center" style={{ minHeight: '88vh' }}>
+        <div className="w-full max-w-[700px] flex flex-col py-20">
 
           {/* Tag */}
-          <span className="section-tag w-fit">
-            <Shield size={11} />
-            Welcome to Ryan International
-          </span>
+          <div className="flex items-center gap-3 mb-6">
+            <div className="w-8 h-[2px] bg-[#FF675B]" />
+            <span className="text-[12px] font-bold text-[#FF675B] uppercase tracking-[0.2em]">
+              Welcome to Ryan International
+            </span>
+          </div>
 
           {/* Headline */}
-          <h1 className="text-[28px] md:text-[36px] lg:text-[42px] font-bold font-['Poppins'] text-[#0F172A] leading-[1.2] mb-5">
-            Transforming Spaces with{' '}
-            <span className="text-gradient">Premium Glass</span>{' '}
-            &amp; Industrial Tools
+          <h1
+            className="font-black text-white leading-[1.05] mb-6"
+            style={{
+              fontFamily: "'Barlow Condensed', sans-serif",
+              fontSize: 'clamp(40px, 6vw, 80px)',
+              textTransform: 'uppercase',
+              letterSpacing: '0.02em',
+            }}
+          >
+            YOUR ONE STOP FOR{' '}
+            <span style={{ color: '#FF675B' }}>
+              PREMIUM GLASS
+            </span>
+            {' '}&{' '}
+            <span className="text-white">INDUSTRIAL TOOLS</span>
           </h1>
 
           {/* Sub-copy */}
-          <p className="text-[#64748B] text-[14px] font-medium leading-[170%] mb-8 max-w-[480px]">
+          <p className="text-[#AAAAAA] text-[15px] font-medium leading-[180%] mb-10 max-w-[540px]">
             Discover our premium range of glass products and industrial tools
-            crafted for excellence and durability. We bring innovation to your architecture.
+            crafted for excellence and durability. Bringing innovation and
+            quality to your architecture since 2009.
           </p>
 
           {/* CTA Row */}
-          <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto mb-10">
-            <Button variant="primary" showArrow className="w-full sm:w-auto">
-              Explore Products
-            </Button>
-            <Button variant="secondary" className="w-full sm:w-auto">
+          <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto mb-14">
+            <button
+              className="btn-red text-[13px]"
+              onClick={() => {
+                const el = document.getElementById('products');
+                if (el) el.scrollIntoView({ behavior: 'smooth' });
+              }}
+            >
+              Explore Products <ArrowRight size={16} />
+            </button>
+            <button
+              className="btn-outline-white text-[13px]"
+              onClick={() => {
+                const el = document.getElementById('about');
+                if (el) el.scrollIntoView({ behavior: 'smooth' });
+              }}
+            >
               About Us
-            </Button>
+            </button>
           </div>
 
-
+          {/* Stats Row */}
+          <div className="flex flex-wrap gap-0 border-t border-white/10 pt-8">
+            {[
+              { value: '15+', label: 'Years Experience' },
+              { value: '500+', label: 'Projects Done' },
+              { value: '3', label: 'Certifications' },
+            ].map((stat, i) => (
+              <div
+                key={i}
+                className="flex flex-col pr-8 mr-8 border-r border-white/15 last:border-0 last:mr-0 last:pr-0"
+              >
+                <span
+                  className="font-black text-white leading-none mb-1"
+                  style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: '40px', color: '#FF675B' }}
+                >
+                  {stat.value}
+                </span>
+                <span className="text-[12px] text-[#AAAAAA] font-medium uppercase tracking-[0.1em]">
+                  {stat.label}
+                </span>
+              </div>
+            ))}
+          </div>
 
         </div>
       </Container>
+
+      {/* Bottom diagonal slash */}
+      <div
+        className="absolute bottom-0 left-0 right-0 h-[60px] bg-white"
+        style={{ clipPath: 'polygon(0 100%, 100% 0, 100% 100%)' }}
+      />
     </section>
   );
 };

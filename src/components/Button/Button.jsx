@@ -2,12 +2,20 @@ import React from 'react';
 import { ArrowRight } from 'lucide-react';
 
 const Button = ({ children, variant = 'primary', className = '', showArrow = false, ...props }) => {
-  const base = 'inline-flex items-center justify-center font-semibold rounded-[10px] transition-all duration-200 text-[13px] px-5 h-[40px] gap-2 cursor-pointer select-none btn-glow';
+  const base = 'inline-flex items-center justify-center font-bold cursor-pointer select-none transition-all duration-220 text-[13px] uppercase tracking-[0.08em] gap-2';
 
   const variants = {
-    primary: 'bg-gradient-to-r from-[#0D3B82] to-[#2F80ED] text-white hover:opacity-90 active:scale-[0.98] shadow-[0_2px_12px_rgba(13,59,130,0.28)]',
-    secondary: 'bg-white text-[#0D3B82] border-2 border-[#0D3B82] hover:bg-[#EAF4FF] active:scale-[0.98]',
-    white: 'bg-white text-[#0D3B82] hover:bg-[#F7F9FC] active:scale-[0.98] shadow-card',
+    primary: 'btn-red',
+    secondary: [
+      'bg-transparent text-[#111111] border-2 border-[#111111]',
+      'hover:bg-[#111111] hover:text-white active:scale-[0.98]',
+      'px-6 h-[44px]',
+    ].join(' '),
+    white: [
+      'bg-white text-[#FF675B] border-2 border-white',
+      'hover:bg-[#FF675B] hover:text-white hover:border-[#FF675B] active:scale-[0.98]',
+      'px-6 h-[44px]',
+    ].join(' '),
   };
 
   return (
@@ -16,7 +24,7 @@ const Button = ({ children, variant = 'primary', className = '', showArrow = fal
       {...props}
     >
       {children}
-      {showArrow && variant === 'primary' && <ArrowRight size={16} strokeWidth={2.5} />}
+      {showArrow && variant === 'primary' && <ArrowRight size={15} strokeWidth={2.5} />}
     </button>
   );
 };
