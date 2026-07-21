@@ -3,6 +3,15 @@ import { Link } from "react-router-dom";
 import { Phone, Mail, ChevronRight, MapPin } from "lucide-react";
 import Container from "../Container/Container";
 
+/* ── Instagram SVG icon ── */
+const InstagramIcon = ({ size = 20 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+  </svg>
+);
+
 /* ── Custom SVG brand icons ── */
 const LinkedInIcon = ({ size = 20 }) => (
   <svg
@@ -65,9 +74,9 @@ const Footer = () => {
   ];
 
   const socials = [
-    { icon: <LinkedInIcon size={16} />, href: "#", label: "LinkedIn" },
-    { icon: <FacebookIcon size={16} />, href: "#", label: "Facebook" },
-    { icon: <WhatsAppIcon size={16} />, href: "#", label: "WhatsApp" },
+    { icon: <InstagramIcon size={16} />, href: "https://www.instagram.com/ryan0007_r/", label: "Instagram" },
+    { icon: <FacebookIcon size={16} />, href: "https://www.facebook.com/profile.php?id=61585877746223", label: "Facebook" },
+    { icon: <WhatsAppIcon size={16} />, href: "https://wa.me/919510105435", label: "WhatsApp" },
   ];
 
   return (
@@ -183,13 +192,13 @@ const Footer = () => {
               <ul className="flex flex-col gap-4">
                 <li>
                   <a
-                    href="tel:+918799600155"
+                    href="tel:+919510105435"
                     className="flex items-center gap-3 text-[#777777] text-[13px] font-medium hover:text-[#FF675B] transition-colors group"
                   >
                     <div className="w-8 h-8 bg-[#1A1A1A] border border-[#2A2A2A] group-hover:bg-[#FF675B] group-hover:border-[#FF675B] flex items-center justify-center flex-shrink-0 transition-all">
                       <Phone size={14} className="text-[#FF675B] group-hover:text-white transition-colors" strokeWidth={2} />
                     </div>
-                    +91 8799600155
+                    +91 9510105435
                   </a>
                 </li>
                 <li>
@@ -204,14 +213,19 @@ const Footer = () => {
                   </a>
                 </li>
                 <li>
-                  <a
-                    href="http://www.theryaninternational.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-[#777777] text-[13px] font-medium leading-[160%] hover:text-[#FF675B] transition-colors"
-                  >
-                    www.theryaninternational.com
-                  </a>
+                  <div className="flex items-start gap-3 text-[#777777] text-[13px] font-medium group">
+                    <div className="w-8 h-8 bg-[#1A1A1A] border border-[#2A2A2A] flex items-center justify-center flex-shrink-0 mt-[1px]">
+                      <MapPin size={14} className="text-[#FF675B]" strokeWidth={2} />
+                    </div>
+                    <a
+                      href="https://www.google.com/maps/place/PNTC/@23.0094163,72.5204003,17z"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-[#FF675B] transition-colors leading-[160%]"
+                    >
+                      C-1009 PNTC, Times of India Press Road,<br />Prahladnagar, Ahmedabad,<br />Gujarat - 380051
+                    </a>
+                  </div>
                 </li>
               </ul>
             </div>

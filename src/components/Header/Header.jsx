@@ -33,9 +33,9 @@ const Header = () => {
       <div className="hidden lg:flex bg-[#111111] border-b border-[#2A2A2A] h-[38px] items-center">
         <Container className="w-full flex justify-between items-center">
           <div className="flex items-center gap-6">
-            <a href="tel:+918799600155" className="flex items-center gap-2 text-[12px] text-[#AAAAAA] hover:text-[#FF675B] transition-colors font-medium">
+            <a href="tel:+919510105435" className="flex items-center gap-2 text-[12px] text-[#AAAAAA] hover:text-[#FF675B] transition-colors font-medium">
               <Phone size={12} className="text-[#FF675B]" strokeWidth={2.5} />
-              +91 8799600155
+              +91 9510105435
             </a>
             <a href="mailto:theryan0007@gmail.com" className="flex items-center gap-2 text-[12px] text-[#AAAAAA] hover:text-[#FF675B] transition-colors font-medium">
               <Mail size={12} className="text-[#FF675B]" strokeWidth={2.5} />
@@ -118,13 +118,13 @@ const Header = () => {
           {/* ── Desktop CTA ── */}
           <div className="hidden xl:flex items-center gap-3">
             <a
-              href="tel:+918799600155"
+              href="tel:+919510105435"
               className="flex items-center gap-2 text-[13px] font-semibold text-[#AAAAAA] hover:text-white transition-colors"
             >
               <div className="w-8 h-8 bg-[#FF675B] flex items-center justify-center flex-shrink-0">
                 <Phone size={14} className="text-white" strokeWidth={2.5} />
               </div>
-              +91 8799600155
+              +91 9510105435
             </a>
             <button
               className="btn-red ml-2"
@@ -194,7 +194,7 @@ const Header = () => {
             </nav>
 
             <div className="px-5 py-5 bg-[#111111] flex flex-col gap-3">
-              <a href="tel:+918799600155" className="flex items-center gap-3 text-[13px] font-medium text-[#AAAAAA]">
+              <a href="tel:+919510105435" className="flex items-center gap-3 text-[13px] font-medium text-[#AAAAAA]">
                 <span className="w-8 h-8 bg-[#FF675B] flex items-center justify-center shrink-0">
                   <Phone size={15} className="text-white" strokeWidth={2.5} />
                 </span>

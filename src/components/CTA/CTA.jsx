@@ -46,13 +46,13 @@ const CTA = () => {
               glass and industrial tools.
             </p>
             <div className="flex flex-col gap-4">
-              <a href="tel:+918799600155" className="flex items-center gap-3 text-white group">
+              <a href="tel:+919510105435" className="flex items-center gap-3 text-white group">
                 <div className="w-10 h-10 bg-white/20 group-hover:bg-white flex items-center justify-center flex-shrink-0 transition-colors">
                   <Phone size={18} className="text-white group-hover:text-[#FF675B] transition-colors" strokeWidth={2} />
                 </div>
                 <div>
                   <p className="text-[11px] font-bold text-white/60 uppercase tracking-[0.1em]">Call Us</p>
-                  <p className="text-[15px] font-bold text-white">+91 8799600155</p>
+                  <p className="text-[15px] font-bold text-white">+91 9510105435</p>
                 </div>
               </a>
               <a href="mailto:theryan0007@gmail.com" className="flex items-center gap-3 text-white group">
@@ -107,10 +107,10 @@ const CTA = () => {
 
                 {/* Phone CTA */}
                 <a
-                  href="tel:+918799600155"
+                  href="tel:+919510105435"
                   className="w-full h-[46px] bg-[#1A1A1A] border border-[#2A2A2A] text-white font-bold text-[13px] flex items-center justify-center gap-3 hover:border-[#FF675B] hover:bg-[#FF675B] transition-all uppercase tracking-[0.08em]"
                 >
-                  <Phone size={16} strokeWidth={2} /> +91 8799600155
+                  <Phone size={16} strokeWidth={2} /> +91 9510105435
                 </a>
 
                 {/* Website link */}
