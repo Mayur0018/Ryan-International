@@ -9,25 +9,25 @@ const FeatureStrip = () => {
       id: 1, 
       icon: <ShieldCheck size={28} className="text-white" strokeWidth={1.5} />, 
       title: "Premium Quality", 
-      description: "High-grade materials for long-lasting performance." 
+      description: "Imported high-grade glass from trusted global manufacturers." 
     },
     { 
       id: 2, 
       icon: <Target size={28} className="text-white" strokeWidth={1.5} />, 
-      title: "Precision Engineered", 
-      description: "Advanced technology for accurate results." 
+      title: "Wide Range", 
+      description: "Clear float, patterned, painted, and decorative glass in multiple thicknesses and finishes." 
     },
     { 
       id: 3, 
       icon: <Globe size={28} className="text-white" strokeWidth={1.5} />, 
-      title: "Trusted Worldwide", 
-      description: "Delivering excellence across the globe." 
+      title: "Wholesale Pricing", 
+      description: "Competitive rates for bulk buyers and distributors." 
     },
     { 
       id: 4, 
       icon: <Headphones size={28} className="text-white" strokeWidth={1.5} />, 
-      title: "Expert Support", 
-      description: "We are here to help you at every step." 
+      title: "Customer Support", 
+      description: "Assistance with product selection and bulk order management." 
     },
   ];
 

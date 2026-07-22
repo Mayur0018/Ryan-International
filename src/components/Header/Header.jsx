@@ -91,12 +91,12 @@ const Header = () => {
           {/* â”€â”€ Desktop CTA â”€â”€ */}
           <div className="hidden xl:flex items-center">
             <a
-              href="tel:+919510105435"
+              href="tel:+918799600155"
               className="btn-primary flex items-center gap-2"
               style={{ padding: "10px 20px", borderRadius: "4px" }}
             >
               <Phone size={14} strokeWidth={2.5} />
-              +91 9510105435
+              +91 8799600155
             </a>
           </div>
 
@@ -173,11 +173,11 @@ const Header = () => {
 
             <div className="p-6 bg-[#F8FAFC] flex flex-col gap-4 mt-2 border-t border-[rgba(0,0,0,0.05)]">
               <a
-                href="tel:+919510105435"
+                href="tel:+918799600155"
                 className="btn-primary w-full justify-center text-[14px]"
               >
                 <Phone size={16} strokeWidth={2} />
-                +91 9510105435
+                +91 8799600155
               </a>
             </div>
           </motion.div>

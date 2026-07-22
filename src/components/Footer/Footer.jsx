@@ -77,7 +77,7 @@ const Footer = () => {
   const socials = [
     { icon: <InstagramIcon size={16} />, href: "https://www.instagram.com/ryan0007_r/", label: "Instagram" },
     { icon: <FacebookIcon size={16} />, href: "https://www.facebook.com/profile.php?id=61585877746223", label: "Facebook" },
-    { icon: <WhatsAppIcon size={16} />, href: "https://wa.me/919510105435", label: "WhatsApp" },
+    { icon: <WhatsAppIcon size={16} />, href: "https://wa.me/918799600155", label: "WhatsApp" },
   ];
 
   return (
@@ -173,13 +173,13 @@ const Footer = () => {
               <ul className="flex flex-col gap-4">
                 <li>
                   <a
-                    href="tel:+919510105435"
+                    href="tel:+918799600155"
                     className="flex items-center gap-3 text-[#94A3B8] text-[13px] font-medium hover:text-white transition-colors group"
                   >
                     <div className="w-8 h-8 bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.05)] rounded flex items-center justify-center flex-shrink-0 group-hover:bg-[#1E5C96] group-hover:border-[#1E5C96] transition-all duration-300">
                       <Phone size={14} className="text-[#1E5C96] group-hover:text-white transition-colors" />
                     </div>
-                    +91 9510105435
+                    +91 8799600155
                   </a>
                 </li>
                 <li>

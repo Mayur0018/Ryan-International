@@ -41,13 +41,13 @@ const CTA = () => {
             </p>
             
             <div className="flex flex-col gap-6">
-              <a href="tel:+919510105435" className="flex items-center gap-4 group w-fit">
+              <a href="tel:+918799600155" className="flex items-center gap-4 group w-fit">
                 <div className="w-12 h-12 bg-[#F1F5F9] border border-[rgba(0,0,0,0.05)] rounded-full group-hover:bg-[#1E5C96] flex items-center justify-center flex-shrink-0 transition-all duration-300">
                   <Phone size={18} className="text-[#1E5C96] group-hover:text-white transition-colors" strokeWidth={2.5} />
                 </div>
                 <div>
                   <p className="text-[11px] font-bold text-[#94A3B8] uppercase tracking-[0.15em] mb-1">Call Us</p>
-                  <p className="text-[15px] font-bold text-[#0F172A] group-hover:text-[#1E5C96] transition-colors">+91 9510105435</p>
+                  <p className="text-[15px] font-bold text-[#0F172A] group-hover:text-[#1E5C96] transition-colors">+91 8799600155</p>
                 </div>
               </a>
               <a href="mailto:theryan0007@gmail.com" className="flex items-center gap-4 group w-fit">
@@ -102,10 +102,10 @@ const CTA = () => {
                 </div>
 
                 <a
-                  href="tel:+919510105435"
+                  href="tel:+918799600155"
                   className="w-full h-[52px] bg-white border border-[rgba(0,0,0,0.1)] text-[#0F172A] font-bold text-[14px] flex items-center justify-center gap-3 hover:border-[#1E5C96] hover:bg-[#F8FAFC] transition-all uppercase tracking-[0.1em] rounded shadow-sm"
                 >
-                  <Phone size={16} strokeWidth={2.5} className="text-[#1E5C96]" /> +91 9510105435
+                  <Phone size={16} strokeWidth={2.5} className="text-[#1E5C96]" /> +91 8799600155
                 </a>
 
                 <a

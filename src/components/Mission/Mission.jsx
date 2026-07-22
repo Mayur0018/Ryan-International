@@ -7,12 +7,12 @@ const Mission = () => {
     {
       icon: <Target size={20} className="text-white" strokeWidth={2} />,
       title: 'Our Mission',
-      body: 'We aim to empower builders, architects, and retailers with innovative materials that enhance modern living spaces. Committed to reliability, transparency, and excellence in every transaction.',
+      body: 'we aim to empower builders, architects, and retailers with innovative materials that enhance modern living spaces. We are committed to reliability, transparency, and excellence in every transaction.',
     },
     {
       icon: <Compass size={20} className="text-white" strokeWidth={2} />,
-      title: 'Our Vision',
-      body: 'To be the industry leader recognized for excellence, innovation, and sustainable practices in the global glass and industrial tools market.',
+      title: 'Good Quality',
+      body: 'We source glass and drilling cutting tools from trusted global manufacturers to ensure clarity, strength, and durability. We take pride in offering glass products that meet the highest international standards of clarity, strength, and durability Whether for residential interiors or large-scale commercial projects, our products deliver unmatched performance and aesthetic appeal.',
     },
   ];
 

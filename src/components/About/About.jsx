@@ -35,11 +35,8 @@ const About = () => {
           <span className="text-[#38BDF8]">Cut and Connection</span>
         </h2>
         
-        <p className="text-[#94A3B8] text-[15px] md:text-[16px] leading-[1.7] mb-10 max-w-[500px]">
-          Ryan International is a trusted name in the field of cutting, 
-          drilling and railing solutions. We combine advanced 
-          technology with strict quality standards to deliver 
-          products that exceed expectations.
+        <p className="text-[#94A3B8] text-[14px] md:text-[15px] leading-[1.7] mb-10 max-w-[500px]">
+          We import premium-quality glass products ans Drilling cutting tools directly from trusted manufacturers and supply them at wholesale prices. Our collection includes clear float glass, patterned glass, painted glass, and decorative glass in various thicknesses and finishes. Designed for modern architecture and interiors, our products are ideal for windows, doors, partitions, kitchens, and furniture applications. By combining superior quality with competitive pricing,
         </p>
 
         <button className="flex items-center gap-3 bg-white text-[#04203B] font-bold text-[13px] uppercase tracking-wider py-4 px-8 rounded-md w-fit hover:bg-[#F8FAFC] hover:shadow-lg transition-all">
