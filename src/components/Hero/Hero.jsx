@@ -1,112 +1,115 @@
 import React from 'react';
 import Container from '../Container/Container';
 import { ArrowRight } from 'lucide-react';
+import { motion } from 'framer-motion';
 
 const Hero = () => {
   return (
-    <section className="relative w-full overflow-hidden" style={{ minHeight: 'min(88vh, 700px)' }}>
+    <section className="relative w-full overflow-hidden bg-white" style={{ minHeight: 'min(85vh, 650px)' }}>
 
-      {/* Background Image */}
-      <div className="absolute inset-0 z-0">
-        <img
-          src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80"
-          alt="Industrial Manufacturing"
-          className="w-full h-full object-cover object-center"
-        />
-        <div className="absolute inset-0" style={{ background: 'linear-gradient(105deg, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.78) 55%, rgba(0,0,0,0.50) 100%)' }} />
-        <div className="absolute top-0 left-0 right-0 h-[4px] bg-[#1B84C6]" />
-      </div>
+      {/* â”€â”€ Background Shapes â”€â”€ */}
+      {/* Sweeping blue background on the right/bottom */}
+      <div 
+        className="absolute bottom-0 right-0 w-[100%] md:w-[60%] h-[45%] md:h-full bg-gradient-to-br from-[#1E5C96] to-[#04203B] z-0"
+        style={{ 
+          clipPath: 'polygon(0 100%, 30% 0, 100% 0, 100% 100%)',
+          borderTopLeftRadius: '100px' 
+        }} 
+      />
+      
+      {/* Light blue accent shape */}
+      <div 
+        className="absolute bottom-0 right-0 w-[100%] md:w-[62%] h-[47%] md:h-[102%] bg-[#38BDF8] z-0 opacity-20"
+        style={{ clipPath: 'polygon(0 100%, 30% 0, 100% 0, 100% 100%)' }} 
+      />
 
-      <Container className="relative z-10 w-full flex items-center" style={{ minHeight: 'min(88vh, 700px)' }}>
-        <div className="w-full flex flex-col py-14 sm:py-16 md:py-20">
-
+      <Container className="relative z-10 w-full h-full flex flex-col md:flex-row items-center py-6 md:py-0" style={{ minHeight: 'min(85vh, 650px)' }}>
+        
+        {/* ——— Text Content (Left) ——— */}
+        <motion.div 
+          initial="hidden"
+          animate="visible"
+          variants={{
+            hidden: { opacity: 0 },
+            visible: {
+              opacity: 1,
+              transition: { staggerChildren: 0.15, delayChildren: 0.1 }
+            }
+          }}
+          className="w-full md:w-1/2 flex flex-col pr-0 md:pr-10 pt-2 md:pt-0 z-10"
+        >
           {/* Tag */}
-          <div className="flex items-center gap-2 mb-4 sm:mb-6">
-            <div className="w-6 sm:w-8 h-[2px] bg-[#1B84C6] flex-shrink-0" />
-            <span className="text-[10px] sm:text-[11px] font-bold text-[#1B84C6] uppercase tracking-[0.18em]">
+          <motion.div variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } } }} className="flex items-center gap-3 mb-6">
+            <span className="text-[12px] font-bold text-[#1E5C96] uppercase tracking-[0.15em]">
               Welcome to Ryan International
             </span>
-          </div>
+          </motion.div>
 
           {/* Headline */}
-          <h1
-            className="font-black text-white leading-[1.05] mb-4 sm:mb-6"
+          <motion.h1
+            variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } } }}
+            className="font-bold text-[#0F172A] leading-[1.05] mb-6 text-[28px] sm:text-[36px] md:text-[44px] lg:text-[48px] xl:text-[52px]"
             style={{
-              fontFamily: "'Plus Jakarta Sans', sans-serif",
-              fontSize: 'clamp(28px, 7vw, 80px)',
+              letterSpacing: '-0.02em',
               textTransform: 'uppercase',
-              letterSpacing: '0.02em',
             }}
           >
             YOUR ONE STOP FOR{' '}
-            <span style={{ color: '#1A84B8' }}>PREMIUM GLASS</span>
+            <span className="text-[#1E5C96]">PREMIUM GLASS</span>
             {' '}&{' '}
-            <span className="text-white">INDUSTRIAL TOOLS</span>
-          </h1>
+            <span>INDUSTRIAL TOOLS</span>
+          </motion.h1>
+          
+          {/* Decorative underline */}
+          <motion.div variants={{ hidden: { opacity: 0, width: 0 }, visible: { opacity: 1, width: 64, transition: { duration: 0.6, ease: "easeOut" } } }} className="h-1 bg-[#04203B] mb-6" />
 
           {/* Sub-copy */}
-          <p className="text-[#5E6E82] text-[13px] sm:text-[14px] md:text-[15px] font-medium leading-[175%] mb-7 sm:mb-10 max-w-[540px]">
+          <motion.p variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } } }} className="text-[#475569] text-[15px] md:text-[16px] font-medium leading-[1.6] mb-10 max-w-[480px]">
             Discover our premium range of glass products and industrial tools
             crafted for excellence and durability. Bringing innovation and
             quality to your architecture since 2009.
-          </p>
+          </motion.p>
 
           {/* CTA Row */}
-          <div className="flex flex-row gap-3 sm:gap-4 mb-10 sm:mb-14">
+          <motion.div variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } } }} className="flex flex-row items-center gap-6 sm:gap-8">
             <button
-              className="btn-primary text-[11px] sm:text-[13px]"
-              style={{ padding: '0 16px', height: '40px' }}
+              className="btn-primary uppercase text-[12px] tracking-wider"
+              style={{ padding: '0 24px', height: '44px' }}
               onClick={() => {
                 const el = document.getElementById('products');
                 if (el) el.scrollIntoView({ behavior: 'smooth' });
               }}
             >
-              Explore Products <ArrowRight size={14} />
+              Explore Products <ArrowRight size={14} strokeWidth={2.5} />
             </button>
+            
             <button
-              className="btn-outline-white text-[11px] sm:text-[13px]"
-              style={{ padding: '0 16px', height: '40px' }}
+              className="uppercase text-[12px] font-bold text-[#0F172A] hover:text-[#1E5C96] transition-colors flex items-center gap-2 tracking-wider"
               onClick={() => {
-                const el = document.getElementById('about');
+                const el = document.getElementById('contact');
                 if (el) el.scrollIntoView({ behavior: 'smooth' });
               }}
             >
-              About Us
+              Get in Touch <ArrowRight size={14} strokeWidth={2.5} className="text-[#38BDF8]" />
             </button>
-          </div>
+          </motion.div>
+        </motion.div>
 
-          {/* Stats Row */}
-          <div className="flex flex-row gap-0 border-t border-white/10 pt-6 sm:pt-8">
-            {[
-              { value: '15+', label: 'Years Exp.' },
-              { value: '500+', label: 'Projects' },
-              { value: '3', label: 'Certifications' },
-            ].map((stat, i) => (
-              <div
-                key={i}
-                className="flex flex-col pr-4 sm:pr-8 mr-4 sm:mr-8 border-r border-white/15 last:border-0 last:mr-0 last:pr-0"
-              >
-                <span
-                  className="font-black leading-none mb-1"
-                  style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: 'clamp(24px, 5vw, 40px)', color: '#1A84B8' }}
-                >
-                  {stat.value}
-                </span>
-                <span className="text-[9px] sm:text-[11px] text-[#5E6E82] font-medium uppercase tracking-[0.08em]">
-                  {stat.label}
-                </span>
-              </div>
-            ))}
-          </div>
+        {/* ——— Image (Right) ——— */}
+        <motion.div 
+          initial={{ opacity: 0, scale: 0.95, x: 30 }}
+          animate={{ opacity: 1, scale: 1, x: 0 }}
+          transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
+          className="w-full md:w-1/2 h-[300px] md:h-[500px] mt-12 md:mt-0 relative z-10"
+        >
+          <img
+            src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+            alt="Industrial Tools"
+            className="w-full h-full object-cover rounded-tl-[80px] rounded-br-[80px] shadow-2xl border-4 border-white/20"
+          />
+        </motion.div>
 
-        </div>
       </Container>
-
-      {/* Bottom diagonal slash */}
-      <div
-        className="absolute bottom-0 left-0 right-0 h-[40px] sm:h-[60px] bg-white"
-        style={{ clipPath: 'polygon(0 100%, 100% 0, 100% 100%)' }}
-      />
     </section>
   );
 };

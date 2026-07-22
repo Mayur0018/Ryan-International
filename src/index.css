@@ -1,51 +1,83 @@
 @import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+/* Fallback for body font if Mona Sans fails to load */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
+/* Load Mona Sans from a reliable CDN */
+@font-face {
+  font-family: 'Mona Sans';
+  src: url('https://cdn.jsdelivr.net/npm/@fontsource/mona-sans@5.0.8/files/mona-sans-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Mona Sans';
+  src: url('https://cdn.jsdelivr.net/npm/@fontsource/mona-sans@5.0.8/files/mona-sans-latin-500-normal.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Mona Sans';
+  src: url('https://cdn.jsdelivr.net/npm/@fontsource/mona-sans@5.0.8/files/mona-sans-latin-600-normal.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Mona Sans';
+  src: url('https://cdn.jsdelivr.net/npm/@fontsource/mona-sans@5.0.8/files/mona-sans-latin-700-normal.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+}
+
 @theme {
-  --color-primary-blue: #2563EB;
-  --color-hover-blue: #1D4ED8;
-  --color-light-blue: #DBEAFE;
+  --color-primary-blue: #04203B;
+  --color-hover-blue: #1E5C96;
+  --color-light-blue: #38BDF8;
   
   --color-bg-primary: #FFFFFF;
   --color-bg-secondary: #F8FAFC;
   --color-bg-section: #F1F5F9;
   
-  --color-text-primary: #111827;
-  --color-text-secondary: #6B7280;
+  --color-text-primary: #0F172A;
+  --color-text-secondary: #475569;
   --color-text-muted: #94A3B8;
 
-  --color-border-color: #E5E7EB;
+  --color-border-color: rgba(0, 0, 0, 0.08);
 
   --color-success: #22C55E;
   --color-warning: #F59E0B;
   --color-error: #EF4444;
 }
 
-*, *::before, *::after {
-  box-sizing: border-box;
-}
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
 
-html, body {
-  margin: 0;
-  padding: 0;
-  overflow-x: hidden;
-  scroll-behavior: smooth;
-  font-family: 'Inter', sans-serif;
-  color: var(--color-text-primary);
-  background-color: var(--color-bg-primary);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
+  html, body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    font-family: 'Mona Sans', 'Inter', sans-serif;
+    color: var(--color-text-primary);
+    background-color: var(--color-bg-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
 
-h1, h2, h3, h4, h5, h6 {
-  color: var(--color-text-primary);
-  font-weight: 600;
-  line-height: 1.2;
-}
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--color-text-primary);
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    line-height: 1.2;
+  }
 
-p {
-  color: var(--color-text-secondary);
-  line-height: 1.6;
+  p {
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+  }
 }
 
 /* -- Scrollbar -- */
@@ -63,19 +95,19 @@ p {
   gap: 8px;
   background: var(--color-primary-blue);
   color: #ffffff;
-  font-size: 14px;
-  font-weight: 500;
-  padding: 14px 28px;
-  border-radius: 12px;
-  border: none;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 12px 24px;
+  border-radius: 8px;
+  border: 1px solid transparent;
   cursor: pointer;
-  transition: all 0.3s ease-in-out;
+  transition: all 0.2s ease-in-out;
 }
 
 .btn-primary:hover {
   background: var(--color-hover-blue);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(4, 32, 59, 0.2);
 }
 
 .btn-secondary {
@@ -83,54 +115,37 @@ p {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  background: #ffffff;
-  color: var(--color-text-primary);
-  font-size: 14px;
-  font-weight: 500;
-  padding: 14px 28px;
-  border-radius: 12px;
+  background: transparent;
+  color: var(--color-primary-blue);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 12px 24px;
+  border-radius: 8px;
   border: 1px solid var(--color-border-color);
   cursor: pointer;
-  transition: all 0.3s ease-in-out;
+  transition: all 0.2s ease-in-out;
 }
 
 .btn-secondary:hover {
   background: var(--color-bg-secondary);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transform: translateY(-1px);
+  border-color: rgba(0,0,0,0.15);
 }
 
-/* -- Input fields -- */
-.form-input {
-  height: 52px;
+/* -- Card styling (Mockup) -- */
+.mockup-card {
+  background: #FFFFFF;
   border-radius: 12px;
-  border: 1px solid var(--color-border-color);
-  padding: 0 16px;
-  font-size: 16px;
-  color: var(--color-text-primary);
-  background: #ffffff;
-  transition: all 0.3s ease-in-out;
-  width: 100%;
-}
-
-.form-input:focus {
-  outline: none;
-  border-color: var(--color-primary-blue);
-  box-shadow: 0 0 0 3px var(--color-light-blue);
-}
-
-/* -- Card styling -- */
-.saas-card {
-  background: #ffffff;
-  border-radius: 16px;
-  border: 1px solid var(--color-border-color);
-  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
   padding: 24px;
   transition: all 0.3s ease-in-out;
+  position: relative;
+  overflow: hidden;
 }
 
-.saas-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 12px 35px rgba(0,0,0,0.12);
+.mockup-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+  border-color: rgba(0,0,0,0.08);
 }
-

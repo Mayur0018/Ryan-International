@@ -1,111 +1,93 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import Container from '../Container/Container';
-import { CheckCircle2, ArrowRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import { motion } from 'framer-motion';
 
-import blade1 from '../../assets/Cutter Blade/blade-1.png';
+import blade1Img from '../../assets/Cutter Blade/blade-1.png';
 
 const productsList = [
   {
-    id: 2,
-    tag: 'Tools',
+    id: 1,
     title: 'Drilling Tools',
-    features: [
-      'Made as per international industrial standards',
-      'Perfect high working performance without breaking',
-      'Sizes available: 6.5mm-75mm (small) & 2"-8" (big)',
-    ],
-    image: 'https://images.unsplash.com/photo-1572981779307-38b8cabb2407?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+    image: 'https://images.unsplash.com/photo-1572981779307-38b8cabb2407?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
     link: '/products/drilling-tools',
   },
   {
-    id: 3,
-    tag: 'Blades',
+    id: 2,
     title: 'Cutting Tools',
-    features: [
-      'Cutting-edge tools for Granite, Marble & Sandstone',
-      'Better cutting sharpness and trimming efficiency',
-      'Excellent comprehensive performance and long lifespan',
-    ],
-    image: blade1,
+    image: blade1Img,
     link: '/products/cutting-tools',
   },
 ];
 
 const Products = () => {
   return (
-    <section id="products" className="py-10 sm:py-14 md:py-[70px] bg-white">
+    <section id="products" className="py-16 md:py-24 bg-[#F8FAFC]">
       <Container>
         {/* Heading */}
-        <div className="text-center mb-8 sm:mb-12">
-          <div className="flex items-center justify-center gap-3 mb-3">
-            <div className="w-6 h-[2px] bg-[#1B84C6]" />
-            <span className="text-[10px] sm:text-[12px] font-bold text-[#1B84C6] uppercase tracking-[0.18em]">
-              Our Products
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
+          className="text-center mb-16"
+        >
+          <div className="flex items-center justify-center gap-4 mb-4">
+            <div className="w-12 h-[1px] bg-[#94A3B8]" />
+            <span className="text-[13px] font-bold text-[#1E5C96] uppercase tracking-[0.15em]">
+              OUR PRODUCTS
             </span>
-            <div className="w-6 h-[2px] bg-[#1B84C6]" />
+            <div className="w-12 h-[1px] bg-[#94A3B8]" />
           </div>
           <h2
-            className="font-black text-[#0A2239] leading-tight mb-3"
-            style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: 'clamp(22px, 5vw, 44px)', textTransform: 'uppercase' }}
+            className="font-bold text-[#0F172A] leading-tight text-[28px] sm:text-[32px] md:text-[36px] lg:text-[40px]"
           >
-            Premium Glass & Industrial Tools
+            Solutions for Every <span className="text-[#1E5C96]">Industry Need</span>
           </h2>
-          <div className="w-[40px] h-[3px] bg-[#1B84C6] mx-auto mb-3" />
-          <p className="text-[#5E6E82] text-[13px] font-medium max-w-lg mx-auto leading-[165%]">
-            Top-tier imported materials and professional-grade tools to ensure
-            your projects meet the highest standards.
-          </p>
-        </div>
+        </motion.div>
 
         {/* Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 gap-4 sm:gap-5 md:gap-6 justify-center max-w-4xl mx-auto">
-          {productsList.map((product) => (
-            <div
+        <div className="max-w-2xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
+          {productsList.map((product, index) => (
+            <motion.div
               key={product.id}
-              className="group bg-white overflow-hidden flex flex-col industrial-card border border-[#D8E7F3]"
-              style={{ boxShadow: '0 2px 16px rgba(0,0,0,0.06)' }}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.6, delay: index * 0.2, ease: "easeOut" }}
+              className="h-full"
             >
-              {/* Image */}
-              <div className="relative w-full overflow-hidden bg-[#F7F9FC]" style={{ height: 'clamp(170px, 25vw, 230px)' }}>
+              <Link
+                to={product.link}
+                className="group mockup-card p-0 flex flex-col h-full bg-white hover:border-[#1E5C96]/30"
+              >
+              {/* Image Container */}
+              <div className="w-full aspect-[4/3] bg-[#F1F5F9] overflow-hidden p-6 flex items-center justify-center border-b border-[rgba(0,0,0,0.05)]">
                 <img
                   src={product.image}
                   alt={product.title}
-                  className="w-full h-full object-contain p-4 group-hover:scale-[1.05] transition-transform duration-500"
+                  className="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-500 mix-blend-multiply"
                 />
-                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all duration-300" />
-                <span className="absolute top-3 left-0 bg-[#1B84C6] text-white text-[9px] sm:text-[10px] font-black uppercase tracking-[0.12em] px-3 py-1">
-                  {product.tag}
-                </span>
               </div>
 
               {/* Content */}
-              <div className="p-4 sm:p-5 md:p-6 flex flex-col flex-grow">
-                <h3
-                  className="font-black text-[#0A2239] mb-3 leading-tight"
-                  style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: 'clamp(17px, 3vw, 22px)', textTransform: 'uppercase' }}
-                >
-                  {product.title}
-                </h3>
-
-                <ul className="flex flex-col gap-2 sm:gap-3 mb-4 sm:mb-5 flex-grow">
-                  {product.features.map((feat, i) => (
-                    <li key={i} className="flex items-start gap-2 sm:gap-3 text-[#5E6E82] text-[12px] sm:text-[13px] font-medium">
-                      <div className="w-4 h-4 bg-[#1B84C6] flex items-center justify-center flex-shrink-0 mt-[2px]">
-                        <CheckCircle2 size={9} className="text-white" strokeWidth={3} />
-                      </div>
-                      <span className="leading-[160%]">{feat}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <Link to={product.link || '/'} className="w-full block mt-auto">
-                  <button className="btn-primary w-full justify-center" style={{ fontSize: '11px', height: '38px' }}>
-                    View Details <ArrowRight size={13} />
-                  </button>
-                </Link>
+              <div className="p-6 flex items-center justify-between mt-auto">
+                <div className="flex flex-col">
+                  {/* Small blue underline decorative element */}
+                  <div className="w-6 h-1 bg-[#1E5C96] mb-3" />
+                  <h3 className="font-bold text-[#0F172A] text-[16px] group-hover:text-[#1E5C96] transition-colors">
+                    {product.title}
+                  </h3>
+                </div>
+                
+                {/* Arrow Button */}
+                <div className="w-10 h-10 rounded-full bg-[#04203B] text-white flex items-center justify-center group-hover:bg-[#1E5C96] transition-colors flex-shrink-0 shadow-md">
+                  <ArrowRight size={18} strokeWidth={2.5} />
+                </div>
               </div>
-            </div>
+              </Link>
+            </motion.div>
           ))}
         </div>
       </Container>

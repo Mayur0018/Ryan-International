@@ -29,14 +29,14 @@ const DrillingTools = () => {
   return (
     <div className="bg-white min-h-screen">
 
-      {/* ── Hero Banner ── */}
+      {/* â”€â”€ Hero Banner â”€â”€ */}
       <div className="relative w-full h-[260px] md:h-[320px] overflow-hidden">
         <img
           src="https://images.unsplash.com/photo-1572981779307-38b8cabb2407?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80"
           alt="Drilling Tools Banner"
           className="w-full h-full object-cover object-center"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#1A84B8]/90 via-[#1A84B8]/70 to-[#1A84B8]/30" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#1E5C96]/90 via-[#1E5C96]/70 to-[#1E5C96]/30" />
         <div className="absolute inset-0 flex flex-col justify-center">
           <Container>
             {/* Breadcrumb */}
@@ -60,12 +60,12 @@ const DrillingTools = () => {
         </div>
       </div>
 
-      {/* ── Back Button ── */}
-      <div className="bg-[#F7FBFE] border-b border-[#D8E7F3] py-3">
+      {/* â”€â”€ Back Button â”€â”€ */}
+      <div className="bg-[#F7F8FA] border-b border-[#DCE3EA] py-3">
         <Container>
           <Link
             to="/"
-            className="inline-flex items-center gap-2 text-[13px] font-medium text-[#1B84C6] hover:text-[#2F80ED] transition-colors"
+            className="inline-flex items-center gap-2 text-[13px] font-medium text-[#1E5C96] hover:text-[#5B9BD5] transition-colors"
           >
             <ArrowLeft size={15} strokeWidth={2} />
             Back to Home
@@ -73,7 +73,7 @@ const DrillingTools = () => {
         </Container>
       </div>
 
-      {/* ── Main Content ── */}
+      {/* â”€â”€ Main Content â”€â”€ */}
       <Container>
         <div className="py-10 md:py-14">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
@@ -81,7 +81,7 @@ const DrillingTools = () => {
             {/* Left: Gallery */}
             <div className="flex flex-col gap-4">
               {/* Main image */}
-              <div className="w-full aspect-[4/3] rounded-[16px] overflow-hidden shadow-[0_8px_30px_rgba(15,23,42,0.1)] border border-[#D8E7F3]">
+              <div className="w-full aspect-[4/3] rounded-[16px] overflow-hidden shadow-[0_8px_30px_rgba(15,23,42,0.1)] border border-[#DCE3EA]">
                 <img
                   src={gallery[0]}
                   alt="Drilling Tools Main"
@@ -93,7 +93,7 @@ const DrillingTools = () => {
                 {gallery.slice(1).map((img, i) => (
                   <div
                     key={i}
-                    className="aspect-square rounded-[10px] overflow-hidden border border-[#D8E7F3] hover:border-[#1B84C6]/40 transition-colors cursor-pointer"
+                    className="aspect-square rounded-[10px] overflow-hidden border border-[#DCE3EA] hover:border-[#1E5C96]/40 transition-colors cursor-pointer"
                   >
                     <img src={img} alt={`Drilling Tool ${i + 2}`} className="w-full h-full object-cover" />
                   </div>
@@ -104,16 +104,16 @@ const DrillingTools = () => {
             {/* Right: Details */}
             <div className="flex flex-col">
               <span className="section-tag w-fit mb-3">Drilling Tools</span>
-              <h2 className="text-[24px] md:text-[30px] font-bold text-[#0A2239] mb-2 leading-tight">
+              <h2 className="text-[24px] md:text-[30px] font-bold text-[#071019] mb-2 leading-tight">
                 Industrial Grade Drilling Tools & Corebits
               </h2>
-              <p className="text-[#1B84C6] font-semibold text-[13px] mb-6 uppercase tracking-wide">
+              <p className="text-[#1E5C96] font-semibold text-[13px] mb-6 uppercase tracking-wide">
                 www.theryaninternational.com
               </p>
 
               {/* Key Features */}
-              <div className="bg-[#F7FBFE] rounded-[14px] border border-[#D8E7F3] p-5 mb-6">
-                <h3 className="text-[14px] font-bold text-[#0A2239] uppercase tracking-wider mb-4">
+              <div className="bg-[#F7F8FA] rounded-[14px] border border-[#DCE3EA] p-5 mb-6">
+                <h3 className="text-[14px] font-bold text-[#071019] uppercase tracking-wider mb-4">
                   Key Features
                 </h3>
                 <ul className="flex flex-col gap-3">
@@ -127,15 +127,15 @@ const DrillingTools = () => {
               </div>
 
               {/* Specs Table */}
-              <div className="rounded-[14px] border border-[#D8E7F3] overflow-hidden mb-8">
+              <div className="rounded-[14px] border border-[#DCE3EA] overflow-hidden mb-8">
                 <table className="w-full text-[13px]">
                   <tbody>
                     {specs.map((spec, i) => (
-                      <tr key={i} className={i % 2 === 0 ? 'bg-white' : 'bg-[#F7FBFE]'}>
-                        <td className="px-4 py-3 font-semibold text-[#0A2239] w-[38%] border-r border-[#D8E7F3]">
+                      <tr key={i} className={i % 2 === 0 ? 'bg-white' : 'bg-[#F7F8FA]'}>
+                        <td className="px-4 py-3 font-semibold text-[#071019] w-[38%] border-r border-[#DCE3EA]">
                           {spec.label}
                         </td>
-                        <td className="px-4 py-3 text-[#5E6E82] font-medium">
+                        <td className="px-4 py-3 text-[#5F6B76] font-medium">
                           {spec.value}
                         </td>
                       </tr>
@@ -159,15 +159,15 @@ const DrillingTools = () => {
               </div>
 
               {/* Contact strip */}
-              <div className="mt-5 flex flex-wrap items-center gap-4 pt-5 border-t border-[#D8E7F3]">
-                <a href="tel:+918799600155" className="flex items-center gap-2 text-[12px] text-[#5E6E82] hover:text-[#1B84C6] transition-colors font-medium">
-                  <Phone size={13} className="text-[#1B84C6]" /> +91 8799600155
+              <div className="mt-5 flex flex-wrap items-center gap-4 pt-5 border-t border-[#DCE3EA]">
+                <a href="tel:+918799600155" className="flex items-center gap-2 text-[12px] text-[#5F6B76] hover:text-[#1E5C96] transition-colors font-medium">
+                  <Phone size={13} className="text-[#1E5C96]" /> +91 8799600155
                 </a>
-                <a href="mailto:theryan0007@gmail.com" className="flex items-center gap-2 text-[12px] text-[#5E6E82] hover:text-[#1B84C6] transition-colors font-medium">
-                  <Mail size={13} className="text-[#1B84C6]" /> theryan0007@gmail.com
+                <a href="mailto:theryan0007@gmail.com" className="flex items-center gap-2 text-[12px] text-[#5F6B76] hover:text-[#1E5C96] transition-colors font-medium">
+                  <Mail size={13} className="text-[#1E5C96]" /> theryan0007@gmail.com
                 </a>
-                <a href="http://www.theryaninternational.com" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-[12px] text-[#5E6E82] hover:text-[#1B84C6] transition-colors font-medium">
-                  <Globe size={13} className="text-[#1B84C6]" /> theryaninternational.com
+                <a href="http://www.theryaninternational.com" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-[12px] text-[#5F6B76] hover:text-[#1E5C96] transition-colors font-medium">
+                  <Globe size={13} className="text-[#1E5C96]" /> theryaninternational.com
                 </a>
               </div>
             </div>
@@ -175,14 +175,14 @@ const DrillingTools = () => {
         </div>
       </Container>
 
-      {/* ── Related Products ── */}
-      <div className="bg-[#F7FBFE] border-t border-[#D8E7F3] py-10">
+      {/* â”€â”€ Related Products â”€â”€ */}
+      <div className="bg-[#F7F8FA] border-t border-[#DCE3EA] py-10">
         <Container>
-          <h3 className="text-[18px] font-bold text-[#0A2239] mb-6">You may also like</h3>
+          <h3 className="text-[18px] font-bold text-[#071019] mb-6">You may also like</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             <Link
               to="/products/cutting-tools"
-              className="group bg-white rounded-[14px] border border-[#D8E7F3] overflow-hidden flex gap-4 items-center p-4 hover:border-[#1B84C6]/30 hover:shadow-md transition-all"
+              className="group bg-white rounded-[14px] border border-[#DCE3EA] overflow-hidden flex gap-4 items-center p-4 hover:border-[#1E5C96]/30 hover:shadow-md transition-all"
             >
               <div className="w-[90px] h-[70px] rounded-[10px] overflow-hidden shrink-0">
                 <img
@@ -192,15 +192,15 @@ const DrillingTools = () => {
                 />
               </div>
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-widest text-[#1B84C6] bg-[#DFF4FF] px-2 py-0.5 rounded-full">Blades</span>
-                <h4 className="text-[15px] font-semibold text-[#0A2239] mt-1">Cutting Tools</h4>
-                <p className="text-[#5E6E82] text-[12px] font-medium mt-0.5">Granite, Marble & Sandstone</p>
+                <span className="text-[10px] font-bold uppercase tracking-widest text-[#1E5C96] bg-[#EEF5FB] px-2 py-0.5 rounded-full">Blades</span>
+                <h4 className="text-[15px] font-semibold text-[#071019] mt-1">Cutting Tools</h4>
+                <p className="text-[#5F6B76] text-[12px] font-medium mt-0.5">Granite, Marble & Sandstone</p>
               </div>
-              <ArrowLeft size={16} className="ml-auto text-[#5E6E82] rotate-180 group-hover:text-[#1B84C6] transition-colors shrink-0" />
+              <ArrowLeft size={16} className="ml-auto text-[#5F6B76] rotate-180 group-hover:text-[#1E5C96] transition-colors shrink-0" />
             </Link>
             <Link
               to="/"
-              className="group bg-white rounded-[14px] border border-[#D8E7F3] overflow-hidden flex gap-4 items-center p-4 hover:border-[#1B84C6]/30 hover:shadow-md transition-all"
+              className="group bg-white rounded-[14px] border border-[#DCE3EA] overflow-hidden flex gap-4 items-center p-4 hover:border-[#1E5C96]/30 hover:shadow-md transition-all"
             >
               <div className="w-[90px] h-[70px] rounded-[10px] overflow-hidden shrink-0">
                 <img
@@ -210,11 +210,11 @@ const DrillingTools = () => {
                 />
               </div>
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-widest text-[#1B84C6] bg-[#DFF4FF] px-2 py-0.5 rounded-full">Glass</span>
-                <h4 className="text-[15px] font-semibold text-[#0A2239] mt-1">Premium Glass Products</h4>
-                <p className="text-[#5E6E82] text-[12px] font-medium mt-0.5">Clear, Frosted, Tinted & more</p>
+                <span className="text-[10px] font-bold uppercase tracking-widest text-[#1E5C96] bg-[#EEF5FB] px-2 py-0.5 rounded-full">Glass</span>
+                <h4 className="text-[15px] font-semibold text-[#071019] mt-1">Premium Glass Products</h4>
+                <p className="text-[#5F6B76] text-[12px] font-medium mt-0.5">Clear, Frosted, Tinted & more</p>
               </div>
-              <ArrowLeft size={16} className="ml-auto text-[#5E6E82] rotate-180 group-hover:text-[#1B84C6] transition-colors shrink-0" />
+              <ArrowLeft size={16} className="ml-auto text-[#5F6B76] rotate-180 group-hover:text-[#1E5C96] transition-colors shrink-0" />
             </Link>
           </div>
         </Container>

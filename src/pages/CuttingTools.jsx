@@ -39,14 +39,14 @@ const CuttingTools = () => {
   return (
     <div className="bg-white min-h-screen">
 
-      {/* ── Hero Banner ── */}
+      {/* â”€â”€ Hero Banner â”€â”€ */}
       <div className="relative w-full h-[260px] md:h-[320px] overflow-hidden">
         <img
           src="https://images.unsplash.com/photo-1504148455328-c376907d081c?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80"
           alt="Cutting Tools Banner"
           className="w-full h-full object-cover object-center"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0D3B82]/90 via-[#0D3B82]/70 to-[#0D3B82]/30" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#1E5C96]/90 via-[#1E5C96]/70 to-[#1E5C96]/30" />
         <div className="absolute inset-0 flex flex-col justify-center">
           <Container>
             {/* Breadcrumb */}
@@ -70,12 +70,12 @@ const CuttingTools = () => {
         </div>
       </div>
 
-      {/* ── Back Button ── */}
-      <div className="bg-[#F7F9FC] border-b border-[#E6EDF5] py-3">
+      {/* â”€â”€ Back Button â”€â”€ */}
+      <div className="bg-[#F7F8FA] border-b border-[#DCE3EA] py-3">
         <Container>
           <Link
             to="/"
-            className="inline-flex items-center gap-2 text-[13px] font-medium text-[#0D3B82] hover:text-[#2F80ED] transition-colors"
+            className="inline-flex items-center gap-2 text-[13px] font-medium text-[#1E5C96] hover:text-[#5B9BD5] transition-colors"
           >
             <ArrowLeft size={15} strokeWidth={2} />
             Back to Home
@@ -83,7 +83,7 @@ const CuttingTools = () => {
         </Container>
       </div>
 
-      {/* ── Main Content ── */}
+      {/* â”€â”€ Main Content â”€â”€ */}
       <Container>
         <div className="py-10 md:py-14">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
@@ -91,7 +91,7 @@ const CuttingTools = () => {
             {/* Left: Gallery */}
             <div className="flex flex-col gap-4">
               {/* Main image */}
-              <div className="w-full aspect-[4/3] rounded-[16px] overflow-hidden shadow-[0_8px_30px_rgba(15,23,42,0.1)] border border-[#E6EDF5] bg-[#F7F9FC] flex items-center justify-center p-4">
+              <div className="w-full aspect-[4/3] rounded-[16px] overflow-hidden shadow-[0_8px_30px_rgba(15,23,42,0.1)] border border-[#DCE3EA] bg-[#F7F8FA] flex items-center justify-center p-4">
                 <img
                   src={gallery[selectedImage]}
                   alt="Cutting Tools Main"
@@ -104,10 +104,10 @@ const CuttingTools = () => {
                   <div
                     key={i}
                     onClick={() => setSelectedImage(i)}
-                    className={`aspect-square rounded-[10px] overflow-hidden border bg-[#F7F9FC] transition-all duration-300 cursor-pointer ${
+                    className={`aspect-square rounded-[10px] overflow-hidden border bg-[#F7F8FA] transition-all duration-300 cursor-pointer ${
                       selectedImage === i 
-                        ? 'border-[#0D3B82] ring-2 ring-[#0D3B82]/20 opacity-100' 
-                        : 'border-[#E6EDF5] hover:border-[#0D3B82]/40 opacity-70 hover:opacity-100'
+                        ? 'border-[#1E5C96] ring-2 ring-[#1E5C96]/20 opacity-100' 
+                        : 'border-[#DCE3EA] hover:border-[#1E5C96]/40 opacity-70 hover:opacity-100'
                     }`}
                   >
                     <img src={img} alt={`Cutting Tool ${i + 1}`} className="w-full h-full object-contain p-2" />
@@ -119,16 +119,16 @@ const CuttingTools = () => {
             {/* Right: Details */}
             <div className="flex flex-col">
               <span className="section-tag w-fit mb-3">Cutting Tools</span>
-              <h2 className="text-[24px] md:text-[30px] font-bold text-[#0F172A] mb-2 leading-tight">
+              <h2 className="text-[24px] md:text-[30px] font-bold text-[#071019] mb-2 leading-tight">
                 Cutting-Edge Granite & Marble Tools
               </h2>
-              <p className="text-[#0D3B82] font-semibold text-[13px] mb-6 uppercase tracking-wide">
+              <p className="text-[#1E5C96] font-semibold text-[13px] mb-6 uppercase tracking-wide">
                 www.theryaninternational.com
               </p>
 
               {/* Key Features */}
-              <div className="bg-[#F7F9FC] rounded-[14px] border border-[#E6EDF5] p-5 mb-6">
-                <h3 className="text-[14px] font-bold text-[#0F172A] uppercase tracking-wider mb-4">
+              <div className="bg-[#F7F8FA] rounded-[14px] border border-[#DCE3EA] p-5 mb-6">
+                <h3 className="text-[14px] font-bold text-[#071019] uppercase tracking-wider mb-4">
                   Key Features
                 </h3>
                 <ul className="flex flex-col gap-3">
@@ -142,15 +142,15 @@ const CuttingTools = () => {
               </div>
 
               {/* Specs Table */}
-              <div className="rounded-[14px] border border-[#E6EDF5] overflow-hidden mb-8">
+              <div className="rounded-[14px] border border-[#DCE3EA] overflow-hidden mb-8">
                 <table className="w-full text-[13px]">
                   <tbody>
                     {specs.map((spec, i) => (
-                      <tr key={i} className={i % 2 === 0 ? 'bg-white' : 'bg-[#F7F9FC]'}>
-                        <td className="px-4 py-3 font-semibold text-[#0F172A] w-[38%] border-r border-[#E6EDF5]">
+                      <tr key={i} className={i % 2 === 0 ? 'bg-white' : 'bg-[#F7F8FA]'}>
+                        <td className="px-4 py-3 font-semibold text-[#071019] w-[38%] border-r border-[#DCE3EA]">
                           {spec.label}
                         </td>
-                        <td className="px-4 py-3 text-[#64748B] font-medium">
+                        <td className="px-4 py-3 text-[#5F6B76] font-medium">
                           {spec.value}
                         </td>
                       </tr>
@@ -174,15 +174,15 @@ const CuttingTools = () => {
               </div>
 
               {/* Contact strip */}
-              <div className="mt-5 flex flex-wrap items-center gap-4 pt-5 border-t border-[#E6EDF5]">
-                <a href="tel:+918799600155" className="flex items-center gap-2 text-[12px] text-[#64748B] hover:text-[#0D3B82] transition-colors font-medium">
-                  <Phone size={13} className="text-[#0D3B82]" /> +91 8799600155
+              <div className="mt-5 flex flex-wrap items-center gap-4 pt-5 border-t border-[#DCE3EA]">
+                <a href="tel:+918799600155" className="flex items-center gap-2 text-[12px] text-[#5F6B76] hover:text-[#1E5C96] transition-colors font-medium">
+                  <Phone size={13} className="text-[#1E5C96]" /> +91 8799600155
                 </a>
-                <a href="mailto:theryan0007@gmail.com" className="flex items-center gap-2 text-[12px] text-[#64748B] hover:text-[#0D3B82] transition-colors font-medium">
-                  <Mail size={13} className="text-[#0D3B82]" /> theryan0007@gmail.com
+                <a href="mailto:theryan0007@gmail.com" className="flex items-center gap-2 text-[12px] text-[#5F6B76] hover:text-[#1E5C96] transition-colors font-medium">
+                  <Mail size={13} className="text-[#1E5C96]" /> theryan0007@gmail.com
                 </a>
-                <a href="http://www.theryaninternational.com" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-[12px] text-[#64748B] hover:text-[#0D3B82] transition-colors font-medium">
-                  <Globe size={13} className="text-[#0D3B82]" /> theryaninternational.com
+                <a href="http://www.theryaninternational.com" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-[12px] text-[#5F6B76] hover:text-[#1E5C96] transition-colors font-medium">
+                  <Globe size={13} className="text-[#1E5C96]" /> theryaninternational.com
                 </a>
               </div>
             </div>
@@ -190,14 +190,14 @@ const CuttingTools = () => {
         </div>
       </Container>
 
-      {/* ── Related Products ── */}
-      <div className="bg-[#F7F9FC] border-t border-[#E6EDF5] py-10">
+      {/* â”€â”€ Related Products â”€â”€ */}
+      <div className="bg-[#F7F8FA] border-t border-[#DCE3EA] py-10">
         <Container>
-          <h3 className="text-[18px] font-bold text-[#0F172A] mb-6">You may also like</h3>
+          <h3 className="text-[18px] font-bold text-[#071019] mb-6">You may also like</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-lg">
             <Link
               to="/products/drilling-tools"
-              className="group bg-white rounded-[14px] border border-[#E6EDF5] overflow-hidden flex gap-4 items-center p-4 hover:border-[#0D3B82]/30 hover:shadow-md transition-all"
+              className="group bg-white rounded-[14px] border border-[#DCE3EA] overflow-hidden flex gap-4 items-center p-4 hover:border-[#1E5C96]/30 hover:shadow-md transition-all"
             >
               <div className="w-[90px] h-[70px] rounded-[10px] overflow-hidden shrink-0">
                 <img
@@ -207,11 +207,11 @@ const CuttingTools = () => {
                 />
               </div>
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-widest text-[#0D3B82] bg-[#EAF4FF] px-2 py-0.5 rounded-full">Tools</span>
-                <h4 className="text-[15px] font-semibold text-[#0F172A] mt-1">Drilling Tools</h4>
-                <p className="text-[#64748B] text-[12px] font-medium mt-0.5">6.5mm – 75mm & 2" – 8" Corebits</p>
+                <span className="text-[10px] font-bold uppercase tracking-widest text-[#1E5C96] bg-[#EEF5FB] px-2 py-0.5 rounded-full">Tools</span>
+                <h4 className="text-[15px] font-semibold text-[#071019] mt-1">Drilling Tools</h4>
+                <p className="text-[#5F6B76] text-[12px] font-medium mt-0.5">6.5mm â€“ 75mm & 2" â€“ 8" Corebits</p>
               </div>
-              <ArrowLeft size={16} className="ml-auto text-[#94A3B8] rotate-180 group-hover:text-[#0D3B82] transition-colors shrink-0" />
+              <ArrowLeft size={16} className="ml-auto text-[#8A96A3] rotate-180 group-hover:text-[#1E5C96] transition-colors shrink-0" />
             </Link>
           </div>
         </Container>

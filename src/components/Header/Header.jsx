@@ -1,7 +1,9 @@
-import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
-import { Menu, X, Phone, Mail, ChevronRight, ChevronDown } from 'lucide-react';
-import Container from '../Container/Container';
+import React, { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
+import { Menu, X, Phone, ChevronRight, ChevronDown } from "lucide-react";
+import Container from "../Container/Container";
+import { motion, AnimatePresence } from "framer-motion";
+import logoImg from "../../assets/Logo.png";
 
 const Header = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -9,94 +11,64 @@ const Header = () => {
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 8);
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const navLinks = [
-    { name: 'Home',       path: '/' },
+    { name: "HOME", path: "/" },
+    { name: "ABOUT US", path: "#about" },
     {
-      name: 'Products',   path: '#products',
+      name: "PRODUCTS",
+      path: "#products",
       children: [
-        { name: 'Cutting Tools',  path: '/products/cutting-tools' },
-        { name: 'Drilling Tools', path: '/products/drilling-tools' },
+        { name: "Cutting Tools", path: "/products/cutting-tools" },
+        { name: "Drilling Tools", path: "/products/drilling-tools" },
       ],
     },
-    { name: 'Services',   path: '#services' },
-    { name: 'About Us',   path: '#about' },
-    { name: 'Contact Us', path: '#contact' },
+    { name: "APPLICATIONS", path: "#applications" },
+    { name: "GALLERY", path: "#gallery" },
+    { name: "CONTACT US", path: "#contact" },
   ];
 
   return (
     <>
-      {/* ── Top Bar ── */}
-      <div className="hidden lg:flex bg-[#0B2D4D] border-b border-[#2A2A2A] h-[38px] items-center">
-        <Container className="w-full flex justify-between items-center">
-          <div className="flex items-center gap-6">
-            <a href="tel:+919510105435" className="flex items-center gap-2 text-[12px] text-[#5E6E82] hover:text-[#1B84C6] transition-colors font-medium">
-              <Phone size={12} className="text-[#1B84C6]" strokeWidth={2.5} />
-              +91 9510105435
-            </a>
-            <a href="mailto:theryan0007@gmail.com" className="flex items-center gap-2 text-[12px] text-[#5E6E82] hover:text-[#1B84C6] transition-colors font-medium">
-              <Mail size={12} className="text-[#1B84C6]" strokeWidth={2.5} />
-              theryan0007@gmail.com
-            </a>
-          </div>
-          <div className="text-[12px] text-[#5E6E82] font-medium">
-            Premium Glass & Industrial Tools Since 2009
-          </div>
-        </Container>
-      </div>
-
-      {/* ── Main Header ── */}
+      {/* ——— Main Header ——— */}
       <header
         className={`sticky top-0 z-50 transition-all duration-300 ${
-          isScrolled
-            ? 'bg-[#0D0D0D]/97 backdrop-blur-md shadow-[0_2px_20px_rgba(0,0,0,0.5)]'
-            : 'bg-[#0D0D0D]'
+          isScrolled ? "bg-white shadow-md" : "bg-white"
         }`}
-        style={{ height: '68px', display: 'flex', alignItems: 'center' }}
+        style={{ height: "120px", display: "flex", alignItems: "center" }}
       >
         <Container className="w-full flex justify-between items-center">
-
-          {/* ── Logo ── */}
-          <Link to="/" className="flex items-center gap-3 shrink-0">
-            <div className="w-10 h-10 bg-[#1B84C6] flex items-center justify-center flex-shrink-0"
-              style={{ clipPath: 'polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px))' }}
-            >
-              <span className="text-[11px] font-black text-white tracking-wider">RI</span>
-            </div>
-            <div className="flex flex-col leading-none">
-              <span className="text-[18px] font-black text-white tracking-[0.08em] leading-tight" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
-                RYAN <span className="text-[#1B84C6]">INTERNATIONAL</span>
-              </span>
-              <span className="text-[9px] text-[#5E6E82] font-medium tracking-[0.2em] uppercase">Glass & Industrial Tools</span>
-            </div>
+          {/* ——— Logo ——— */}
+          <Link to="/" className="flex items-center shrink-0 w-[80px] sm:w-[100px] md:w-[140px]">
+            <img
+              src={logoImg}
+              alt="Ryan International"
+              className="w-full h-auto object-contain scale-[1.5] md:scale-[1.8] origin-left"
+            />
           </Link>
 
-          {/* ── Desktop Navigation ── */}
-          <nav className="hidden lg:flex items-center gap-1">
-            {navLinks.map((link, index) => (
+          {/* ——— Desktop Navigation ——— */}
+          <nav className="hidden lg:flex items-center gap-6">
+            {navLinks.map((link, index) =>
               link.children ? (
-                <div key={index} className="relative group">
+                <div key={index} className="relative group flex items-center">
                   <a
                     href={link.path}
-                    className="flex items-center gap-1 px-4 py-2 text-[13px] font-semibold text-[#5E6E82] hover:text-white hover:bg-[#0B2D4D] transition-all duration-200 uppercase tracking-[0.08em]"
+                    className="flex items-center gap-1 text-[13px] font-bold text-[#0F172A] hover:text-[#1E5C96] transition-colors relative py-2"
                   >
                     {link.name}
-                    <ChevronDown size={12} className="transition-transform duration-200 group-hover:rotate-180" />
                   </a>
                   {/* Dropdown */}
-                  <div className="absolute top-full left-0 mt-0 w-[190px] bg-[#0B2D4D] border border-[#2A2A2A] overflow-hidden opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 translate-y-2 group-hover:translate-y-0 z-50 shadow-[0_8px_30px_rgba(0,0,0,0.5)]">
-                    {/* Red top border */}
-                    <div className="h-[3px] bg-[#1B84C6] w-full" />
+                  <div className="absolute top-full left-0 mt-0 w-[200px] bg-white border border-[rgba(0,0,0,0.08)] rounded-lg overflow-hidden opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 translate-y-2 group-hover:translate-y-0 z-50 shadow-lg">
                     {link.children.map((child, ci) => (
                       <a
                         key={ci}
                         href={child.path}
-                        className="flex items-center gap-2 px-4 py-3 text-[12px] font-semibold text-[#5E6E82] hover:text-white hover:bg-[#1B84C6] transition-all border-b border-[#2A2A2A] last:border-0 uppercase tracking-[0.06em] group/item"
+                        className="flex items-center gap-2 px-4 py-3 text-[13px] font-semibold text-[#475569] hover:text-[#04203B] hover:bg-[#F8FAFC] transition-all border-b border-[rgba(0,0,0,0.05)] last:border-0"
                       >
-                        <ChevronRight size={12} className="opacity-0 group-hover/item:opacity-100 transition-opacity" />
                         {child.name}
                       </a>
                     ))}
@@ -106,111 +78,112 @@ const Header = () => {
                 <a
                   key={index}
                   href={link.path}
-                  className="relative px-4 py-2 text-[13px] font-semibold text-[#5E6E82] hover:text-white hover:bg-[#0B2D4D] transition-all duration-200 uppercase tracking-[0.08em] group"
+                  className="relative text-[13px] font-bold text-[#0F172A] hover:text-[#1E5C96] transition-colors py-2 group"
                 >
                   {link.name}
-                  <span className="absolute bottom-0 left-4 right-4 h-[2px] bg-[#1B84C6] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
+                  {/* Active/Hover Underline mimicking mockup */}
+                  <span className="absolute bottom-0 left-0 w-full h-[2px] bg-[#1E5C96] scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
                 </a>
-              )
-            ))}
+              ),
+            )}
           </nav>
 
-          {/* ── Desktop CTA ── */}
-          <div className="hidden xl:flex items-center gap-3">
+          {/* â”€â”€ Desktop CTA â”€â”€ */}
+          <div className="hidden xl:flex items-center">
             <a
               href="tel:+919510105435"
-              className="flex items-center gap-2 text-[13px] font-semibold text-[#5E6E82] hover:text-white transition-colors"
+              className="btn-primary flex items-center gap-2"
+              style={{ padding: "10px 20px", borderRadius: "4px" }}
             >
-              <div className="w-8 h-8 bg-[#1B84C6] flex items-center justify-center flex-shrink-0">
-                <Phone size={14} className="text-white" strokeWidth={2.5} />
-              </div>
+              <Phone size={14} strokeWidth={2.5} />
               +91 9510105435
             </a>
-            <button
-              className="btn-primary ml-2"
-              onClick={() => {
-                const el = document.getElementById('contact');
-                if (el) el.scrollIntoView({ behavior: 'smooth' });
-              }}
-            >
-              Enquiry Now
-            </button>
           </div>
 
-          {/* ── Mobile Hamburger ── */}
+          {/* â”€â”€ Mobile Hamburger â”€â”€ */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-label="Toggle menu"
-            className="lg:hidden flex items-center justify-center w-10 h-10 text-white hover:bg-[#1B84C6] transition-colors"
+            className="lg:hidden flex items-center justify-center w-10 h-10 text-[#0F172A] hover:bg-[#F8FAFC] rounded-md transition-colors"
           >
-            {isMobileMenuOpen
-              ? <X size={22} strokeWidth={2} />
-              : <Menu size={22} strokeWidth={2} />
-            }
+            {isMobileMenuOpen ? (
+              <X size={24} strokeWidth={2} />
+            ) : (
+              <Menu size={24} strokeWidth={2} />
+            )}
           </button>
-
         </Container>
       </header>
 
-      {/* ── Mobile Overlay ── */}
-      {isMobileMenuOpen && (
-        <div
-          className="fixed inset-0 z-40 lg:hidden"
-          onClick={() => setIsMobileMenuOpen(false)}
-        >
-          <div className="absolute inset-0 bg-black/60 backdrop-blur-[2px]" />
-
+      {/* ——— Mobile Overlay ——— */}
+      <AnimatePresence>
+        {isMobileMenuOpen && (
           <div
-            className="absolute top-[68px] left-0 right-0 bg-[#0D0D0D] border-t border-[#2A2A2A] flex flex-col max-h-[calc(100vh-68px)] overflow-y-auto"
+            className="fixed inset-0 z-40 lg:hidden"
+            onClick={() => setIsMobileMenuOpen(false)}
+          >
+            <motion.div 
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="absolute inset-0 bg-black/40 backdrop-blur-sm" 
+            />
+
+            <motion.div
+              initial={{ opacity: 0, y: -20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              transition={{ duration: 0.2 }}
+              className="absolute top-[120px] left-0 right-0 bg-white border-t border-[rgba(0,0,0,0.08)] flex flex-col max-h-[calc(100vh-120px)] overflow-y-auto shadow-xl"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Red line at top */}
-            <div className="h-[3px] bg-[#1B84C6] w-full" />
-
-            <nav className="flex flex-col">
+            <nav className="flex flex-col p-4">
               {navLinks.map((link, index) => (
                 <React.Fragment key={index}>
                   <a
                     href={link.path}
-                    className="flex items-center justify-between px-5 py-4 text-[13px] font-bold text-[#5E6E82] border-b border-[#1A1A1A] hover:bg-[#0B2D4D] hover:text-white transition-colors uppercase tracking-[0.1em]"
+                    className="flex items-center justify-between px-4 py-3 mx-2 my-1 text-[14px] font-bold text-[#0F172A] rounded-md hover:bg-[#F8FAFC] hover:text-[#1E5C96] transition-colors"
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
                     {link.name}
-                    <ChevronRight size={15} className="text-[#1B84C6]" />
+                    {link.children ? (
+                      <ChevronDown size={16} className="text-[#94A3B8]" />
+                    ) : (
+                      <ChevronRight size={16} className="text-[#38BDF8]" />
+                    )}
                   </a>
-                  {link.children && link.children.map((child, ci) => (
-                    <a
-                      key={ci}
-                      href={child.path}
-                      className="flex items-center gap-3 pl-10 pr-5 py-3.5 text-[12px] font-semibold text-[#5E6E82] border-b border-[#1A1A1A] hover:bg-[#1B84C6]/10 hover:text-white transition-colors uppercase tracking-[0.08em]"
-                      onClick={() => setIsMobileMenuOpen(false)}
-                    >
-                      <span className="w-1 h-1 rounded-full bg-[#1B84C6] shrink-0" />
-                      {child.name}
-                    </a>
-                  ))}
+                  {link.children && (
+                    <div className="ml-4 pl-4 border-l border-[rgba(0,0,0,0.08)] my-1">
+                      {link.children.map((child, ci) => (
+                        <a
+                          key={ci}
+                          href={child.path}
+                          className="flex items-center gap-2 px-4 py-2 my-1 text-[13px] font-semibold text-[#475569] rounded-md hover:text-[#1E5C96] hover:bg-[#F8FAFC] transition-colors"
+                          onClick={() => setIsMobileMenuOpen(false)}
+                        >
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#1E5C96] shrink-0" />
+                          {child.name}
+                        </a>
+                      ))}
+                    </div>
+                  )}
                 </React.Fragment>
               ))}
             </nav>
 
-            <div className="px-5 py-5 bg-[#0B2D4D] flex flex-col gap-3">
-              <a href="tel:+919510105435" className="flex items-center gap-3 text-[13px] font-medium text-[#5E6E82]">
-                <span className="w-8 h-8 bg-[#1B84C6] flex items-center justify-center shrink-0">
-                  <Phone size={15} className="text-white" strokeWidth={2.5} />
-                </span>
-                +91 8799600155
+            <div className="p-6 bg-[#F8FAFC] flex flex-col gap-4 mt-2 border-t border-[rgba(0,0,0,0.05)]">
+              <a
+                href="tel:+919510105435"
+                className="btn-primary w-full justify-center text-[14px]"
+              >
+                <Phone size={16} strokeWidth={2} />
+                +91 9510105435
               </a>
-              <a href="mailto:theryan0007@gmail.com" className="flex items-center gap-3 text-[13px] font-medium text-[#5E6E82]">
-                <span className="w-8 h-8 bg-[#1B84C6] flex items-center justify-center shrink-0">
-                  <Mail size={15} className="text-white" strokeWidth={2.5} />
-                </span>
-                theryan0007@gmail.com
-              </a>
-              <button className="btn-primary w-full mt-1 justify-center">Enquiry Now</button>
             </div>
-          </div>
+          </motion.div>
         </div>
-      )}
+        )}
+      </AnimatePresence>
     </>
   );
 };

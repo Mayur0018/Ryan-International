@@ -1,6 +1,7 @@
 import React from 'react';
 import Container from '../Container/Container';
-import { FileCheck2 } from 'lucide-react';
+import { FileCheck2, ArrowRight } from 'lucide-react';
+import { motion } from 'framer-motion';
 
 import msmePdf from '../../assets/Udyam Certificate-Ryan.pdf';
 import gstPdf from '../../assets/GST Certificate-Ryan.pdf';
@@ -22,96 +23,88 @@ const certs = [
     pdf: gstPdf,
   },
   {
+
     id: 3,
     label: 'IEC',
     title: 'IEC Licensed',
-    description: "Holder of an Importer-Exporter Code — licensed to import the world's finest glass products directly.",
+    description: "Holder of an Importer-Exporter Code â€” licensed to import the world's finest glass products directly.",
     pdf: iecPdf,
   },
 ];
 
 const Certificates = () => {
   return (
-    <section id="certificates" className="py-10 sm:py-14 md:py-[70px] bg-[#0B2D4D] relative overflow-hidden">
-      <div
-        className="absolute inset-0 opacity-[0.03]"
-        style={{ backgroundImage: `repeating-linear-gradient(45deg, rgba(255,255,255,0.5) 0px, rgba(255,255,255,0.5) 1px, transparent 1px, transparent 60px)` }}
-      />
-
-      <Container className="relative z-10">
+    <section id="certificates" className="py-16 md:py-24 bg-[#F8FAFC]">
+      <Container>
         {/* Heading */}
-        <div className="text-center mb-8 sm:mb-12">
-          <div className="flex items-center justify-center gap-3 mb-3">
-            <div className="w-6 h-[2px] bg-[#1B84C6]" />
-            <span className="text-[10px] sm:text-[12px] font-bold text-[#1B84C6] uppercase tracking-[0.18em]">
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
+          className="text-center mb-16"
+        >
+          <div className="flex items-center justify-center gap-4 mb-4">
+            <div className="w-12 h-[1px] bg-[#94A3B8]" />
+            <span className="text-[13px] font-bold text-[#1E5C96] uppercase tracking-[0.15em]">
               Trusted & Verified
             </span>
-            <div className="w-6 h-[2px] bg-[#1B84C6]" />
+            <div className="w-12 h-[1px] bg-[#94A3B8]" />
           </div>
           <h2
-            className="font-black text-white leading-tight mb-3"
-            style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: 'clamp(22px, 5vw, 44px)', textTransform: 'uppercase' }}
+            className="font-bold text-[#0F172A] leading-tight mb-4 text-[28px] sm:text-[32px] md:text-[36px] lg:text-[40px]"
           >
-            Our Certifications
+            Our <span className="text-[#1E5C96]">Certifications</span>
           </h2>
-          <div className="w-[40px] h-[3px] bg-[#1B84C6] mx-auto mb-3" />
-          <p className="text-[#5E6E82] text-[12px] sm:text-[14px] font-medium max-w-xl mx-auto leading-[165%]">
-            We operate with the highest levels of compliance and integrity, fully certified by national authorities.
+          <p className="text-[#64748B] text-[14px] sm:text-[15px] font-medium max-w-2xl mx-auto leading-[1.7]">
+            We operate with the highest levels of compliance and integrity, fully certified by national authorities to ensure secure and transparent business.
           </p>
-        </div>
+        </motion.div>
 
         {/* Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-px bg-[#0B2D4D]">
-          {certs.map((cert) => (
-            <a
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+          {certs.map((cert, index) => (
+            <motion.a
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.5, delay: index * 0.15, ease: "easeOut" }}
               key={cert.id}
               href={cert.pdf}
               target="_blank"
               rel="noreferrer"
-              className="group relative overflow-hidden flex flex-col bg-[#0B2D4D] hover:bg-[#1B84C6] transition-all duration-300 industrial-card cursor-pointer"
-              style={{ borderBottom: 'none', textDecoration: 'none' }}
+              className="group relative flex flex-col bg-white border border-[rgba(0,0,0,0.05)] shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.08)] hover:-translate-y-1 rounded-xl p-8 transition-all duration-300"
+              style={{ textDecoration: 'none' }}
             >
-              <div className="h-[3px] sm:h-[4px] bg-[#1B84C6] group-hover:bg-white/30 transition-colors w-full" />
+              <div className="absolute top-0 left-0 w-full h-[4px] bg-[#1E5C96] opacity-0 group-hover:opacity-100 transition-opacity" />
 
-              <div className="p-5 sm:p-6 md:p-8 flex flex-col items-start flex-grow">
-                {/* Icon + Label row */}
-                <div className="flex items-center gap-3 sm:gap-4 mb-4 sm:mb-6">
-                  <div
-                    className="w-11 h-11 sm:w-14 sm:h-14 bg-[#1B84C6] group-hover:bg-white/20 flex items-center justify-center flex-shrink-0 transition-colors duration-300"
-                    style={{ clipPath: 'polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 7px 100%, 0 calc(100% - 7px))' }}
-                  >
-                    <FileCheck2 size={22} className="text-white" strokeWidth={1.5} />
-                  </div>
-                  <span
-                    className="font-black text-white leading-none"
-                    style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: 'clamp(28px, 5vw, 40px)', letterSpacing: '0.1em' }}
-                  >
-                    {cert.label}
-                  </span>
-                </div>
-
-                <h3
-                  className="font-black text-white leading-tight mb-2 sm:mb-3"
-                  style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: 'clamp(17px, 3vw, 22px)', textTransform: 'uppercase' }}
+              {/* Icon + Label row */}
+              <div className="flex items-center gap-4 mb-6">
+                <div
+                  className="w-14 h-14 bg-[#F1F5F9] group-hover:bg-[#1E5C96] flex items-center justify-center flex-shrink-0 transition-colors duration-300 rounded-lg border border-[rgba(0,0,0,0.03)]"
                 >
-                  {cert.title}
-                </h3>
-                <p className="text-[#5E6E82] group-hover:text-white/70 text-[12px] sm:text-[13px] font-medium leading-[160%] transition-colors mb-4">
-                  {cert.description}
-                </p>
-
-                <div className="mt-auto pt-2 flex items-center gap-2 text-[#5E6E82] group-hover:text-white transition-colors text-[11px] font-bold uppercase tracking-wider">
-                  View Certificate <span className="text-[14px]">→</span>
+                  <FileCheck2 size={24} className="text-[#1E5C96] group-hover:text-white transition-colors" strokeWidth={2.5} />
                 </div>
+                <span
+                  className="font-bold text-[#0F172A] text-[24px] sm:text-[26px] md:text-[28px]"
+                >
+                  {cert.label}
+                </span>
               </div>
 
-              <span
-                className="absolute bottom-2 right-4 font-black text-white/5 group-hover:text-white/10 transition-colors pointer-events-none"
-                style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: 'clamp(50px, 8vw, 80px)', lineHeight: 1 }}
+              <h3
+                className="font-bold text-[#0F172A] leading-tight mb-3 text-[18px] sm:text-[19px] md:text-[20px]"
               >
-                {cert.id.toString().padStart(2, '0')}
-              </span>
-            </a>
+                {cert.title}
+            </h3>
+              <p className="text-[#64748B] text-[13px] sm:text-[14px] font-medium leading-[1.6] mb-8 flex-grow">
+                {cert.description}
+              </p>
+
+              <div className="mt-auto flex items-center gap-2 text-[#1E5C96] font-bold text-[12px] uppercase tracking-[0.1em]">
+                View Certificate <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+              </div>
+            </motion.a>
           ))}
         </div>
       </Container>

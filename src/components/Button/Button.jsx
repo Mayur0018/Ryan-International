@@ -7,13 +7,13 @@ const Button = ({ children, variant = 'primary', className = '', showArrow = fal
   const variants = {
     primary: 'btn-primary',
     secondary: [
-      'bg-transparent text-[#0A2239] border-2 border-[#0F2032]',
-      'hover:bg-[#0B2D4D] hover:text-white active:scale-[0.98]',
+      'bg-transparent text-[#071019] border-2 border-[#04203B]',
+      'hover:bg-[#04203B] hover:text-white active:scale-[0.98]',
       'px-6 h-[44px]',
     ].join(' '),
     white: [
-      'bg-white text-[#1B84C6] border-2 border-white',
-      'hover:bg-[#1B84C6] hover:text-white hover:border-[#1B84C6] active:scale-[0.98]',
+      'bg-white text-[#1E5C96] border-2 border-white',
+      'hover:bg-[#1E5C96] hover:text-white hover:border-[#1E5C96] active:scale-[0.98]',
       'px-6 h-[44px]',
     ].join(' '),
   };
