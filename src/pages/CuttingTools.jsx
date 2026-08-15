@@ -9,6 +9,12 @@ import blade2 from '../assets/Cutter Blade/blade-2.png';
 import blade3 from '../assets/Cutter Blade/blade-3.png';
 import blade4 from '../assets/Cutter Blade/blade-4.png';
 import blade5 from '../assets/Cutter Blade/blade-5.png';
+import blade6 from '../assets/Cutter Blade/blade-6.jpeg';
+import blade7 from '../assets/Cutter Blade/blade-7.jpeg';
+import blade8 from '../assets/Cutter Blade/blade-8.jpeg';
+import blade9 from '../assets/Cutter Blade/blade-9.jpeg';
+import blade10 from '../assets/Cutter Blade/blade-10.jpeg';
+import coredrillImg from '../assets/Drilling Tools/Coredrill bit/coredrill-bit-1.jpeg';
 
 const specs = [
   { label: 'Material', value: 'Premium Diamond Segment' },
@@ -31,6 +37,11 @@ const gallery = [
   blade3,
   blade4,
   blade5,
+  blade6,
+  blade7,
+  blade8,
+  blade9,
+  blade10,
 ];
 
 const CuttingTools = () => {
@@ -42,7 +53,7 @@ const CuttingTools = () => {
       {/* â”€â”€ Hero Banner â”€â”€ */}
       <div className="relative w-full h-[260px] md:h-[320px] overflow-hidden">
         <img
-          src="https://images.unsplash.com/photo-1504148455328-c376907d081c?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80"
+          src={blade3}
           alt="Cutting Tools Banner"
           className="w-full h-full object-cover object-center"
         />
@@ -201,9 +212,9 @@ const CuttingTools = () => {
             >
               <div className="w-[90px] h-[70px] rounded-[10px] overflow-hidden shrink-0">
                 <img
-                  src="https://images.unsplash.com/photo-1572981779307-38b8cabb2407?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80"
+                  src={coredrillImg}
                   alt="Drilling Tools"
-                  className="w-full h-full object-cover group-hover:scale-[1.05] transition-transform duration-300"
+                  className="w-full h-full object-contain group-hover:scale-[1.05] transition-transform duration-300"
                 />
               </div>
               <div>

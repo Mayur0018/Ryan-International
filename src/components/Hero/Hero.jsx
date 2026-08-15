@@ -2,6 +2,7 @@ import React from 'react';
 import Container from '../Container/Container';
 import { ArrowRight } from 'lucide-react';
 import { motion } from 'framer-motion';
+import heroToolImg from '../../assets/Drilling Tools/Corebit segment/corebit-segment-1.jpeg';
 
 const Hero = () => {
   return (
@@ -103,7 +104,7 @@ const Hero = () => {
           className="w-full md:w-1/2 h-[300px] md:h-[500px] mt-12 md:mt-0 relative z-10"
         >
           <img
-            src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+            src={heroToolImg}
             alt="Industrial Tools"
             className="w-full h-full object-cover rounded-tl-[80px] rounded-br-[80px] shadow-2xl border-4 border-white/20"
           />

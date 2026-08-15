@@ -5,12 +5,13 @@ import { ArrowRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 import blade1Img from '../../assets/Cutter Blade/blade-1.png';
+import coredrillImg from '../../assets/Drilling Tools/Coredrill bit/coredrill-bit-1.jpeg';
 
 const productsList = [
   {
     id: 1,
     title: 'Drilling Tools',
-    image: 'https://images.unsplash.com/photo-1572981779307-38b8cabb2407?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+    image: coredrillImg,
     link: '/products/drilling-tools',
   },
   {
