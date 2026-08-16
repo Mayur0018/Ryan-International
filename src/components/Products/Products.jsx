@@ -24,7 +24,7 @@ const productsList = [
 
 const Products = () => {
   return (
-    <section id="products" className="py-16 md:py-24 bg-[#0B1F33]">
+    <section id="products" className="py-16 md:py-24 bg-[#F8FAFC]">
       <Container>
         {/* Heading */}
         <motion.div 
@@ -35,16 +35,16 @@ const Products = () => {
           className="text-center mb-16"
         >
           <div className="flex items-center justify-center gap-4 mb-4">
-            <div className="w-12 h-[1px] bg-[rgba(255,255,255,0.2)]" />
-            <span className="text-[13px] font-bold text-[#D9E1E8] uppercase tracking-[0.15em]">
+            <div className="w-12 h-[1px] bg-[#94A3B8]" />
+            <span className="text-[13px] font-bold text-[#1E5C96] uppercase tracking-[0.15em]">
               OUR PRODUCTS
             </span>
-            <div className="w-12 h-[1px] bg-[rgba(255,255,255,0.2)]" />
+            <div className="w-12 h-[1px] bg-[#94A3B8]" />
           </div>
           <h2
-            className="font-bold text-white leading-tight text-[28px] sm:text-[32px] md:text-[36px] lg:text-[40px]"
+            className="font-bold text-[#0F172A] leading-tight text-[28px] sm:text-[32px] md:text-[36px] lg:text-[40px]"
           >
-            Solutions for Every <span className="text-[#F47B20]">Industry Need</span>
+            Solutions for Every <span className="text-[#1E5C96]">Industry Need</span>
           </h2>
         </motion.div>
 
@@ -61,10 +61,10 @@ const Products = () => {
             >
               <Link
                 to={product.link}
-                className="group mockup-card p-0 flex flex-col h-full bg-[#263746] hover:border-[#F47B20]/30"
+                className="group mockup-card p-0 flex flex-col h-full bg-white hover:border-[#1E5C96]/30"
               >
               {/* Image Container */}
-              <div className="w-full aspect-[4/3] bg-[#1A2F44] overflow-hidden p-6 flex items-center justify-center border-b border-[rgba(255,255,255,0.05)]">
+              <div className="w-full aspect-[4/3] bg-[#F1F5F9] overflow-hidden p-6 flex items-center justify-center border-b border-[rgba(0,0,0,0.05)]">
                 <img
                   src={product.image}
                   alt={product.title}
@@ -76,14 +76,14 @@ const Products = () => {
               <div className="p-6 flex items-center justify-between mt-auto">
                 <div className="flex flex-col">
                   {/* Small blue underline decorative element */}
-                  <div className="w-6 h-1 bg-[#F47B20] mb-3" />
-                  <h3 className="font-bold text-white text-[16px] group-hover:text-white transition-colors">
+                  <div className="w-6 h-1 bg-[#1E5C96] mb-3" />
+                  <h3 className="font-bold text-[#0F172A] text-[16px] group-hover:text-[#1E5C96] transition-colors">
                     {product.title}
                   </h3>
                 </div>
                 
                 {/* Arrow Button */}
-                <div className="w-10 h-10 rounded-full bg-[#F47B20] text-white flex items-center justify-center group-hover:bg-[#E06A17] transition-colors flex-shrink-0 shadow-md">
+                <div className="w-10 h-10 rounded-full bg-[#04203B] text-white flex items-center justify-center group-hover:bg-[#1E5C96] transition-colors flex-shrink-0 shadow-md">
                   <ArrowRight size={18} strokeWidth={2.5} />
                 </div>
               </div>

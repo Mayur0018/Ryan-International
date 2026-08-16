@@ -7,32 +7,32 @@ const FeatureStrip = () => {
   const features = [
     { 
       id: 1, 
-      icon: <ShieldCheck size={28} className="text-white" strokeWidth={1.5} />, 
+      icon: <ShieldCheck size={28} className="text-[#1E5C96]" strokeWidth={1.5} />, 
       title: "Premium Quality", 
       description: "Imported high-grade glass from trusted global manufacturers." 
     },
     { 
       id: 2, 
-      icon: <Target size={28} className="text-white" strokeWidth={1.5} />, 
+      icon: <Target size={28} className="text-[#1E5C96]" strokeWidth={1.5} />, 
       title: "Wide Range", 
       description: "Clear float, patterned, painted, and decorative glass in multiple thicknesses and finishes." 
     },
     { 
       id: 3, 
-      icon: <Globe size={28} className="text-white" strokeWidth={1.5} />, 
+      icon: <Globe size={28} className="text-[#1E5C96]" strokeWidth={1.5} />, 
       title: "Wholesale Pricing", 
       description: "Competitive rates for bulk buyers and distributors." 
     },
     { 
       id: 4, 
-      icon: <Headphones size={28} className="text-white" strokeWidth={1.5} />, 
+      icon: <Headphones size={28} className="text-[#1E5C96]" strokeWidth={1.5} />, 
       title: "Customer Support", 
       description: "Assistance with product selection and bulk order management." 
     },
   ];
 
   return (
-    <div className="relative w-full z-20 bg-[#0B1F33] border-y border-[rgba(255,255,255,0.05)]">
+    <div className="relative w-full z-20 bg-[#04203B] border-y border-[rgba(255,255,255,0.05)]">
       <Container>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
           {features.map((item, index) => (
@@ -49,7 +49,7 @@ const FeatureStrip = () => {
               `}
             >
               <div
-                className="w-12 h-12 flex flex-col items-center justify-center bg-transparent rounded-full border border-[rgba(255,255,255,0.2)] flex-shrink-0"
+                className="w-12 h-12 flex flex-col items-center justify-center bg-[rgba(255,255,255,0.08)] rounded-full border border-[rgba(255,255,255,0.15)] flex-shrink-0"
               >
                 {item.icon}
               </div>
@@ -59,7 +59,7 @@ const FeatureStrip = () => {
                 >
                   {item.title}
                 </span>
-                <span className="text-[13px] font-medium text-[#D9E1E8] leading-[1.5]">
+                <span className="text-[13px] font-medium text-[#94A3B8] leading-[1.5]">
                   {item.description}
                 </span>
               </div>
