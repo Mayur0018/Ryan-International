@@ -64,7 +64,7 @@ const Products = () => {
                 className="group mockup-card p-0 flex flex-col h-full bg-[#263746] hover:border-[#F47B20]/30"
               >
               {/* Image Container */}
-              <div className="w-full aspect-[4/3] bg-white overflow-hidden p-6 flex items-center justify-center border-b border-[rgba(255,255,255,0.05)]">
+              <div className="w-full aspect-[4/3] bg-[#0B1F33] overflow-hidden p-6 flex items-center justify-center border-b border-[rgba(255,255,255,0.05)]">
                 <img
                   src={product.image}
                   alt={product.title}

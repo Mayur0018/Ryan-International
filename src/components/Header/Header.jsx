@@ -46,7 +46,7 @@ const Header = () => {
             <img
               src={logoImg}
               alt="Ryan International"
-              className="w-full h-auto object-contain scale-[1.5] md:scale-[1.8] origin-left brightness-0 invert"
+              className="w-full h-auto object-contain scale-[1.5] md:scale-[1.8] origin-left"
             />
           </Link>
 

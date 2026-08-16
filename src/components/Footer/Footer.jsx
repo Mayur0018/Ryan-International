@@ -90,7 +90,7 @@ const Footer = () => {
             <div className="sm:col-span-2 lg:col-span-1">
               {/* Logo */}
               <Link to="/" className="flex items-center gap-3 mb-6">
-                <img src={logoImg} alt="Ryan International" className="w-[120px] sm:w-[150px] h-auto object-contain brightness-0 invert" />
+                <img src={logoImg} alt="Ryan International" className="w-[120px] sm:w-[150px] h-auto object-contain" />
               </Link>
 
               <p className="text-[#D9E1E8] text-[13px] font-medium leading-[1.7] mb-8">
