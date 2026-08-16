@@ -32,7 +32,7 @@ const FeatureStrip = () => {
   ];
 
   return (
-    <div className="relative w-full z-20 bg-[#04203B] border-y border-[rgba(255,255,255,0.05)]">
+    <div className="relative w-full z-20 bg-[#0B1F33] border-y border-[rgba(255,255,255,0.05)]">
       <Container>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
           {features.map((item, index) => (
@@ -59,7 +59,7 @@ const FeatureStrip = () => {
                 >
                   {item.title}
                 </span>
-                <span className="text-[13px] font-medium text-[#94A3B8] leading-[1.5]">
+                <span className="text-[13px] font-medium text-[#D9E1E8] leading-[1.5]">
                   {item.description}
                 </span>
               </div>

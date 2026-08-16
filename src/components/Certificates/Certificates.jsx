@@ -34,7 +34,7 @@ const certs = [
 
 const Certificates = () => {
   return (
-    <section id="certificates" className="py-16 md:py-24 bg-[#F8FAFC]">
+    <section id="certificates" className="py-16 md:py-24 bg-[#0B1F33]">
       <Container>
         {/* Heading */}
         <motion.div 
@@ -45,18 +45,18 @@ const Certificates = () => {
           className="text-center mb-16"
         >
           <div className="flex items-center justify-center gap-4 mb-4">
-            <div className="w-12 h-[1px] bg-[#94A3B8]" />
-            <span className="text-[13px] font-bold text-[#1E5C96] uppercase tracking-[0.15em]">
+            <div className="w-12 h-[1px] bg-[rgba(255,255,255,0.2)]" />
+            <span className="text-[13px] font-bold text-[#F47B20] uppercase tracking-[0.15em]">
               Trusted & Verified
             </span>
-            <div className="w-12 h-[1px] bg-[#94A3B8]" />
+            <div className="w-12 h-[1px] bg-[rgba(255,255,255,0.2)]" />
           </div>
           <h2
-            className="font-bold text-[#0F172A] leading-tight mb-4 text-[28px] sm:text-[32px] md:text-[36px] lg:text-[40px]"
+            className="font-bold text-white leading-tight mb-4 text-[28px] sm:text-[32px] md:text-[36px] lg:text-[40px]"
           >
-            Our <span className="text-[#1E5C96]">Certifications</span>
+            Our <span className="text-[#F47B20]">Certifications</span>
           </h2>
-          <p className="text-[#64748B] text-[14px] sm:text-[15px] font-medium max-w-2xl mx-auto leading-[1.7]">
+          <p className="text-[#D9E1E8] text-[14px] sm:text-[15px] font-medium max-w-2xl mx-auto leading-[1.7]">
             We operate with the highest levels of compliance and integrity, fully certified by national authorities to ensure secure and transparent business.
           </p>
         </motion.div>
@@ -73,35 +73,35 @@ const Certificates = () => {
               href={cert.pdf}
               target="_blank"
               rel="noreferrer"
-              className="group relative flex flex-col bg-white border border-[rgba(0,0,0,0.05)] shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.08)] hover:-translate-y-1 rounded-xl p-8 transition-all duration-300"
+              className="group relative flex flex-col bg-[#263746] border border-[rgba(255,255,255,0.05)] shadow-[0_4px_20px_rgba(0,0,0,0.3)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.4)] hover:-translate-y-1 rounded-xl p-8 transition-all duration-300"
               style={{ textDecoration: 'none' }}
             >
-              <div className="absolute top-0 left-0 w-full h-[4px] bg-[#1E5C96] opacity-0 group-hover:opacity-100 transition-opacity" />
+              <div className="absolute top-0 left-0 w-full h-[4px] bg-[#F47B20] opacity-0 group-hover:opacity-100 transition-opacity" />
 
               {/* Icon + Label row */}
               <div className="flex items-center gap-4 mb-6">
                 <div
-                  className="w-14 h-14 bg-[#F1F5F9] group-hover:bg-[#1E5C96] flex items-center justify-center flex-shrink-0 transition-colors duration-300 rounded-lg border border-[rgba(0,0,0,0.03)]"
+                  className="w-14 h-14 bg-[#0B1F33] group-hover:bg-[#E06A17] flex items-center justify-center flex-shrink-0 transition-colors duration-300 rounded-lg border border-[rgba(255,255,255,0.03)]"
                 >
-                  <FileCheck2 size={24} className="text-[#1E5C96] group-hover:text-white transition-colors" strokeWidth={2.5} />
+                  <FileCheck2 size={24} className="text-[#F47B20] group-hover:text-white transition-colors" strokeWidth={2.5} />
                 </div>
                 <span
-                  className="font-bold text-[#0F172A] text-[24px] sm:text-[26px] md:text-[28px]"
+                  className="font-bold text-white text-[24px] sm:text-[26px] md:text-[28px]"
                 >
                   {cert.label}
                 </span>
               </div>
 
               <h3
-                className="font-bold text-[#0F172A] leading-tight mb-3 text-[18px] sm:text-[19px] md:text-[20px]"
+                className="font-bold text-white leading-tight mb-3 text-[18px] sm:text-[19px] md:text-[20px]"
               >
                 {cert.title}
             </h3>
-              <p className="text-[#64748B] text-[13px] sm:text-[14px] font-medium leading-[1.6] mb-8 flex-grow">
+              <p className="text-[#D9E1E8] text-[13px] sm:text-[14px] font-medium leading-[1.6] mb-8 flex-grow">
                 {cert.description}
               </p>
 
-              <div className="mt-auto flex items-center gap-2 text-[#1E5C96] font-bold text-[12px] uppercase tracking-[0.1em]">
+              <div className="mt-auto flex items-center gap-2 text-[#F47B20] font-bold text-[12px] uppercase tracking-[0.1em]">
                 View Certificate <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
               </div>
             </motion.a>

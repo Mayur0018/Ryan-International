@@ -31,19 +31,19 @@
 }
 
 @theme {
-  --color-primary-blue: #04203B;
-  --color-hover-blue: #1E5C96;
-  --color-light-blue: #38BDF8;
+  --color-primary-blue: #F47B20;
+  --color-hover-blue: #E06A17;
+  --color-light-blue: #F47B20;
   
-  --color-bg-primary: #FFFFFF;
-  --color-bg-secondary: #F8FAFC;
-  --color-bg-section: #F1F5F9;
+  --color-bg-primary: #0B1F33;
+  --color-bg-secondary: #263746;
+  --color-bg-section: #263746;
   
-  --color-text-primary: #0F172A;
-  --color-text-secondary: #475569;
-  --color-text-muted: #94A3B8;
+  --color-text-primary: #FFFFFF;
+  --color-text-secondary: #D9E1E8;
+  --color-text-muted: #A0B0BF;
 
-  --color-border-color: rgba(0, 0, 0, 0.08);
+  --color-border-color: rgba(255, 255, 255, 0.1);
 
   --color-success: #22C55E;
   --color-warning: #F59E0B;
@@ -107,7 +107,7 @@
 .btn-primary:hover {
   background: var(--color-hover-blue);
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(4, 32, 59, 0.2);
+  box-shadow: 0 4px 12px rgba(244, 123, 32, 0.2);
 }
 
 .btn-secondary {
@@ -129,15 +129,15 @@
 .btn-secondary:hover {
   background: var(--color-bg-secondary);
   transform: translateY(-1px);
-  border-color: rgba(0,0,0,0.15);
+  border-color: rgba(255,255,255,0.15);
 }
 
 /* -- Card styling (Mockup) -- */
 .mockup-card {
-  background: #FFFFFF;
+  background: var(--color-bg-secondary);
   border-radius: 12px;
-  border: 1px solid rgba(0, 0, 0, 0.05);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+  border: 1px solid var(--color-border-color);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
   padding: 24px;
   transition: all 0.3s ease-in-out;
   position: relative;
@@ -146,6 +146,6 @@
 
 .mockup-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
-  border-color: rgba(0,0,0,0.08);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+  border-color: rgba(255,255,255,0.2);
 }
