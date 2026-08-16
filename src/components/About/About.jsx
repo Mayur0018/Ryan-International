@@ -3,10 +3,10 @@ import { ArrowRight, Users, Globe, Award, Package } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 const stats = [
-  { id: 1, icon: <Users size={24} className="text-[#F47B20]" strokeWidth={2} />, value: '500+', label: 'Happy Clients' },
-  { id: 2, icon: <Globe size={24} className="text-[#F47B20]" strokeWidth={2} />, value: '25+', label: 'Countries Served' },
-  { id: 3, icon: <Award size={24} className="text-[#F47B20]" strokeWidth={2} />, value: '15+', label: 'Years of Experience' },
-  { id: 4, icon: <Package size={24} className="text-[#F47B20]" strokeWidth={2} />, value: '1000+', label: 'Products' },
+  { id: 1, icon: <Users size={24} className="text-white" strokeWidth={2} />, value: '500+', label: 'Happy Clients' },
+  { id: 2, icon: <Globe size={24} className="text-white" strokeWidth={2} />, value: '25+', label: 'Countries Served' },
+  { id: 3, icon: <Award size={24} className="text-white" strokeWidth={2} />, value: '15+', label: 'Years of Experience' },
+  { id: 4, icon: <Package size={24} className="text-white" strokeWidth={2} />, value: '1000+', label: 'Products' },
 ];
 
 const About = () => {
@@ -22,10 +22,10 @@ const About = () => {
         className="w-full lg:w-1/2 bg-[#0B1F33] py-16 md:py-24 px-6 sm:px-12 lg:px-20 xl:px-32 flex flex-col justify-center"
       >
         <div className="flex items-center gap-4 mb-6">
-          <span className="text-[13px] font-bold text-[#F47B20] uppercase tracking-[0.15em]">
+          <span className="text-[13px] font-bold text-[#D9E1E8] uppercase tracking-[0.15em]">
             ABOUT US
           </span>
-          <div className="w-12 h-[1px] bg-[#F47B20]" />
+          <div className="w-12 h-[1px] bg-[rgba(255,255,255,0.2)]" />
         </div>
         
         <h2
@@ -64,7 +64,7 @@ const About = () => {
               <h3 className="text-white font-bold text-[28px] md:text-[32px] leading-none mb-2">
                 {stat.value}
               </h3>
-              <p className="text-[#F47B20] font-medium text-[14px]">
+              <p className="text-[#D9E1E8] font-medium text-[14px]">
                 {stat.label}
               </p>
             </div>

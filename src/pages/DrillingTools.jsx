@@ -53,7 +53,7 @@ const ToolCategoryCard = ({ id, name, headline, description, specs, features, im
       </div>
       {/* Details */}
       <div className={`flex flex-col ${flip ? 'lg:order-1' : ''}`}>
-        <span className="inline-flex items-center bg-[#F47B20]/20 text-[#F47B20] text-[11px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-full border border-[#F47B20]/20 w-fit mb-3">
+        <span className="inline-flex items-center bg-[rgba(255,255,255,0.1)] text-[#D9E1E8] text-[11px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-full border border-[rgba(255,255,255,0.1)] w-fit mb-3">
           {name}
         </span>
         <h2 className="text-[20px] md:text-[26px] font-bold text-white mb-2 leading-tight">
@@ -141,7 +141,7 @@ const DrillingTools = () => {
         <Container>
           <Link
             to="/"
-            className="inline-flex items-center gap-2 text-[13px] font-medium text-[#F47B20] hover:text-white transition-colors"
+            className="inline-flex items-center gap-2 text-[13px] font-medium text-[#D9E1E8] hover:text-white transition-colors"
           >
             <ArrowLeft size={15} strokeWidth={2} />
             Back to Home
@@ -162,7 +162,7 @@ const DrillingTools = () => {
               <a
                 key={item.id}
                 href={`#${item.id}`}
-                className="flex-shrink-0 px-4 py-1.5 rounded-full text-[12px] font-semibold text-[#D9E1E8] hover:bg-[#F47B20]/20 hover:text-[#F47B20] transition-all border border-transparent hover:border-[#F47B20]/20"
+                className="flex-shrink-0 px-4 py-1.5 rounded-full text-[12px] font-semibold text-[#D9E1E8] hover:bg-[rgba(255,255,255,0.08)] hover:text-white transition-all border border-transparent hover:border-[rgba(255,255,255,0.1)]"
               >
                 {item.label}
               </a>
@@ -278,14 +278,14 @@ const DrillingTools = () => {
           <div className="flex flex-wrap items-center gap-6">
             <p className="text-[13px] font-semibold text-white">Get in touch for pricing & custom orders:</p>
             <div className="flex flex-wrap gap-5">
-              <a href="tel:+918799600155" className="flex items-center gap-2 text-[12px] text-[#D9E1E8] hover:text-[#F47B20] transition-colors font-medium">
-                <Phone size={13} className="text-[#F47B20]" /> +91 8799600155
+              <a href="tel:+918799600155" className="flex items-center gap-2 text-[12px] text-[#D9E1E8] hover:text-white transition-colors font-medium">
+                <Phone size={13} className="text-[#D9E1E8]" /> +91 8799600155
               </a>
-              <a href="mailto:theryan0007@gmail.com" className="flex items-center gap-2 text-[12px] text-[#D9E1E8] hover:text-[#F47B20] transition-colors font-medium">
-                <Mail size={13} className="text-[#F47B20]" /> theryan0007@gmail.com
+              <a href="mailto:theryan0007@gmail.com" className="flex items-center gap-2 text-[12px] text-[#D9E1E8] hover:text-white transition-colors font-medium">
+                <Mail size={13} className="text-[#D9E1E8]" /> theryan0007@gmail.com
               </a>
-              <a href="http://www.theryaninternational.com" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-[12px] text-[#D9E1E8] hover:text-[#F47B20] transition-colors font-medium">
-                <Globe size={13} className="text-[#F47B20]" /> theryaninternational.com
+              <a href="http://www.theryaninternational.com" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-[12px] text-[#D9E1E8] hover:text-white transition-colors font-medium">
+                <Globe size={13} className="text-[#D9E1E8]" /> theryaninternational.com
               </a>
             </div>
           </div>
@@ -309,11 +309,11 @@ const DrillingTools = () => {
                 />
               </div>
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-widest text-[#F47B20] bg-[#F47B20]/20 px-2 py-0.5 rounded-full">Blades</span>
+                <span className="text-[10px] font-bold uppercase tracking-widest text-[#D9E1E8] bg-[rgba(255,255,255,0.1)] px-2 py-0.5 rounded-full">Blades</span>
                 <h4 className="text-[15px] font-semibold text-white mt-1">Cutting Tools</h4>
                 <p className="text-[#D9E1E8] text-[12px] font-medium mt-0.5">Granite, Marble & Sandstone</p>
               </div>
-              <ArrowLeft size={16} className="ml-auto text-[#D9E1E8] rotate-180 group-hover:text-[#F47B20] transition-colors shrink-0" />
+              <ArrowLeft size={16} className="ml-auto text-[#D9E1E8] rotate-180 group-hover:text-white transition-colors shrink-0" />
             </Link>
           </div>
         </Container>

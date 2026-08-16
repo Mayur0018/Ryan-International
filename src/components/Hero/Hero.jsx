@@ -41,7 +41,7 @@ const Hero = () => {
         >
           {/* Tag */}
           <motion.div variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } } }} className="flex items-center gap-3 mb-6">
-            <span className="text-[12px] font-bold text-[#F47B20] uppercase tracking-[0.15em]">
+            <span className="text-[12px] font-bold text-[#D9E1E8] uppercase tracking-[0.15em]">
               Welcome to Ryan International
             </span>
           </motion.div>
@@ -85,13 +85,13 @@ const Hero = () => {
             </button>
 
             <button
-              className="uppercase text-[12px] font-bold text-white hover:text-[#F47B20] transition-colors flex items-center gap-2 tracking-wider"
+              className="uppercase text-[12px] font-bold text-white/70 hover:text-white transition-colors flex items-center gap-2 tracking-wider"
               onClick={() => {
                 const el = document.getElementById('contact');
                 if (el) el.scrollIntoView({ behavior: 'smooth' });
               }}
             >
-              Get in Touch <ArrowRight size={14} strokeWidth={2.5} className="text-[#F47B20]" />
+              Get in Touch <ArrowRight size={14} strokeWidth={2.5} className="text-white/70" />
             </button>
           </motion.div>
         </motion.div>

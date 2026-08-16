@@ -36,7 +36,7 @@ const Products = () => {
         >
           <div className="flex items-center justify-center gap-4 mb-4">
             <div className="w-12 h-[1px] bg-[rgba(255,255,255,0.2)]" />
-            <span className="text-[13px] font-bold text-[#F47B20] uppercase tracking-[0.15em]">
+            <span className="text-[13px] font-bold text-[#D9E1E8] uppercase tracking-[0.15em]">
               OUR PRODUCTS
             </span>
             <div className="w-12 h-[1px] bg-[rgba(255,255,255,0.2)]" />
@@ -64,11 +64,11 @@ const Products = () => {
                 className="group mockup-card p-0 flex flex-col h-full bg-[#263746] hover:border-[#F47B20]/30"
               >
               {/* Image Container */}
-              <div className="w-full aspect-[4/3] bg-[#0B1F33] overflow-hidden p-6 flex items-center justify-center border-b border-[rgba(255,255,255,0.05)]">
+              <div className="w-full aspect-[4/3] bg-[#1A2F44] overflow-hidden p-6 flex items-center justify-center border-b border-[rgba(255,255,255,0.05)]">
                 <img
                   src={product.image}
                   alt={product.title}
-                  className="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-500 mix-blend-multiply"
+                  className="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-500"
                 />
               </div>
 
@@ -77,7 +77,7 @@ const Products = () => {
                 <div className="flex flex-col">
                   {/* Small blue underline decorative element */}
                   <div className="w-6 h-1 bg-[#F47B20] mb-3" />
-                  <h3 className="font-bold text-white text-[16px] group-hover:text-[#F47B20] transition-colors">
+                  <h3 className="font-bold text-white text-[16px] group-hover:text-white transition-colors">
                     {product.title}
                   </h3>
                 </div>

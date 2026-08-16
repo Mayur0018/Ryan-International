@@ -37,7 +37,7 @@ const Founder = () => {
                 >
                   15+
                 </p>
-                <p className="text-[10px] sm:text-[11px] text-[#F47B20] font-bold uppercase tracking-[0.1em]">Years Experience</p>
+                <p className="text-[10px] sm:text-[11px] text-[#D9E1E8] font-bold uppercase tracking-[0.1em]">Years Experience</p>
               </div>
             </div>
           </motion.div>
@@ -51,10 +51,10 @@ const Founder = () => {
             className="w-full lg:w-[58%] flex flex-col items-start mt-10 lg:mt-0 lg:pl-6"
           >
             <div className="flex items-center gap-3 mb-5">
-              <span className="text-[13px] font-bold text-[#F47B20] uppercase tracking-[0.15em]">
+              <span className="text-[13px] font-bold text-[#D9E1E8] uppercase tracking-[0.15em]">
                 Meet Our Founder
               </span>
-              <div className="w-8 h-[1px] bg-[#F47B20]" />
+              <div className="w-8 h-[1px] bg-[rgba(255,255,255,0.2)]" />
             </div>
             
             <h2
@@ -63,13 +63,13 @@ const Founder = () => {
               Ms. Hemmali
             </h2>
             
-            <p className="text-[#F47B20] font-bold text-[13px] mb-8 uppercase tracking-[0.1em]">
+            <p className="text-[#D9E1E8] font-semibold text-[13px] mb-8 uppercase tracking-[0.1em]">
               Founder & Managing Director
             </p>
 
             {/* Quote block */}
             <div className="relative bg-[#263746] border-l-[3px] border-[#F47B20] p-6 sm:p-8 mb-8 w-full rounded-r-lg">
-              <Quote size={24} className="text-[#F47B20] mb-4 opacity-40" />
+              <Quote size={24} className="text-[#D9E1E8] mb-4 opacity-40" />
               <p className="text-[#D9E1E8] text-[14px] sm:text-[15px] font-medium leading-[1.8] italic">
                 The Founder of the company is Ms. Hemmali who is having 15+ years of
                 professional experience in Business Development Strategic to build strong,

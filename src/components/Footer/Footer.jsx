@@ -129,7 +129,7 @@ const Footer = () => {
                     >
                       <ChevronRight
                         size={12}
-                        className="text-[#F47B20] group-hover:translate-x-1 transition-transform"
+                        className="text-[#D9E1E8] opacity-50 group-hover:opacity-100 group-hover:translate-x-1 transition-all"
                       />
                       {label}
                     </a>
@@ -154,7 +154,7 @@ const Footer = () => {
                     >
                       <ChevronRight
                         size={12}
-                        className="text-[#F47B20] group-hover:translate-x-1 transition-transform"
+                        className="text-[#D9E1E8] opacity-50 group-hover:opacity-100 group-hover:translate-x-1 transition-all"
                       />
                       {label}
                     </a>
@@ -176,8 +176,8 @@ const Footer = () => {
                     href="tel:+918799600155"
                     className="flex items-center gap-3 text-[#D9E1E8] text-[13px] font-medium hover:text-white transition-colors group"
                   >
-                    <div className="w-8 h-8 bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.05)] rounded flex items-center justify-center flex-shrink-0 group-hover:bg-[#E06A17] group-hover:border-[#E06A17] transition-all duration-300">
-                      <Phone size={14} className="text-[#F47B20] group-hover:text-white transition-colors" />
+                    <div className="w-8 h-8 bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.05)] rounded flex items-center justify-center flex-shrink-0 group-hover:bg-[#F47B20] group-hover:border-[#F47B20] transition-all duration-300">
+                      <Phone size={14} className="text-[#D9E1E8] group-hover:text-white transition-colors" />
                     </div>
                     +91 8799600155
                   </a>
@@ -187,8 +187,8 @@ const Footer = () => {
                     href="mailto:theryan0007@gmail.com"
                     className="flex items-center gap-3 text-[#D9E1E8] text-[13px] font-medium hover:text-white transition-colors break-all group"
                   >
-                    <div className="w-8 h-8 bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.05)] rounded flex items-center justify-center flex-shrink-0 group-hover:bg-[#E06A17] group-hover:border-[#E06A17] transition-all duration-300">
-                      <Mail size={14} className="text-[#F47B20] group-hover:text-white transition-colors" />
+                    <div className="w-8 h-8 bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.05)] rounded flex items-center justify-center flex-shrink-0 group-hover:bg-[#F47B20] group-hover:border-[#F47B20] transition-all duration-300">
+                      <Mail size={14} className="text-[#D9E1E8] group-hover:text-white transition-colors" />
                     </div>
                     theryan0007@gmail.com
                   </a>
@@ -196,7 +196,7 @@ const Footer = () => {
                 <li>
                   <div className="flex items-start gap-3 text-[#D9E1E8] text-[13px] font-medium group">
                     <div className="w-8 h-8 bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.05)] rounded flex items-center justify-center flex-shrink-0 mt-1">
-                      <MapPin size={14} className="text-[#F47B20]" />
+                      <MapPin size={14} className="text-[#D9E1E8]" />
                     </div>
                     <a
                       href="https://www.google.com/maps/place/PNTC/@23.0094163,72.5204003,17z"

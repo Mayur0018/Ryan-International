@@ -86,7 +86,7 @@ const CuttingTools = () => {
         <Container>
           <Link
             to="/"
-            className="inline-flex items-center gap-2 text-[13px] font-medium text-[#F47B20] hover:text-white transition-colors"
+            className="inline-flex items-center gap-2 text-[13px] font-medium text-[#D9E1E8] hover:text-white transition-colors"
           >
             <ArrowLeft size={15} strokeWidth={2} />
             Back to Home
@@ -133,7 +133,7 @@ const CuttingTools = () => {
               <h2 className="text-[24px] md:text-[30px] font-bold text-white mb-2 leading-tight">
                 Cutting-Edge Granite & Marble Tools
               </h2>
-              <p className="text-[#F47B20] font-semibold text-[13px] mb-6 uppercase tracking-wide">
+              <p className="text-[#D9E1E8] font-semibold text-[13px] mb-6 uppercase tracking-wide">
                 www.theryaninternational.com
               </p>
 
@@ -186,14 +186,14 @@ const CuttingTools = () => {
 
               {/* Contact strip */}
               <div className="mt-5 flex flex-wrap items-center gap-4 pt-5 border-t border-[rgba(255,255,255,0.1)]">
-                <a href="tel:+918799600155" className="flex items-center gap-2 text-[12px] text-[#D9E1E8] hover:text-[#F47B20] transition-colors font-medium">
-                  <Phone size={13} className="text-[#F47B20]" /> +91 8799600155
+                <a href="tel:+918799600155" className="flex items-center gap-2 text-[12px] text-[#D9E1E8] hover:text-white transition-colors font-medium">
+                  <Phone size={13} className="text-[#D9E1E8]" /> +91 8799600155
                 </a>
-                <a href="mailto:theryan0007@gmail.com" className="flex items-center gap-2 text-[12px] text-[#D9E1E8] hover:text-[#F47B20] transition-colors font-medium">
-                  <Mail size={13} className="text-[#F47B20]" /> theryan0007@gmail.com
+                <a href="mailto:theryan0007@gmail.com" className="flex items-center gap-2 text-[12px] text-[#D9E1E8] hover:text-white transition-colors font-medium">
+                  <Mail size={13} className="text-[#D9E1E8]" /> theryan0007@gmail.com
                 </a>
-                <a href="http://www.theryaninternational.com" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-[12px] text-[#D9E1E8] hover:text-[#F47B20] transition-colors font-medium">
-                  <Globe size={13} className="text-[#F47B20]" /> theryaninternational.com
+                <a href="http://www.theryaninternational.com" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-[12px] text-[#D9E1E8] hover:text-white transition-colors font-medium">
+                  <Globe size={13} className="text-[#D9E1E8]" /> theryaninternational.com
                 </a>
               </div>
             </div>
@@ -218,11 +218,11 @@ const CuttingTools = () => {
                 />
               </div>
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-widest text-[#F47B20] bg-[#F47B20]/10 px-2 py-0.5 rounded-full">Tools</span>
+                <span className="text-[10px] font-bold uppercase tracking-widest text-[#D9E1E8] bg-[rgba(255,255,255,0.1)] px-2 py-0.5 rounded-full">Tools</span>
                 <h4 className="text-[15px] font-semibold text-white mt-1">Drilling Tools</h4>
                 <p className="text-[#D9E1E8] text-[12px] font-medium mt-0.5">6.5mm â€“ 75mm & 2" â€“ 8" Corebits</p>
               </div>
-              <ArrowLeft size={16} className="ml-auto text-[#D9E1E8] rotate-180 group-hover:text-[#F47B20] transition-colors shrink-0" />
+              <ArrowLeft size={16} className="ml-auto text-[#D9E1E8] rotate-180 group-hover:text-white transition-colors shrink-0" />
             </Link>
           </div>
         </Container>

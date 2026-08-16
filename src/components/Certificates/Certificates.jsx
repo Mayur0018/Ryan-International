@@ -46,7 +46,7 @@ const Certificates = () => {
         >
           <div className="flex items-center justify-center gap-4 mb-4">
             <div className="w-12 h-[1px] bg-[rgba(255,255,255,0.2)]" />
-            <span className="text-[13px] font-bold text-[#F47B20] uppercase tracking-[0.15em]">
+            <span className="text-[13px] font-bold text-[#D9E1E8] uppercase tracking-[0.15em]">
               Trusted & Verified
             </span>
             <div className="w-12 h-[1px] bg-[rgba(255,255,255,0.2)]" />
@@ -83,7 +83,7 @@ const Certificates = () => {
                 <div
                   className="w-14 h-14 bg-[#0B1F33] group-hover:bg-[#E06A17] flex items-center justify-center flex-shrink-0 transition-colors duration-300 rounded-lg border border-[rgba(255,255,255,0.03)]"
                 >
-                  <FileCheck2 size={24} className="text-[#F47B20] group-hover:text-white transition-colors" strokeWidth={2.5} />
+                  <FileCheck2 size={24} className="text-white group-hover:text-white transition-colors" strokeWidth={2.5} />
                 </div>
                 <span
                   className="font-bold text-white text-[24px] sm:text-[26px] md:text-[28px]"
@@ -101,7 +101,7 @@ const Certificates = () => {
                 {cert.description}
               </p>
 
-              <div className="mt-auto flex items-center gap-2 text-[#F47B20] font-bold text-[12px] uppercase tracking-[0.1em]">
+              <div className="mt-auto flex items-center gap-2 text-[#D9E1E8] font-bold text-[12px] uppercase tracking-[0.1em]">
                 View Certificate <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
               </div>
             </motion.a>
