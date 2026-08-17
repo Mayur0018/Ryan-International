@@ -113,7 +113,7 @@ const DrillingTools = () => {
           alt="Drilling Tools Banner"
           className="w-full h-full object-cover object-center"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#F47B20]/90 via-[#F47B20]/70 to-[#F47B20]/30" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#04203B]/90 via-[#04203B]/70 to-transparent" />
         <div className="absolute inset-0 flex flex-col justify-center">
           <Container>
             <div className="flex items-center gap-2 text-white/60 text-[12px] font-medium mb-4">
@@ -162,7 +162,7 @@ const DrillingTools = () => {
               <a
                 key={item.id}
                 href={`#${item.id}`}
-                className="flex-shrink-0 px-4 py-1.5 rounded-full text-[12px] font-semibold text-[#D9E1E8] hover:bg-[rgba(255,255,255,0.08)] hover:text-white transition-all border border-transparent hover:border-[rgba(255,255,255,0.1)]"
+                className="flex-shrink-0 px-4 py-1.5 rounded-full text-[12px] font-semibold text-[#D9E1E8] hover:bg-[#F97316] hover:text-white transition-all border border-transparent hover:border-[#F97316]"
               >
                 {item.label}
               </a>

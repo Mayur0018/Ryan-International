@@ -58,7 +58,7 @@
   html, body {
     margin: 0;
     padding: 0;
-    overflow-x: hidden;
+    overflow-x: clip;
     scroll-behavior: smooth;
     font-family: 'Mona Sans', 'Inter', sans-serif;
     color: var(--color-text-primary);
@@ -93,7 +93,7 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  background: var(--color-primary-blue);
+  background: #F97316;
   color: #ffffff;
   font-size: 13px;
   font-weight: 600;
@@ -105,9 +105,9 @@
 }
 
 .btn-primary:hover {
-  background: var(--color-hover-blue);
+  background: #EA580C;
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(30, 92, 150, 0.25);
+  box-shadow: 0 4px 12px rgba(249, 115, 22, 0.25);
 }
 
 .btn-secondary {
@@ -116,12 +116,12 @@
   justify-content: center;
   gap: 8px;
   background: transparent;
-  color: var(--color-primary-blue);
+  color: #F97316;
   font-size: 13px;
   font-weight: 600;
   padding: 12px 24px;
   border-radius: 8px;
-  border: 1px solid var(--color-border-color);
+  border: 1px solid #F97316;
   cursor: pointer;
   transition: all 0.2s ease-in-out;
 }

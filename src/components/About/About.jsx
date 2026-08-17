@@ -39,8 +39,8 @@ const About = () => {
           We import premium-quality glass products ans Drilling cutting tools directly from trusted manufacturers and supply them at wholesale prices. Our collection includes clear float glass, patterned glass, painted glass, and decorative glass in various thicknesses and finishes. Designed for modern architecture and interiors, our products are ideal for windows, doors, partitions, kitchens, and furniture applications. By combining superior quality with competitive pricing,
         </p>
 
-        <button className="flex items-center gap-3 bg-white text-[#04203B] font-bold text-[13px] uppercase tracking-wider py-4 px-8 rounded-md w-fit hover:bg-[#F8FAFC] hover:shadow-lg transition-all">
-          Know More About Us <ArrowRight size={16} strokeWidth={2.5} className="text-[#1E5C96]" />
+        <button className="flex items-center gap-3 bg-[#F97316] text-white font-bold text-[13px] uppercase tracking-wider py-4 px-8 rounded-md w-fit hover:bg-[#EA580C] hover:shadow-lg transition-all">
+          Know More About Us <ArrowRight size={16} strokeWidth={2.5} className="text-white" />
         </button>
       </motion.div>
 

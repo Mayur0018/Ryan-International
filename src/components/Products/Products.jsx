@@ -83,7 +83,7 @@ const Products = () => {
                 </div>
                 
                 {/* Arrow Button */}
-                <div className="w-10 h-10 rounded-full bg-[#04203B] text-white flex items-center justify-center group-hover:bg-[#1E5C96] transition-colors flex-shrink-0 shadow-md">
+                <div className="w-10 h-10 rounded-full bg-[#F97316] text-white flex items-center justify-center group-hover:bg-[#EA580C] transition-colors flex-shrink-0 shadow-md">
                   <ArrowRight size={18} strokeWidth={2.5} />
                 </div>
               </div>

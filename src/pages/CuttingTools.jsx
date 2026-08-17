@@ -57,7 +57,7 @@ const CuttingTools = () => {
           alt="Cutting Tools Banner"
           className="w-full h-full object-cover object-center"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#F47B20]/90 via-[#F47B20]/70 to-[#F47B20]/30" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#04203B]/90 via-[#04203B]/70 to-transparent" />
         <div className="absolute inset-0 flex flex-col justify-center">
           <Container>
             {/* Breadcrumb */}

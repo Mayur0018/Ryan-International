@@ -57,7 +57,7 @@ const Header = () => {
                 <div key={index} className="relative group flex items-center">
                   <a
                     href={link.path}
-                    className="flex items-center gap-1 text-[13px] font-bold text-[#0F172A] hover:text-[#1E5C96] transition-colors relative py-2"
+                    className="flex items-center gap-1 text-[13px] font-bold text-[#0F172A] hover:text-[#F97316] transition-colors relative py-2"
                   >
                     {link.name}
                   </a>
@@ -67,7 +67,7 @@ const Header = () => {
                       <Link
                         key={ci}
                         to={child.path}
-                        className="flex items-center gap-2 px-4 py-3 text-[13px] font-semibold text-[#475569] hover:text-[#1E5C96] hover:bg-[#EEF5FB] transition-all border-b border-[#DCE3EA] last:border-0"
+                        className="flex items-center gap-2 px-4 py-3 text-[13px] font-semibold text-[#475569] hover:text-[#F97316] hover:bg-orange-50 transition-all border-b border-[#DCE3EA] last:border-0"
                       >
                         {child.name}
                       </Link>
@@ -78,11 +78,11 @@ const Header = () => {
                 <a
                   key={index}
                   href={link.path}
-                  className="relative text-[13px] font-bold text-[#0F172A] hover:text-[#1E5C96] transition-colors py-2 group"
+                  className="relative text-[13px] font-bold text-[#0F172A] hover:text-[#F97316] transition-colors py-2 group"
                 >
                   {link.name}
                   {/* Hover underline */}
-                  <span className="absolute bottom-0 left-0 w-full h-[2px] bg-[#1E5C96] scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
+                  <span className="absolute bottom-0 left-0 w-full h-[2px] bg-[#F97316] scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
                 </a>
               ),
             )}
@@ -142,7 +142,7 @@ const Header = () => {
                   <React.Fragment key={index}>
                     <a
                       href={link.path}
-                      className="flex items-center justify-between px-4 py-3 mx-2 my-1 text-[14px] font-bold text-[#0F172A] rounded-md hover:bg-[#EEF5FB] hover:text-[#1E5C96] transition-colors"
+                      className="flex items-center justify-between px-4 py-3 mx-2 my-1 text-[14px] font-bold text-[#0F172A] rounded-md hover:bg-orange-50 hover:text-[#F97316] transition-colors"
                       onClick={() => setIsMobileMenuOpen(false)}
                     >
                       {link.name}
@@ -158,10 +158,10 @@ const Header = () => {
                           <Link
                             key={ci}
                             to={child.path}
-                            className="flex items-center gap-2 px-4 py-2 my-1 text-[13px] font-semibold text-[#475569] rounded-md hover:text-[#1E5C96] hover:bg-[#EEF5FB] transition-colors"
+                            className="flex items-center gap-2 px-4 py-2 my-1 text-[13px] font-semibold text-[#475569] rounded-md hover:text-[#F97316] hover:bg-orange-50 transition-colors"
                             onClick={() => setIsMobileMenuOpen(false)}
                           >
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#1E5C96] shrink-0" />
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#F97316] shrink-0" />
                             {child.name}
                           </Link>
                         ))}

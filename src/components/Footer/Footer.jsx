@@ -4,7 +4,7 @@ import { Phone, Mail, ChevronRight, MapPin } from "lucide-react";
 import Container from "../Container/Container";
 import logoImg from "../../assets/Logo.png";
 
-/* â”€â”€ Instagram SVG icon â”€â”€ */
+/* ── Instagram SVG icon ── */
 const InstagramIcon = ({ size = 20 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
@@ -13,7 +13,7 @@ const InstagramIcon = ({ size = 20 }) => (
   </svg>
 );
 
-/* â”€â”€ Custom SVG brand icons â”€â”€ */
+/* ── Custom SVG brand icons ── */
 const LinkedInIcon = ({ size = 20 }) => (
   <svg
     width={size}
@@ -82,8 +82,8 @@ const Footer = () => {
 
   return (
     <footer>
-      {/* â”€â”€ Main Footer â”€â”€ */}
-      <div className="bg-[#04203B] pt-16 pb-10 border-t border-[#1E5C96]/30">
+      {/* ── Main Footer ── */}
+      <div className="bg-white pt-16 pb-10 border-t border-[#DCE3EA]">
         <Container>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
             {/* Brand block */}
@@ -93,7 +93,7 @@ const Footer = () => {
                 <img src={logoImg} alt="Ryan International" className="w-[120px] sm:w-[150px] h-auto object-contain" />
               </Link>
 
-              <p className="text-[#D9E1E8] text-[13px] font-medium leading-[1.7] mb-8">
+              <p className="text-[#475569] text-[13px] font-medium leading-[1.7] mb-8">
                 Transforming spaces with premium quality architectural glass and
                 industrial tools since 2009.
               </p>
@@ -105,7 +105,7 @@ const Footer = () => {
                     key={label}
                     href={href}
                     aria-label={label}
-                    className="w-9 h-9 bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.05)] rounded flex items-center justify-center text-[#94A3B8] hover:bg-[#1E5C96] hover:text-white hover:border-[#1E5C96] transition-all duration-300"
+                    className="w-9 h-9 bg-[#F8FAFC] border border-[#DCE3EA] rounded flex items-center justify-center text-[#475569] hover:bg-[#F97316] hover:text-white hover:border-[#F97316] transition-all duration-300"
                   >
                     {icon}
                   </a>
@@ -115,9 +115,7 @@ const Footer = () => {
 
             {/* Quick Links */}
             <div>
-              <h4
-                className="font-bold text-white text-[13px] uppercase tracking-[0.1em] mb-6 pb-2 border-b border-[rgba(255,255,255,0.05)]"
-              >
+              <h4 className="font-bold text-[#0F172A] text-[13px] uppercase tracking-[0.1em] mb-6 pb-2 border-b border-[#DCE3EA]">
                 Quick Links
               </h4>
               <ul className="flex flex-col gap-3">
@@ -125,11 +123,11 @@ const Footer = () => {
                   <li key={label}>
                     <a
                       href={href}
-                      className="flex items-center gap-2 text-[#D9E1E8] text-[13px] font-medium hover:text-white transition-colors group"
+                      className="flex items-center gap-2 text-[#475569] text-[13px] font-medium hover:text-[#F97316] transition-colors group"
                     >
                       <ChevronRight
                         size={12}
-                        className="text-[#D9E1E8] opacity-50 group-hover:opacity-100 group-hover:translate-x-1 transition-all"
+                        className="text-[#475569] opacity-50 group-hover:opacity-100 group-hover:text-[#F97316] group-hover:translate-x-1 transition-all"
                       />
                       {label}
                     </a>
@@ -140,9 +138,7 @@ const Footer = () => {
 
             {/* Products */}
             <div>
-              <h4
-                className="font-bold text-white text-[13px] uppercase tracking-[0.1em] mb-6 pb-2 border-b border-[rgba(255,255,255,0.05)]"
-              >
+              <h4 className="font-bold text-[#0F172A] text-[13px] uppercase tracking-[0.1em] mb-6 pb-2 border-b border-[#DCE3EA]">
                 Products
               </h4>
               <ul className="flex flex-col gap-3">
@@ -150,11 +146,11 @@ const Footer = () => {
                   <li key={label}>
                     <a
                       href={href}
-                      className="flex items-center gap-2 text-[#D9E1E8] text-[13px] font-medium hover:text-white transition-colors group"
+                      className="flex items-center gap-2 text-[#475569] text-[13px] font-medium hover:text-[#F97316] transition-colors group"
                     >
                       <ChevronRight
                         size={12}
-                        className="text-[#D9E1E8] opacity-50 group-hover:opacity-100 group-hover:translate-x-1 transition-all"
+                        className="text-[#475569] opacity-50 group-hover:opacity-100 group-hover:text-[#F97316] group-hover:translate-x-1 transition-all"
                       />
                       {label}
                     </a>
@@ -165,19 +161,17 @@ const Footer = () => {
 
             {/* Contact info */}
             <div id="contact-footer">
-              <h4
-                className="font-bold text-white text-[13px] uppercase tracking-[0.1em] mb-6 pb-2 border-b border-[rgba(255,255,255,0.05)]"
-              >
+              <h4 className="font-bold text-[#0F172A] text-[13px] uppercase tracking-[0.1em] mb-6 pb-2 border-b border-[#DCE3EA]">
                 Contact
               </h4>
               <ul className="flex flex-col gap-4">
                 <li>
                   <a
                     href="tel:+918799600155"
-                    className="flex items-center gap-3 text-[#D9E1E8] text-[13px] font-medium hover:text-white transition-colors group"
+                    className="flex items-center gap-3 text-[#475569] text-[13px] font-medium hover:text-[#F97316] transition-colors group"
                   >
-                    <div className="w-8 h-8 bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.05)] rounded flex items-center justify-center flex-shrink-0 group-hover:bg-[#1E5C96] group-hover:border-[#1E5C96] transition-all duration-300">
-                      <Phone size={14} className="text-[#94A3B8] group-hover:text-white transition-colors" />
+                    <div className="w-8 h-8 bg-[#F8FAFC] border border-[#DCE3EA] rounded flex items-center justify-center flex-shrink-0 group-hover:bg-[#F97316] group-hover:border-[#F97316] transition-all duration-300">
+                      <Phone size={14} className="text-[#475569] group-hover:text-white transition-colors" />
                     </div>
                     +91 8799600155
                   </a>
@@ -185,24 +179,24 @@ const Footer = () => {
                 <li>
                   <a
                     href="mailto:theryan0007@gmail.com"
-                    className="flex items-center gap-3 text-[#D9E1E8] text-[13px] font-medium hover:text-white transition-colors break-all group"
+                    className="flex items-center gap-3 text-[#475569] text-[13px] font-medium hover:text-[#F97316] transition-colors break-all group"
                   >
-                    <div className="w-8 h-8 bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.05)] rounded flex items-center justify-center flex-shrink-0 group-hover:bg-[#1E5C96] group-hover:border-[#1E5C96] transition-all duration-300">
-                      <Mail size={14} className="text-[#94A3B8] group-hover:text-white transition-colors" />
+                    <div className="w-8 h-8 bg-[#F8FAFC] border border-[#DCE3EA] rounded flex items-center justify-center flex-shrink-0 group-hover:bg-[#F97316] group-hover:border-[#F97316] transition-all duration-300">
+                      <Mail size={14} className="text-[#475569] group-hover:text-white transition-colors" />
                     </div>
                     theryan0007@gmail.com
                   </a>
                 </li>
                 <li>
-                  <div className="flex items-start gap-3 text-[#D9E1E8] text-[13px] font-medium group">
-                    <div className="w-8 h-8 bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.05)] rounded flex items-center justify-center flex-shrink-0 mt-1">
-                      <MapPin size={14} className="text-[#94A3B8]" />
+                  <div className="flex items-start gap-3 text-[#475569] text-[13px] font-medium group">
+                    <div className="w-8 h-8 bg-[#F8FAFC] border border-[#DCE3EA] rounded flex items-center justify-center flex-shrink-0 mt-1">
+                      <MapPin size={14} className="text-[#475569]" />
                     </div>
                     <a
                       href="https://www.google.com/maps/place/PNTC/@23.0094163,72.5204003,17z"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="hover:text-white transition-colors leading-[1.6]"
+                      className="hover:text-[#F97316] transition-colors leading-[1.6]"
                     >
                       C-1009 PNTC, Times of India Press Road,<br />Prahladnagar, Ahmedabad,<br />Gujarat - 380051
                     </a>
@@ -212,21 +206,21 @@ const Footer = () => {
             </div>
           </div>
 
-          {/* â”€â”€ Bottom bar â”€â”€ */}
-          <div className="border-t border-[rgba(255,255,255,0.05)] pt-6 pb-2 flex flex-col sm:flex-row justify-between items-center gap-4 text-center sm:text-left">
-            <p className="text-[#94A3B8] text-[12px] font-medium">
-              © {new Date().getFullYear()} <span className="text-[#38BDF8] font-bold">Ryan International</span>. All rights reserved.
+          {/* ── Bottom bar ── */}
+          <div className="border-t border-[#DCE3EA] pt-6 pb-2 flex flex-col sm:flex-row justify-between items-center gap-4 text-center sm:text-left">
+            <p className="text-[#5F6B76] text-[12px] font-medium">
+              © {new Date().getFullYear()} <span className="text-[#F97316] font-bold">Ryan International</span>. All rights reserved.
             </p>
             <div className="flex gap-6">
               <a
                 href="#"
-                className="text-[#94A3B8] text-[12px] font-medium hover:text-white transition-colors"
+                className="text-[#5F6B76] text-[12px] font-medium hover:text-[#F97316] transition-colors"
               >
                 Privacy Policy
               </a>
               <a
                 href="#"
-                className="text-[#94A3B8] text-[12px] font-medium hover:text-white transition-colors"
+                className="text-[#5F6B76] text-[12px] font-medium hover:text-[#F97316] transition-colors"
               >
                 Terms of Service
               </a>
