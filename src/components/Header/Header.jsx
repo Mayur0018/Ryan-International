@@ -38,11 +38,11 @@ const Header = () => {
         className={`sticky top-0 z-50 transition-all duration-300 ${
           isScrolled ? "bg-white shadow-md border-b border-[#DCE3EA]" : "bg-white border-b border-[#DCE3EA]"
         }`}
-        style={{ height: "120px", display: "flex", alignItems: "center" }}
+        style={{ height: "90px", display: "flex", alignItems: "center" }}
       >
         <Container className="w-full flex justify-between items-center">
           {/* ——— Logo ——— */}
-          <Link to="/" className="flex items-center shrink-0 w-[80px] sm:w-[100px] md:w-[140px]">
+          <Link to="/" className="flex items-center shrink-0 w-[80px] sm:w-[100px] md:w-[120px]">
             <img
               src={logoImg}
               alt="Ryan International"
