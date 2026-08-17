@@ -36,7 +36,7 @@ const About = () => {
         </h2>
         
         <p className="text-[#94A3B8] text-[14px] md:text-[15px] leading-[1.7] mb-10 max-w-[500px]">
-          We import premium-quality glass products ans Drilling cutting tools directly from trusted manufacturers and supply them at wholesale prices. Our collection includes clear float glass, patterned glass, painted glass, and decorative glass in various thicknesses and finishes. Designed for modern architecture and interiors, our products are ideal for windows, doors, partitions, kitchens, and furniture applications. By combining superior quality with competitive pricing,
+          We import premium-quality drilling and cutting tools directly from trusted manufacturers and supply them at competitive prices. Our collection includes high-performance diamond blades, core drill bits, and specialized cutting equipment. Designed for industrial and commercial applications, our tools deliver exceptional precision, durability, and efficiency. By combining superior quality with competitive pricing, we ensure our clients receive the best value for their projects.
         </p>
 
         <button className="flex items-center gap-3 bg-[#F97316] text-white font-bold text-[13px] uppercase tracking-wider py-4 px-8 rounded-md w-fit hover:bg-[#EA580C] hover:shadow-lg transition-all">

@@ -9,13 +9,13 @@ const FeatureStrip = () => {
       id: 1, 
       icon: <ShieldCheck size={28} className="text-[#1E5C96]" strokeWidth={1.5} />, 
       title: "Premium Quality", 
-      description: "Imported high-grade glass from trusted global manufacturers." 
+      description: "Imported high-grade industrial tools from trusted global manufacturers." 
     },
     { 
       id: 2, 
       icon: <Target size={28} className="text-[#1E5C96]" strokeWidth={1.5} />, 
       title: "Wide Range", 
-      description: "Clear float, patterned, painted, and decorative glass in multiple thicknesses and finishes." 
+      description: "Comprehensive selection of cutting blades, core bits, and drilling equipment for all applications." 
     },
     { 
       id: 3, 

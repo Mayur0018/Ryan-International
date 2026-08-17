@@ -12,7 +12,7 @@ const Mission = () => {
     {
       icon: <Compass size={20} className="text-white" strokeWidth={2} />,
       title: 'Good Quality',
-      body: 'We source glass and drilling cutting tools from trusted global manufacturers to ensure clarity, strength, and durability. We take pride in offering glass products that meet the highest international standards of clarity, strength, and durability Whether for residential interiors or large-scale commercial projects, our products deliver unmatched performance and aesthetic appeal.',
+      body: 'We source premium drilling and cutting tools from trusted global manufacturers to ensure precision, strength, and durability. We take pride in offering industrial tools that meet the highest international standards. Whether for specialized machining or large-scale industrial projects, our products deliver unmatched performance and reliability.',
     },
   ];
 

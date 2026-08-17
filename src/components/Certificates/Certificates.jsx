@@ -27,7 +27,7 @@ const certs = [
     id: 3,
     label: 'IEC',
     title: 'IEC Licensed',
-    description: "Holder of an Importer-Exporter Code — licensed to import the world's finest glass products directly.",
+    description: "Holder of an Importer-Exporter Code — licensed to import the world's finest industrial tools directly.",
     pdf: iecPdf,
   },
 ];

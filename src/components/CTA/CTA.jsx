@@ -37,7 +37,7 @@ const CTA = () => {
             <p className="text-[#64748B] text-[15px] sm:text-[16px] font-medium leading-[1.7] max-w-md mb-10">
               Connect with our experts to discuss your project requirements,
               get a tailored quote, or explore our full range of premium
-              glass and industrial tools.
+              industrial tools and services.
             </p>
             
             <div className="flex flex-col gap-6">
