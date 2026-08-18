@@ -25,7 +25,7 @@ const HeroText = () => (
 
     <motion.h1
       variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } }}
-      className="font-bold text-[#0F172A] leading-[1.05] mb-4 lg:mb-6 text-[32px] sm:text-[40px] md:text-[44px] lg:text-[48px] xl:text-[52px]"
+      className="font-bold text-[#0F172A] leading-[1.05] mb-4 lg:mb-5 text-[30px] sm:text-[36px] md:text-[36px] lg:text-[38px] xl:text-[42px]"
       style={{ letterSpacing: '-0.02em', textTransform: 'uppercase' }}
     >
       YOUR ONE STOP FOR{' '}
@@ -37,10 +37,10 @@ const HeroText = () => (
 
     <motion.div variants={{ hidden: { opacity: 0, width: 0 }, visible: { opacity: 1, width: 48 } }} className="h-[3px] lg:h-1 bg-[#F97316] mb-4 lg:mb-6" />
 
-    <motion.p variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } }} className="text-[#475569] text-[14px] md:text-[15px] lg:text-[16px] font-medium leading-[1.6] mb-8 lg:mb-10 max-w-[480px]">
+    <motion.p variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } }} className="text-[#475569] text-[14px] md:text-[15px] lg:text-[15px] font-medium leading-[1.6] mb-8 lg:mb-8 max-w-[420px]">
       Discover our premium range of industrial tools and services
       crafted for excellence and durability. Bringing innovation and
-      quality to your architecture since 2009.
+      quality to your industry since 2009.
     </motion.p>
 
     <motion.div variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } }} className="flex flex-row items-center gap-4 sm:gap-6 lg:gap-8">
@@ -64,7 +64,7 @@ const HeroText = () => (
 const Hero = () => {
   return (
     <section className="w-full bg-[#F8FAFC]">
-      
+
       {/* ── Desktop Layout (lg and up) ── */}
       <div className="hidden lg:block relative w-full">
         <img
@@ -74,7 +74,7 @@ const Hero = () => {
         />
         <div className="absolute inset-0 w-full h-full flex items-center">
           <Container className="w-full h-full flex flex-col justify-center">
-            <div className="w-[50%] xl:w-[45%]">
+            <div className="w-[45%] lg:w-[42%] xl:w-[38%]">
               <HeroText />
             </div>
           </Container>
