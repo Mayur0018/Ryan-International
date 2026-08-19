@@ -7,9 +7,6 @@ import ToolCategoryCard from '../components/ToolCategoryCard/ToolCategoryCard';
 import corebit1 from '../assets/Drilling Tools/Corebit/corebit-1.jpeg';
 import corebit2 from '../assets/Drilling Tools/Corebit/corebit-2.jpeg';
 import corebit3 from '../assets/Drilling Tools/Corebit/corebit-3.jpeg';
-import coredrillBit1 from '../assets/Drilling Tools/Coredrill bit/coredrill-bit-1.jpeg';
-import coredrillBit2 from '../assets/Drilling Tools/Coredrill bit/coredrill-bit-2.jpeg';
-import coredrillBit3 from '../assets/Drilling Tools/Coredrill bit/coredrill-bit-3.jpeg';
 import blade1 from '../assets/Cutter Blade/blade-1.png';
 
 const DrillingTools = () => {
@@ -63,7 +60,6 @@ const DrillingTools = () => {
         <Container>
           <div className="flex items-center gap-1 overflow-x-auto py-3">
             {[
-              { id: 'core-drill-bit', label: 'Core Drill Bit' },
               { id: 'vacuum-brazed-bit', label: 'Vacuum Brazed Bit' },
             ].map((item) => (
               <a
@@ -81,41 +77,39 @@ const DrillingTools = () => {
       {/* ── Tool Category Sections ── */}
       <Container>
         <div className="py-10 md:py-14 flex flex-col gap-0">
-          
-          {/* Core Drill Bit */}
+
+          {/* Vacuum Brazed — Product 1 */}
           <ToolCategoryCard
-            id="core-drill-bit"
-            name="Core Drill Bit"
-            headline="Glass & Tile Hole Saw"
-            description="Heavy-duty chrome-plated diamond core drill bit designed for smooth, high-precision drilling through delicate and hard materials. Features high-density electroplated diamond coating around the cutting edge and dual side clearance holes for efficient coolant flow and debris ejection."
-            images={[coredrillBit1, coredrillBit2, coredrillBit3]}
+            id="vacuum-brazed-bit"
+            name="Vacuum Brazed Bit"
+            headline="Vacuum Brazed Gold Diamond Drill Bit & Hole Saw Set"
+            description="Heavy-duty gold-coated vacuum brazed diamond drill bit set designed for high-speed drilling and milling in hard materials. Features high-density diamond grit at the cutting ends and a durable alloy core for fast, precise cuts with minimal chipping."
+            images={[corebit1]}
+            flip={true}
+          />
+
+          <div className="h-px bg-[rgba(255,255,255,0.1)] my-12" />
+
+          {/* Vacuum Brazed — Product 2 */}
+          <ToolCategoryCard
+            id="vacuum-brazed-bit-2"
+            name="Vacuum Brazed Bit"
+            headline="Vacuum Brazed Gold Diamond Drill Bit & Hole Saw Set"
+            description="Heavy-duty gold-coated vacuum brazed diamond drill bit set designed for high-speed drilling and milling in hard materials. Features high-density diamond grit at the cutting ends and a durable alloy core for fast, precise cuts with minimal chipping."
+            images={[corebit2]}
             flip={false}
           />
 
           <div className="h-px bg-[rgba(255,255,255,0.1)] my-12" />
 
-          {/* Vacuum Brazed Drill Bit */}
+          {/* Vacuum Brazed — Product 3 */}
           <ToolCategoryCard
-            id="vacuum-brazed-bit"
+            id="vacuum-brazed-bit-3"
             name="Vacuum Brazed Bit"
+            headline="Vacuum Brazed Diamond Hole Saw Bit / Tile Drill Bit"
+            description="High-performance vacuum brazed diamond hole saw bit engineered for fast, precise, and clean core drilling in hard materials. Designed with high-density diamond grit at the cutting edge and side cooling slots for efficient chip removal and extended tool life."
+            images={[corebit3]}
             flip={true}
-            products={[
-              {
-                image: corebit1,
-                headline: "Vacuum Brazed Gold Diamond Drill Bit & Hole Saw Set",
-                description: "Heavy-duty gold-coated vacuum brazed diamond drill bit set designed for high-speed drilling and milling in hard materials. Features high-density diamond grit at the cutting ends and a durable alloy core for fast, precise cuts with minimal chipping."
-              },
-              {
-                image: corebit2,
-                headline: "Vacuum Brazed Gold Diamond Drill Bit & Hole Saw Set",
-                description: "Heavy-duty gold-coated vacuum brazed diamond drill bit set designed for high-speed drilling and milling in hard materials. Features high-density diamond grit at the cutting ends and a durable alloy core for fast, precise cuts with minimal chipping."
-              },
-              {
-                image: corebit3,
-                headline: "Vacuum Brazed Diamond Hole Saw Bit / Tile Drill Bit",
-                description: "High-performance vacuum brazed diamond hole saw bit engineered for fast, precise, and clean core drilling in hard materials. Designed with high-density diamond grit at the cutting edge and side cooling slots for efficient chip removal and extended tool life."
-              }
-            ]}
           />
 
         </div>

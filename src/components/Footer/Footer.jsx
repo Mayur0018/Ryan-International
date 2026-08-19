@@ -76,6 +76,7 @@ const Footer = () => {
 
   const socials = [
     { icon: <InstagramIcon size={16} />, href: "https://www.instagram.com/ryan0007_r/", label: "Instagram" },
+    { icon: <LinkedInIcon size={16} />, href: "https://www.linkedin.com/in/hemmali-j-2893b1138", label: "LinkedIn" },
     { icon: <FacebookIcon size={16} />, href: "https://www.facebook.com/profile.php?id=61585877746223", label: "Facebook" },
     { icon: <WhatsAppIcon size={16} />, href: "https://wa.me/918799600155", label: "WhatsApp" },
   ];
@@ -105,6 +106,8 @@ const Footer = () => {
                     key={label}
                     href={href}
                     aria-label={label}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="w-9 h-9 bg-[#F8FAFC] border border-[#DCE3EA] rounded flex items-center justify-center text-[#475569] hover:bg-[#F97316] hover:text-white hover:border-[#F97316] transition-all duration-300"
                   >
                     {icon}

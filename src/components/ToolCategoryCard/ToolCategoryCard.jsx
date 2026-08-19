@@ -47,25 +47,24 @@ const ToolCategoryCard = ({
 
   /* ---------- render ---------- */
   return (
-    <div id={id} className="grid grid-cols-1 lg:grid-cols-2 gap-8 xl:gap-14 items-center">
+    <div id={id} className="grid grid-cols-1 lg:grid-cols-2 gap-8 xl:gap-16 items-center py-2">
 
       {/* ── Left / Right: Gallery ── */}
       <div className={`flex flex-col gap-3 w-full ${flip ? 'lg:order-2' : ''}`}>
 
         {/* Main image viewer */}
         <div
-          className="relative w-full rounded-[18px] overflow-hidden
-            border border-white/10 bg-white
-            shadow-[0_8px_32px_rgba(0,0,0,0.35)]
+          className="relative w-full rounded-[16px] overflow-hidden
+            border border-white/10 bg-[#0B1F33]
+            shadow-[0_14px_36px_rgba(0,0,0,0.24)]
             flex items-center justify-center"
-          style={{ height: 'clamp(220px, 38vw, 350px)' }}
+          style={{ height: 'clamp(220px, 34vw, 300px)' }}
         >
-          <div className="absolute inset-0 shadow-[inset_0_0_18px_rgba(0,0,0,0.06)] rounded-[18px] pointer-events-none z-10" />
-
+          <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.04),transparent_42%,rgba(0,0,0,0.14))] pointer-events-none" />
           <img
             src={allImages[selected]}
             alt={`${badgeLabel} view ${selected + 1}`}
-            className="max-w-full max-h-full object-contain p-5"
+            className="relative z-[1] max-w-full max-h-full object-contain p-5"
             style={{
               opacity: visible ? 1 : 0,
               transition: 'opacity 0.18s ease',
@@ -116,15 +115,15 @@ const ToolCategoryCard = ({
                 key={i}
                 onClick={() => switchTo(i)}
                 aria-label={`View image ${i + 1}`}
-                className={`rounded-[10px] overflow-hidden border-2 bg-white
+                className={`rounded-[8px] overflow-hidden border-2 bg-[#0B1F33]
                   transition-all duration-200 cursor-pointer
                   ${selected === i
                     ? 'border-[#F47B20] shadow-[0_0_0_3px_rgba(244,123,32,0.22)] scale-[1.05]'
                     : 'border-white/10 opacity-50 hover:opacity-85 hover:border-[#F47B20]/40'
                   }`}
-                style={{ height: 'clamp(50px, 8vw, 70px)' }}
+                style={{ height: 'clamp(56px, 8vw, 72px)' }}
               >
-                <img src={img} alt={`thumb ${i + 1}`} className="w-full h-full object-contain p-1.5" />
+                <img src={img} alt={`thumb ${i + 1}`} className="w-full h-full object-contain p-1" />
               </button>
             ))}
           </div>
@@ -132,19 +131,19 @@ const ToolCategoryCard = ({
       </div>
 
       {/* ── Details column ── */}
-      <div className={`flex flex-col gap-4 ${flip ? 'lg:order-1' : ''}`}>
+      <div className={`flex flex-col gap-4 ${flip ? 'lg:order-1' : ''} lg:max-w-[560px]`}>
 
         {/* Badge — always shows the fixed `name` prop */}
         <span className="inline-flex items-center
           bg-[#F47B20]/15 text-[#F47B20]
-          text-[11px] font-bold uppercase tracking-widest
-          px-4 py-1.5 rounded-full border border-[#F47B20]/30 w-fit">
+          text-[10px] font-bold uppercase tracking-[0.18em]
+          px-3.5 py-1.5 rounded-full border border-[#F47B20]/30 w-fit">
           {badgeLabel}
         </span>
 
         {/* Headline — changes per selected image in dynamic mode */}
         <h2
-          className="text-[20px] md:text-[26px] font-bold text-white leading-tight
+          className="text-[24px] md:text-[30px] font-bold text-white leading-[1.12]
             transition-all duration-200"
           style={{ opacity: visible ? 1 : 0, transform: visible ? 'translateY(0)' : 'translateY(6px)' }}
         >
@@ -153,8 +152,8 @@ const ToolCategoryCard = ({
 
         {/* Description — changes per selected image in dynamic mode */}
         <div
-          className="text-[#C8D4DE] text-[13px] md:text-[14px] leading-[185%] font-medium
-            bg-[#152E44] rounded-[12px] border border-white/10 p-4
+          className="text-[#C8D4DE] text-[13px] md:text-[14px] leading-[1.8] font-medium
+            bg-[#152E44] rounded-[10px] border border-white/10 p-5
             shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]
             transition-all duration-200"
           style={{ opacity: visible ? 1 : 0, transform: visible ? 'translateY(0)' : 'translateY(6px)' }}

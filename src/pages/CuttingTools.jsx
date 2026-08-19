@@ -11,35 +11,36 @@ import blade4 from '../assets/Cutter Blade/blade-4.jpeg';
 import blade5 from '../assets/Cutter Blade/blade-5.jpeg';
 import polishingPadImg from '../assets/Cutter Blade/POLISHING PAD.jpeg';
 import corebitSegment1 from '../assets/Drilling Tools/Corebit segment/corebit-segment-1.jpeg';
-import coredrillImg from '../assets/Drilling Tools/Coredrill bit/coredrill-bit-1.jpeg';
+import coredrillImg from '../assets/Drilling Tools/Corebit/corebit-1.jpeg';
 
 const CuttingTools = () => {
   return (
     <div className="bg-[#0B1F33] min-h-screen">
       {/* ── Hero Banner ── */}
-      <div className="relative w-full h-[260px] md:h-[320px] overflow-hidden">
+      <div className="relative w-full h-[280px] md:h-[360px] overflow-hidden">
         <img
           src={blade3}
           alt="Cutting Tools Banner"
           className="w-full h-full object-cover object-center"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#04203B]/90 via-[#04203B]/70 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#04203B]/95 via-[#04203B]/72 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0B1F33]/45 to-transparent" />
         <div className="absolute inset-0 flex flex-col justify-center">
           <Container>
-            <div className="flex items-center gap-2 text-white/60 text-[12px] font-medium mb-4">
+            <div className="flex items-center gap-2 text-white/60 text-[11px] font-medium mb-5">
               <Link to="/" className="hover:text-white transition-colors">Home</Link>
               <span>/</span>
               <Link to="/#products" className="hover:text-white transition-colors">Products</Link>
               <span>/</span>
               <span className="text-white">Cutting Tools</span>
             </div>
-            <span className="inline-block bg-white/15 backdrop-blur-sm text-white text-[11px] font-bold uppercase tracking-widest px-3 py-1 rounded-full border border-white/30 mb-3">
+            <span className="inline-block bg-white/15 backdrop-blur-sm text-white text-[10px] font-bold uppercase tracking-[0.18em] px-3 py-1.5 rounded-full border border-white/30 mb-4">
               Blades & Tools
             </span>
-            <h1 className="text-[32px] md:text-[44px] font-bold text-white leading-tight">
+            <h1 className="text-[36px] md:text-[52px] font-bold text-white leading-[1.05] tracking-tight">
               Cutting Tools
             </h1>
-            <p className="text-white/75 text-[14px] font-medium mt-2 max-w-md">
+            <p className="text-white/75 text-[14px] font-medium mt-3 max-w-lg leading-relaxed">
               Cutting-edge diamond tools engineered for precision and long lifespan.
             </p>
           </Container>
@@ -60,9 +61,9 @@ const CuttingTools = () => {
       </div>
 
       {/* ── Quick Nav ── */}
-      <div className="bg-[#0B1F33] border-b border-[rgba(255,255,255,0.1)] sticky top-0 z-10 shadow-sm">
+      <div className="bg-[#0B1F33]/95 backdrop-blur-md border-b border-[rgba(255,255,255,0.1)] sticky top-0 z-10 shadow-[0_8px_24px_rgba(0,0,0,0.12)]">
         <Container>
-          <div className="flex items-center gap-1 overflow-x-auto py-3">
+          <div className="flex items-center gap-2 overflow-x-auto py-3">
             {[
               { id: 'polishing-pad', label: 'Polishing Pad' },
               { id: 'corebit-segments', label: 'Corebit Segments' },
@@ -73,7 +74,7 @@ const CuttingTools = () => {
               <a
                 key={item.id}
                 href={`#${item.id}`}
-                className="flex-shrink-0 px-4 py-1.5 rounded-full text-[12px] font-semibold text-[#D9E1E8] hover:bg-[#F97316] hover:text-white transition-all border border-transparent hover:border-[#F97316]"
+                className="flex-shrink-0 px-4 py-2 rounded-full text-[11px] font-semibold text-[#D9E1E8] hover:bg-[#F97316] hover:text-white transition-all border border-white/10 hover:border-[#F97316]"
               >
                 {item.label}
               </a>
@@ -84,7 +85,7 @@ const CuttingTools = () => {
 
       {/* ── Main Content ── */}
       <Container>
-        <div className="py-10 md:py-14 flex flex-col gap-0">
+        <div className="py-12 md:py-16 flex flex-col gap-0">
           
           {/* Polishing Pad */}
           <ToolCategoryCard
@@ -103,7 +104,7 @@ Suitable for both professional stone fabricators and surface-restoration applica
             flip={false}
           />
 
-          <div className="h-px bg-[rgba(255,255,255,0.1)] my-12" />
+          <div className="h-px bg-[rgba(255,255,255,0.1)] my-14" />
 
           {/* Corebit Segments */}
           <ToolCategoryCard
@@ -118,24 +119,23 @@ Suitable for both professional stone fabricators and surface-restoration applica
           <div className="h-px bg-[rgba(255,255,255,0.1)] my-12" />
 
           {/* Cutter Blade */}
-          <ToolCategoryCard
-            id="cutter-blade"
-            flip={false}
-            products={[
-              {
-                image: blade1,
-                name: "Cutter Blade",
-                headline: "14 Inch Marble Grenite Cutter",
-                description: "Industrial-grade segmented diamond saw blade designed for fast, heavy-duty cutting through tough masonry and stone materials. Featuring 25 high-performance diamond segments laser-welded to a reinforced steel core, this blade provides superior durability, rapid cutting speed, and effective heat dissipation during demanding wet cutting operations."
-              },
-              {
-                image: blade2,
-                name: "Cutter Blade",
-                headline: "14 Inch Ceramic Cutter",
-                description: "Professional-grade ultra-thin continuous rim diamond saw blade engineered for precise, smooth, and chip-free wet cutting of ceramics, tiles, and delicate glass materials. Features a fine-diamond continuous rim that minimizes material waste and prevents surface cracking during high-speed cutting operations."
-              }
-            ]}
-          />
+          <div id="cutter-blade" className="flex flex-col gap-12">
+            <ToolCategoryCard
+              name="Cutter Blade"
+              headline="14 Inch Marble Granite Cutter"
+              description="Industrial-grade segmented diamond saw blade designed for fast, heavy-duty cutting through tough masonry and stone materials. Featuring 25 high-performance diamond segments laser-welded to a reinforced steel core, this blade provides superior durability, rapid cutting speed, and effective heat dissipation during demanding wet cutting operations."
+              images={[blade1]}
+              flip={false}
+            />
+            <div className="h-px bg-[rgba(255,255,255,0.1)]" />
+            <ToolCategoryCard
+              name="Cutter Blade"
+              headline="14 Inch Ceramic Cutter"
+              description="Professional-grade ultra-thin continuous rim diamond saw blade engineered for precise, smooth, and chip-free wet cutting of ceramics, tiles, and delicate glass materials. Features a fine-diamond continuous rim that minimizes material waste and prevents surface cracking during high-speed cutting operations."
+              images={[blade2]}
+              flip={false}
+            />
+          </div>
 
           <div className="h-px bg-[rgba(255,255,255,0.1)] my-12" />
 
