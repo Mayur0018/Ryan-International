@@ -11,7 +11,7 @@ import blade4 from '../assets/Cutter Blade/blade-4.jpeg';
 import blade5 from '../assets/Cutter Blade/blade-5.jpeg';
 import polishingPadImg from '../assets/Cutter Blade/POLISHING PAD.jpeg';
 import corebitSegment1 from '../assets/Drilling Tools/Corebit segment/corebit-segment-1.jpeg';
-import coredrillImg from '../assets/Drilling Tools/Corebit/corebit-1.jpeg';
+import coredrillImg from '../assets/Drilling Tools/Corebit/corebit-1.png';
 
 const CuttingTools = () => {
   return (

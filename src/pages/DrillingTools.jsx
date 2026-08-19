@@ -4,9 +4,9 @@ import { ArrowLeft, Phone, Mail, Globe } from 'lucide-react';
 import Container from '../components/Container/Container';
 import ToolCategoryCard from '../components/ToolCategoryCard/ToolCategoryCard';
 
-import corebit1 from '../assets/Drilling Tools/Corebit/corebit-1.jpeg';
-import corebit2 from '../assets/Drilling Tools/Corebit/corebit-2.jpeg';
-import corebit3 from '../assets/Drilling Tools/Corebit/corebit-3.jpeg';
+import corebit1 from '../assets/Drilling Tools/Corebit/corebit-1.png';
+import corebit2 from '../assets/Drilling Tools/Corebit/corebit-2.png';
+import corebit3 from '../assets/Drilling Tools/Corebit/corebit-3.png';
 import blade1 from '../assets/Cutter Blade/blade-1.png';
 
 const DrillingTools = () => {

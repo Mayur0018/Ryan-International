@@ -25,14 +25,10 @@ const HeroText = () => (
 
     <motion.h1
       variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } }}
-      className="font-bold text-[#0F172A] leading-[1.05] mb-4 lg:mb-5 text-[30px] sm:text-[36px] md:text-[36px] lg:text-[38px] xl:text-[42px]"
+      className="font-bold text-[#0F172A] leading-[1.05] mb-4 lg:mb-5 text-[24px] sm:text-[28px] md:text-[30px] lg:text-[32px] xl:text-[34px]"
       style={{ letterSpacing: '-0.02em', textTransform: 'uppercase' }}
     >
-      YOUR ONE STOP FOR{' '}
-      <br className="hidden md:block" />
-      <span className="text-[#1E5C96]">INDUSTRIAL TOOLS</span>
-      {' '}&{' '}
-      <span>Services</span>
+      COMPLETE INDUSTRIAL SOLUTIONS FOR TOOLS & SERVICES
     </motion.h1>
 
     <motion.div variants={{ hidden: { opacity: 0, width: 0 }, visible: { opacity: 1, width: 48 } }} className="h-[3px] lg:h-1 bg-[#F97316] mb-4 lg:mb-6" />

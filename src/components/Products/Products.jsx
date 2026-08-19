@@ -5,7 +5,7 @@ import { ArrowRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 import blade1Img from '../../assets/Cutter Blade/blade-1.png';
-import coredrillImg from '../../assets/Drilling Tools/Corebit/corebit-1.jpeg';
+import coredrillImg from '../../assets/Drilling Tools/Corebit/corebit-1.png';
 
 const productsList = [
   {
