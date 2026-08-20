@@ -7,12 +7,12 @@ const Mission = () => {
     {
       icon: <Target size={20} className="text-white" strokeWidth={2} />,
       title: 'Our Mission',
-      body: 'we aim to empower builders, architects, and retailers with innovative materials that enhance modern living spaces. We are committed to reliability, transparency, and excellence in every transaction.',
+      body: 'To simplify international trade by providing dependable trading, shipping, logistics, customs, and documentation solutions, enabling our clients to conduct cross-border business with greater confidence and efficiency.',
     },
     {
       icon: <Compass size={20} className="text-white" strokeWidth={2} />,
-      title: 'Good Quality',
-      body: 'We source premium drilling and cutting tools from trusted global manufacturers to ensure precision, strength, and durability. We take pride in offering industrial tools that meet the highest international standards. Whether for specialized machining or large-scale industrial projects, our products deliver unmatched performance and reliability.',
+      title: 'Our Vision',
+      body: 'To become a trusted and professionally recognized partner for businesses engaged in global trade, import, export, and international logistics.',
     },
   ];
 

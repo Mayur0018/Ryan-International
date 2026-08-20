@@ -26,7 +26,7 @@ const Header = () => {
         { name: "Drilling Tools", path: "/products/drilling-tools" },
       ],
     },
-    { name: "APPLICATIONS", path: "#applications" },
+    { name: "SERVICES", path: "#services" },
     { name: "GALLERY", path: "#gallery" },
     { name: "CONTACT US", path: "#contact" },
   ];

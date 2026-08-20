@@ -31,12 +31,15 @@ const About = () => {
         <h2
           className="font-bold text-white leading-[1.15] mb-8 text-[32px] sm:text-[36px] md:text-[40px] lg:text-[44px]"
         >
-          Excellence in Every <br className="hidden lg:block" />
-          <span className="text-[#38BDF8]">Cut and Connection</span>
+          Connecting Businesses <br className="hidden lg:block" />
+          <span className="text-[#38BDF8]">Across Global Markets</span>
         </h2>
         
+        <p className="text-[#94A3B8] text-[14px] md:text-[15px] leading-[1.7] mb-4 max-w-[500px]">
+          RYAN INTERNATIONAL is a professionally managed international trading and logistics company focused on connecting businesses across global markets. We provide reliable solutions for import, export, international trade, shipping, logistics, and customs clearance, helping businesses move goods efficiently and confidently across borders.
+        </p>
         <p className="text-[#94A3B8] text-[14px] md:text-[15px] leading-[1.7] mb-10 max-w-[500px]">
-          We import premium-quality drilling and cutting tools directly from trusted manufacturers and supply them at competitive prices. Our collection includes high-performance diamond blades, core drill bits, and specialized cutting equipment. Designed for industrial and commercial applications, our tools deliver exceptional precision, durability, and efficiency. By combining superior quality with competitive pricing, we ensure our clients receive the best value for their projects.
+          With a strong focus on coordination, documentation, timely execution, and customer service, we work to simplify the complexities of international trade and provide a smooth end-to-end experience.
         </p>
 
         <button className="flex items-center gap-3 bg-[#F97316] text-white font-bold text-[13px] uppercase tracking-wider py-4 px-8 rounded-md w-fit hover:bg-[#EA580C] hover:shadow-lg transition-all">

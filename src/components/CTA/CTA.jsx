@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import Container from '../Container/Container';
-import { Phone, Mail, ArrowRight, User, MessageSquare, CheckCircle, Send } from 'lucide-react';
+import { Phone, Mail, ArrowRight, User, MessageSquare, CheckCircle, Send, Loader2 } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 const CTA = () => {
@@ -11,6 +11,7 @@ const CTA = () => {
     message: '',
   });
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -18,14 +19,40 @@ const CTA = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    const subject = `Enquiry from ${formData.name}`;
-    const body = `Name: ${formData.name}%0D%0APhone: ${formData.phone}%0D%0AEmail: ${formData.email}%0D%0A%0D%0AMessage:%0D%0A${formData.message}`;
-    window.location.href = `mailto:theryan0007@gmail.com?subject=${encodeURIComponent(subject)}&body=${body}`;
-    setIsSubmitted(true);
-    setTimeout(() => {
-      setIsSubmitted(false);
-      setFormData({ name: '', phone: '', email: '', message: '' });
-    }, 4000);
+    setIsSubmitting(true);
+    
+    // Using FormSubmit for zero-configuration background emails
+    fetch("https://formsubmit.co/ajax/theryan0007@gmail.com", {
+      method: "POST",
+      headers: { 
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify({
+        name: formData.name,
+        email: formData.email,
+        phone: formData.phone,
+        message: formData.message,
+        _subject: `New Enquiry from ${formData.name}`,
+      })
+    })
+    .then(response => response.json())
+    .then(data => {
+      setIsSubmitting(false);
+      setIsSubmitted(true);
+      setTimeout(() => {
+        setIsSubmitted(false);
+        setFormData({ name: '', phone: '', email: '', message: '' });
+      }, 4000);
+    })
+    .catch(error => {
+      setIsSubmitting(false);
+      console.error('FormSubmit error:', error);
+      // Fallback if network fails
+      const subject = `Enquiry from ${formData.name}`;
+      const body = `Name: ${formData.name}%0D%0APhone: ${formData.phone}%0D%0AEmail: ${formData.email}%0D%0A%0D%0AMessage:%0D%0A${formData.message}`;
+      window.location.href = `mailto:theryan0007@gmail.com?subject=${encodeURIComponent(subject)}&body=${body}`;
+    });
   };
 
   const handleWhatsApp = () => {
@@ -185,11 +212,21 @@ const CTA = () => {
                     {/* Submit Button */}
                     <button 
                       type="submit"
-                      className="w-full h-[52px] flex items-center justify-center gap-2 bg-[#04203B] hover:bg-[#1E5C96] text-white font-bold uppercase tracking-wider rounded-lg transition-all duration-300 shadow-sm hover:shadow-md"
+                      disabled={isSubmitting}
+                      className="w-full h-[52px] flex items-center justify-center gap-2 bg-[#04203B] hover:bg-[#1E5C96] text-white font-bold uppercase tracking-wider rounded-lg transition-all duration-300 shadow-sm hover:shadow-md disabled:opacity-70 disabled:cursor-not-allowed"
                       style={{ fontSize: '13px' }}
                     >
-                      <Send size={15} strokeWidth={2.5} className="text-[#38BDF8]" />
-                      Send Enquiry
+                      {isSubmitting ? (
+                        <>
+                          <Loader2 size={15} strokeWidth={2.5} className="text-[#38BDF8] animate-spin" />
+                          Sending...
+                        </>
+                      ) : (
+                        <>
+                          <Send size={15} strokeWidth={2.5} className="text-[#38BDF8]" />
+                          Send Enquiry
+                        </>
+                      )}
                     </button>
 
                     {/* Divider */}
