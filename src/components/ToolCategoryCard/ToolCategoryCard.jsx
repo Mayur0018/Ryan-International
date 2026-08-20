@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Phone, Mail, ChevronLeft, ChevronRight } from 'lucide-react';
 import Button from '../Button/Button';
 
@@ -26,6 +26,23 @@ const ToolCategoryCard = ({
 }) => {
   const [selected, setSelected] = useState(0);
   const [visible, setVisible] = useState(true);
+  const [showPhones, setShowPhones] = useState(false);
+  const phoneMenuRef = useRef(null);
+
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (phoneMenuRef.current && !phoneMenuRef.current.contains(event.target)) {
+        setShowPhones(false);
+      }
+    };
+    
+    if (showPhones) {
+      document.addEventListener('mousedown', handleClickOutside);
+    }
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [showPhones]);
 
   /* ---------- derived values ---------- */
   const isMulti       = Boolean(products && products.length > 0);
@@ -163,11 +180,21 @@ const ToolCategoryCard = ({
 
         {/* CTA buttons */}
         <div className="flex flex-col sm:flex-row gap-3 pt-1">
-          <a href="tel:+918799600155" className="flex-1">
-            <Button variant="primary" showArrow className="w-full">
+          <div className="flex-1 relative" ref={phoneMenuRef}>
+            <Button variant="primary" showArrow className="w-full" onClick={() => setShowPhones(!showPhones)}>
               <Phone size={14} strokeWidth={2} /> Enquire Now
             </Button>
-          </a>
+            {showPhones && (
+              <div className="absolute bottom-[calc(100%+8px)] left-0 w-full bg-[#152E44] border border-white/10 rounded-lg shadow-[0_10px_40px_rgba(0,0,0,0.5)] overflow-hidden z-30 flex flex-col">
+                <a href="tel:+919510105435" className="flex items-center justify-center gap-2 p-3 text-[13px] font-bold text-white hover:bg-[#F47B20] transition-colors border-b border-white/5">
+                  <Phone size={13} strokeWidth={2.5} /> +91 9510105435
+                </a>
+                <a href="tel:+918799600155" className="flex items-center justify-center gap-2 p-3 text-[13px] font-bold text-white hover:bg-[#F47B20] transition-colors">
+                  <Phone size={13} strokeWidth={2.5} /> +91 8799600155
+                </a>
+              </div>
+            )}
+          </div>
           <a href="mailto:theryan0007@gmail.com" className="flex-1">
             <Button variant="secondary" className="w-full">
               <Mail size={14} strokeWidth={2} /> Send Email
