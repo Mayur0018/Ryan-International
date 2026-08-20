@@ -20,11 +20,11 @@ const CTA = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
     setIsSubmitting(true);
-    
+
     // Using FormSubmit for zero-configuration background emails
     fetch("https://formsubmit.co/ajax/theryan0007@gmail.com", {
       method: "POST",
-      headers: { 
+      headers: {
         'Content-Type': 'application/json',
         'Accept': 'application/json'
       },
@@ -36,23 +36,23 @@ const CTA = () => {
         _subject: `New Enquiry from ${formData.name}`,
       })
     })
-    .then(response => response.json())
-    .then(data => {
-      setIsSubmitting(false);
-      setIsSubmitted(true);
-      setTimeout(() => {
-        setIsSubmitted(false);
-        setFormData({ name: '', phone: '', email: '', message: '' });
-      }, 4000);
-    })
-    .catch(error => {
-      setIsSubmitting(false);
-      console.error('FormSubmit error:', error);
-      // Fallback if network fails
-      const subject = `Enquiry from ${formData.name}`;
-      const body = `Name: ${formData.name}%0D%0APhone: ${formData.phone}%0D%0AEmail: ${formData.email}%0D%0A%0D%0AMessage:%0D%0A${formData.message}`;
-      window.location.href = `mailto:theryan0007@gmail.com?subject=${encodeURIComponent(subject)}&body=${body}`;
-    });
+      .then(response => response.json())
+      .then(data => {
+        setIsSubmitting(false);
+        setIsSubmitted(true);
+        setTimeout(() => {
+          setIsSubmitted(false);
+          setFormData({ name: '', phone: '', email: '', message: '' });
+        }, 4000);
+      })
+      .catch(error => {
+        setIsSubmitting(false);
+        console.error('FormSubmit error:', error);
+        // Fallback if network fails
+        const subject = `Enquiry from ${formData.name}`;
+        const body = `Name: ${formData.name}%0D%0APhone: ${formData.phone}%0D%0AEmail: ${formData.email}%0D%0A%0D%0AMessage:%0D%0A${formData.message}`;
+        window.location.href = `mailto:theryan0007@gmail.com?subject=${encodeURIComponent(subject)}&body=${body}`;
+      });
   };
 
   const handleWhatsApp = () => {
@@ -68,7 +68,7 @@ const CTA = () => {
         <div className="flex flex-col lg:flex-row items-start gap-12 sm:gap-16 lg:gap-20">
 
           {/* ——— Left Text ——— */}
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, x: -40 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.2 }}
@@ -81,20 +81,20 @@ const CTA = () => {
               </span>
               <div className="w-12 h-[1px] bg-[#94A3B8]" />
             </div>
-            
+
             <h2
               className="font-bold text-[#0F172A] leading-[1.1] mb-6 text-[32px] sm:text-[36px] md:text-[40px] lg:text-[48px]"
             >
               Ready to Start <br className="hidden md:block" />
               <span className="text-[#1E5C96]">Your Project?</span>
             </h2>
-            
+
             <p className="text-[#64748B] text-[15px] sm:text-[16px] font-medium leading-[1.7] max-w-md mb-10">
               Connect with our experts to discuss your project requirements,
               get a tailored quote, or explore our full range of premium
               industrial tools and services.
             </p>
-            
+
             <div className="flex flex-col gap-6">
               <div className="flex items-center gap-4 w-fit">
                 <div className="w-12 h-12 bg-[#F1F5F9] border border-[rgba(0,0,0,0.05)] rounded-full flex items-center justify-center flex-shrink-0">
@@ -119,7 +119,7 @@ const CTA = () => {
           </motion.div>
 
           {/* ——— Right Enquiry Form ——— */}
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, x: 40 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.2 }}
@@ -132,7 +132,7 @@ const CTA = () => {
               <div className="absolute top-0 left-0 right-0 h-[4px] bg-[#1E5C96] rounded-t-2xl" />
 
               {isSubmitted ? (
-                <motion.div 
+                <motion.div
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
                   className="flex flex-col items-center justify-center py-12 text-center"
@@ -210,7 +210,7 @@ const CTA = () => {
                     </div>
 
                     {/* Submit Button */}
-                    <button 
+                    <button
                       type="submit"
                       disabled={isSubmitting}
                       className="w-full h-[52px] flex items-center justify-center gap-2 bg-[#04203B] hover:bg-[#1E5C96] text-white font-bold uppercase tracking-wider rounded-lg transition-all duration-300 shadow-sm hover:shadow-md disabled:opacity-70 disabled:cursor-not-allowed"
@@ -243,7 +243,7 @@ const CTA = () => {
                         onClick={handleWhatsApp}
                         className="flex-1 h-[48px] bg-[#25D366] hover:bg-[#1fb855] text-white font-bold text-[12px] flex items-center justify-center gap-2 transition-all uppercase tracking-[0.05em] rounded-lg shadow-sm hover:shadow-md"
                       >
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" /></svg>
                         WhatsApp
                       </button>
                       <a

@@ -4,8 +4,8 @@ import { ArrowLeft, Phone, Mail, Globe } from 'lucide-react';
 import Container from '../components/Container/Container';
 import ToolCategoryCard from '../components/ToolCategoryCard/ToolCategoryCard';
 
-import corebit1 from '../assets/Drilling Tools/Corebit/corebit-1.png';
-import corebit2 from '../assets/Drilling Tools/Corebit/corebit-2.png';
+import corebit1 from '../assets/Drilling Tools/Corebit/corebit-1.jpeg';
+import corebit2 from '../assets/Drilling Tools/Corebit/corebit-2.jpeg';
 import corebit3 from '../assets/Drilling Tools/Corebit/corebit-3.png';
 import blade1 from '../assets/Cutter Blade/blade-1.png';
 
@@ -88,7 +88,7 @@ const DrillingTools = () => {
             flip={true}
           />
 
-          <div className="h-px bg-[rgba(255,255,255,0.1)] my-12" />
+          <div className="h-px bg-[rgba(255,255,255,0.1)] my-8" />
 
           {/* Vacuum Brazed — Product 2 */}
           <ToolCategoryCard
@@ -100,7 +100,7 @@ const DrillingTools = () => {
             flip={false}
           />
 
-          <div className="h-px bg-[rgba(255,255,255,0.1)] my-12" />
+          <div className="h-px bg-[rgba(255,255,255,0.1)] my-8" />
 
           {/* Vacuum Brazed — Product 3 */}
           <ToolCategoryCard

@@ -71,17 +71,13 @@ const ToolCategoryCard = ({
 
         {/* Main image viewer */}
         <div
-            className="relative w-full rounded-[16px] overflow-hidden
-            border border-white/10 bg-[#10283D]
-            shadow-[0_14px_36px_rgba(0,0,0,0.24)]
-            flex items-center justify-center"
+            className="relative w-full flex items-center justify-center"
           style={{ height: 'clamp(280px, 36vw, 380px)' }}
         >
-          <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.04),transparent_42%,rgba(0,0,0,0.14))] pointer-events-none" />
           <img
             src={allImages[selected]}
             alt={`${badgeLabel} view ${selected + 1}`}
-            className="relative z-[1] w-full h-full object-contain p-3 sm:p-5"
+            className="relative z-[1] w-full h-full object-contain"
             style={{
               opacity: visible ? 1 : 0,
               transition: 'opacity 0.18s ease',

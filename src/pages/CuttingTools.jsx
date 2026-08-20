@@ -11,7 +11,7 @@ import blade4 from '../assets/Cutter Blade/blade-4.png';
 import blade5 from '../assets/Cutter Blade/blade-5.png';
 import polishingPadImg from '../assets/Cutter Blade/POLISHING PAD.jpeg';
 import corebitSegment1 from '../assets/Drilling Tools/Corebit segment/corebit-segment-1.png';
-import coredrillImg from '../assets/Drilling Tools/Corebit/corebit-1.png';
+import coredrillImg from '../assets/Drilling Tools/Corebit/corebit-1.jpeg';
 
 const CuttingTools = () => {
   return (
@@ -104,7 +104,7 @@ Suitable for both professional stone fabricators and surface-restoration applica
             flip={false}
           />
 
-          <div className="h-px bg-[rgba(255,255,255,0.1)] my-14" />
+          <div className="h-px bg-[rgba(255,255,255,0.1)] my-8" />
 
           {/* Corebit Segments */}
           <ToolCategoryCard
@@ -116,10 +116,10 @@ Suitable for both professional stone fabricators and surface-restoration applica
             flip={true}
           />
 
-          <div className="h-px bg-[rgba(255,255,255,0.1)] my-12" />
+          <div className="h-px bg-[rgba(255,255,255,0.1)] my-8" />
 
           {/* Cutter Blade */}
-          <div id="cutter-blade" className="flex flex-col gap-12">
+          <div id="cutter-blade" className="flex flex-col gap-8">
             <ToolCategoryCard
               name="Cutter Blade"
               headline="14 Inch Marble Granite Cutter"
@@ -137,7 +137,7 @@ Suitable for both professional stone fabricators and surface-restoration applica
             />
           </div>
 
-          <div className="h-px bg-[rgba(255,255,255,0.1)] my-12" />
+          <div className="h-px bg-[rgba(255,255,255,0.1)] my-8" />
 
           {/* Cutting Blade */}
           <ToolCategoryCard
@@ -149,7 +149,7 @@ Suitable for both professional stone fabricators and surface-restoration applica
             flip={true}
           />
 
-          <div className="h-px bg-[rgba(255,255,255,0.1)] my-12" />
+          <div className="h-px bg-[rgba(255,255,255,0.1)] my-8" />
 
           {/* Metal Cutting */}
           <ToolCategoryCard
