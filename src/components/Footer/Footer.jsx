@@ -181,6 +181,17 @@ const Footer = () => {
                 </li>
                 <li>
                   <a
+                    href="tel:+919510105435"
+                    className="flex items-center gap-3 text-[#475569] text-[13px] font-medium hover:text-[#F97316] transition-colors group"
+                  >
+                    <div className="w-8 h-8 bg-[#F8FAFC] border border-[#DCE3EA] rounded flex items-center justify-center flex-shrink-0 group-hover:bg-[#F97316] group-hover:border-[#F97316] transition-all duration-300">
+                      <Phone size={14} className="text-[#475569] group-hover:text-white transition-colors" />
+                    </div>
+                    +91 9510105435
+                  </a>
+                </li>
+                <li>
+                  <a
                     href="mailto:theryan0007@gmail.com"
                     className="flex items-center gap-3 text-[#475569] text-[13px] font-medium hover:text-[#F97316] transition-colors break-all group"
                   >

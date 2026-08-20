@@ -173,6 +173,9 @@ Suitable for both professional stone fabricators and surface-restoration applica
               <a href="tel:+918799600155" className="flex items-center gap-2 text-[12px] text-[#D9E1E8] hover:text-white transition-colors font-medium">
                 <Phone size={13} className="text-[#D9E1E8]" /> +91 8799600155
               </a>
+              <a href="tel:+919510105435" className="flex items-center gap-2 text-[12px] text-[#D9E1E8] hover:text-white transition-colors font-medium">
+                <Phone size={13} className="text-[#D9E1E8]" /> +91 9510105435
+              </a>
               <a href="mailto:theryan0007@gmail.com" className="flex items-center gap-2 text-[12px] text-[#D9E1E8] hover:text-white transition-colors font-medium">
                 <Mail size={13} className="text-[#D9E1E8]" /> theryan0007@gmail.com
               </a>
