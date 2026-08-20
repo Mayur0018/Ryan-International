@@ -47,15 +47,15 @@ const ToolCategoryCard = ({
 
   /* ---------- render ---------- */
   return (
-    <div id={id} className="grid grid-cols-1 lg:grid-cols-2 gap-5 xl:gap-8 items-center py-2">
+    <div id={id} className="grid grid-cols-1 lg:grid-cols-[1.08fr_0.92fr] gap-6 xl:gap-10 items-center py-2">
 
       {/* ── Left / Right: Gallery ── */}
       <div className={`flex flex-col gap-3 w-full ${flip ? 'lg:order-2' : ''}`}>
 
         {/* Main image viewer */}
         <div
-          className="relative w-full rounded-[16px] overflow-hidden
-            border border-white/10 bg-[#0B1F33]
+            className="relative w-full rounded-[16px] overflow-hidden
+            border border-white/10 bg-[#10283D]
             shadow-[0_14px_36px_rgba(0,0,0,0.24)]
             flex items-center justify-center"
           style={{ height: 'clamp(280px, 36vw, 380px)' }}
@@ -64,7 +64,7 @@ const ToolCategoryCard = ({
           <img
             src={allImages[selected]}
             alt={`${badgeLabel} view ${selected + 1}`}
-            className="relative z-[1] w-full h-full object-contain p-1"
+            className="relative z-[1] w-full h-full object-contain p-3 sm:p-5"
             style={{
               opacity: visible ? 1 : 0,
               transition: 'opacity 0.18s ease',
@@ -131,7 +131,7 @@ const ToolCategoryCard = ({
       </div>
 
       {/* ── Details column ── */}
-      <div className={`flex flex-col gap-4 ${flip ? 'lg:order-1' : ''} lg:max-w-[560px]`}>
+      <div className={`flex flex-col gap-4 ${flip ? 'lg:order-1' : ''} w-full max-w-[620px]`}>
 
         {/* Badge — always shows the fixed `name` prop */}
         <span className="inline-flex items-center
@@ -153,7 +153,7 @@ const ToolCategoryCard = ({
         {/* Description — changes per selected image in dynamic mode */}
         <div
           className="text-[#C8D4DE] text-[13px] md:text-[14px] leading-[1.8] font-medium
-            bg-[#152E44] rounded-[10px] border border-white/10 p-5
+            bg-[#152E44] rounded-[10px] border border-white/10 p-5 md:p-6
             shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]
             transition-all duration-200"
           style={{ opacity: visible ? 1 : 0, transform: visible ? 'translateY(0)' : 'translateY(6px)' }}

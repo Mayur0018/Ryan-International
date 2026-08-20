@@ -7,8 +7,8 @@ const Button = ({ children, variant = 'primary', className = '', showArrow = fal
   const variants = {
     primary: 'btn-primary',
     secondary: [
-      'bg-transparent text-[#071019] border-2 border-[#04203B]',
-      'hover:bg-[#04203B] hover:text-white active:scale-[0.98]',
+      'bg-transparent text-[#D9E1E8] border-2 border-white/20',
+      'hover:bg-white/10 hover:text-white hover:border-white/40 active:scale-[0.98]',
       'px-6 h-[44px]',
     ].join(' '),
     white: [
