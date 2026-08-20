@@ -162,15 +162,22 @@ const ToolCategoryCard = ({
         </div>
 
         {/* CTA buttons */}
-        <div className="flex flex-col sm:flex-row gap-3 pt-1">
-          <a href="tel:+918799600155" className="flex-1">
-            <Button variant="primary" showArrow className="w-full">
-              <Phone size={14} strokeWidth={2} /> Enquire Now
-            </Button>
-          </a>
-          <a href="mailto:theryan0007@gmail.com" className="flex-1">
-            <Button variant="secondary" className="w-full">
-              <Mail size={14} strokeWidth={2} /> Send Email
+        <div className="flex flex-col gap-3 pt-1">
+          <div className="flex flex-col sm:flex-row gap-3">
+            <a href="tel:+918799600155" className="flex-1">
+              <Button variant="primary" className="w-full flex justify-center text-[12px]">
+                <Phone size={14} strokeWidth={2} /> +91 8799600155
+              </Button>
+            </a>
+            <a href="tel:+919510105435" className="flex-1">
+              <Button variant="primary" className="w-full flex justify-center text-[12px]">
+                <Phone size={14} strokeWidth={2} /> +91 9510105435
+              </Button>
+            </a>
+          </div>
+          <a href="mailto:theryan0007@gmail.com" className="w-full">
+            <Button variant="secondary" className="w-full flex justify-center">
+              <Mail size={14} strokeWidth={2} /> Send Email Enquiry
             </Button>
           </a>
         </div>
