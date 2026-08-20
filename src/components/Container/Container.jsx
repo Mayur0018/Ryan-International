@@ -3,7 +3,7 @@ import React from 'react';
 const Container = ({ children, className = '' }) => {
   return (
     <div
-      className={`max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 ${className}`}
+      className={`max-w-[1440px] mx-auto px-3 sm:px-5 md:px-6 lg:px-8 ${className}`}
     >
       {children}
     </div>

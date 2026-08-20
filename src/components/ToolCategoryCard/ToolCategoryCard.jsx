@@ -47,7 +47,7 @@ const ToolCategoryCard = ({
 
   /* ---------- render ---------- */
   return (
-    <div id={id} className="grid grid-cols-1 lg:grid-cols-2 gap-8 xl:gap-16 items-center py-2">
+    <div id={id} className="grid grid-cols-1 lg:grid-cols-2 gap-5 xl:gap-8 items-center py-2">
 
       {/* ── Left / Right: Gallery ── */}
       <div className={`flex flex-col gap-3 w-full ${flip ? 'lg:order-2' : ''}`}>
@@ -58,13 +58,13 @@ const ToolCategoryCard = ({
             border border-white/10 bg-[#0B1F33]
             shadow-[0_14px_36px_rgba(0,0,0,0.24)]
             flex items-center justify-center"
-          style={{ height: 'clamp(220px, 34vw, 300px)' }}
+          style={{ height: 'clamp(280px, 36vw, 380px)' }}
         >
           <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.04),transparent_42%,rgba(0,0,0,0.14))] pointer-events-none" />
           <img
             src={allImages[selected]}
             alt={`${badgeLabel} view ${selected + 1}`}
-            className="relative z-[1] max-w-full max-h-full object-contain p-5"
+            className="relative z-[1] w-full h-full object-contain p-1"
             style={{
               opacity: visible ? 1 : 0,
               transition: 'opacity 0.18s ease',

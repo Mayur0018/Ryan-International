@@ -7,10 +7,10 @@ import ToolCategoryCard from '../components/ToolCategoryCard/ToolCategoryCard';
 import blade1 from '../assets/Cutter Blade/blade-1.png';
 import blade2 from '../assets/Cutter Blade/blade-2.png';
 import blade3 from '../assets/Cutter Blade/blade-3.png';
-import blade4 from '../assets/Cutter Blade/blade-4.jpeg';
-import blade5 from '../assets/Cutter Blade/blade-5.jpeg';
+import blade4 from '../assets/Cutter Blade/blade-4.png';
+import blade5 from '../assets/Cutter Blade/blade-5.png';
 import polishingPadImg from '../assets/Cutter Blade/POLISHING PAD.jpeg';
-import corebitSegment1 from '../assets/Drilling Tools/Corebit segment/corebit-segment-1.jpeg';
+import corebitSegment1 from '../assets/Drilling Tools/Corebit segment/corebit-segment-1.png';
 import coredrillImg from '../assets/Drilling Tools/Corebit/corebit-1.png';
 
 const CuttingTools = () => {
