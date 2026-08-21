@@ -69,24 +69,20 @@ const Services = () => {
             At RYAN INTERNATIONAL, we believe successful international trade depends on reliability, transparency, communication, and timely execution.
           </p>
         </div>
-      </Container>
-
-      {/* Import to Doorstep Banner - FULL WIDTH */}
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.1 }}
-        transition={{ duration: 0.7 }}
-        className="w-full overflow-hidden mb-24 shadow-[0_10px_40px_rgba(4,32,59,0.15)]"
-      >
-        <img
-          src={bannerImg}
-          alt="Import to Doorstep - We handle it all, you receive with ease"
-          className="w-full h-auto object-cover"
-        />
-      </motion.div>
-
-      <Container className="relative z-10">
+        {/* Import to Doorstep Banner */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.1 }}
+          transition={{ duration: 0.7 }}
+          className="w-full overflow-hidden mb-24 shadow-[0_10px_40px_rgba(4,32,59,0.15)]"
+        >
+          <img
+            src={bannerImg}
+            alt="Import to Doorstep - We handle it all, you receive with ease"
+            className="w-full h-auto object-cover"
+          />
+        </motion.div>
         {/* Services Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-24">
           {services.map((service, index) => (

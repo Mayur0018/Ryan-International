@@ -6,40 +6,32 @@ import ToolCategoryCard from '../components/ToolCategoryCard/ToolCategoryCard';
 
 import corebit1 from '../assets/Drilling Tools/Corebit/corebit-1.jpeg';
 import corebit2 from '../assets/Drilling Tools/Corebit/corebit-2.jpeg';
-import corebit3 from '../assets/Drilling Tools/Corebit/corebit-3.png';
-import blade1 from '../assets/Cutter Blade/blade-1.png';
+import corebit3 from '../assets/Drilling Tools/Corebit/corebit-3.jpeg';
+import blade1 from '../assets/Cutter Blade/blade-1.jpeg';
 
 const DrillingTools = () => {
   return (
     <div className="bg-[#0B1F33] min-h-screen">
       {/* ── Hero Banner ── */}
-      <div className="relative w-full h-[260px] md:h-[320px] overflow-hidden">
-        <img
-          src={corebit1}
-          alt="Drilling Tools Banner"
-          className="w-full h-full object-cover object-center"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#04203B]/90 via-[#04203B]/70 to-transparent" />
-        <div className="absolute inset-0 flex flex-col justify-center">
-          <Container>
-            <div className="flex items-center gap-2 text-white/60 text-[12px] font-medium mb-4">
-              <Link to="/" className="hover:text-white transition-colors">Home</Link>
-              <span>/</span>
-              <Link to="/#products" className="hover:text-white transition-colors">Products</Link>
-              <span>/</span>
-              <span className="text-white">Drilling Tools</span>
-            </div>
-            <span className="inline-block bg-white/15 backdrop-blur-sm text-white text-[11px] font-bold uppercase tracking-widest px-3 py-1 rounded-full border border-white/30 mb-3">
-              Drilling Tools
-            </span>
-            <h1 className="text-[32px] md:text-[44px] font-bold text-white leading-tight">
-              Drilling Tools
-            </h1>
-            <p className="text-white/75 text-[14px] font-medium mt-2 max-w-md">
-              Industrial-grade corebits built to international standards.
-            </p>
-          </Container>
-        </div>
+      <div className="w-full bg-[#04203B] py-12 md:py-16 border-b border-white/10">
+        <Container>
+          <div className="flex items-center gap-2 text-white/50 text-[11px] font-medium mb-5">
+            <Link to="/" className="hover:text-white transition-colors">Home</Link>
+            <span>/</span>
+            <Link to="/#products" className="hover:text-white transition-colors">Products</Link>
+            <span>/</span>
+            <span className="text-white">Drilling Tools</span>
+          </div>
+          <span className="inline-block bg-[#1E5C96]/25 text-[#38BDF8] text-[10px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-full border border-[#38BDF8]/30 mb-4">
+            Drilling Tools
+          </span>
+          <h1 className="text-[36px] md:text-[48px] font-bold text-white leading-tight">
+            Drilling Tools
+          </h1>
+          <p className="text-white/65 text-[14px] font-medium mt-3 max-w-md leading-relaxed">
+            Industrial-grade corebits built to international standards.
+          </p>
+        </Container>
       </div>
 
       {/* ── Back Button ── */}

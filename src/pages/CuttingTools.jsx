@@ -4,47 +4,38 @@ import { ArrowLeft, Phone, Mail, Globe } from 'lucide-react';
 import Container from '../components/Container/Container';
 import ToolCategoryCard from '../components/ToolCategoryCard/ToolCategoryCard';
 
-import blade1 from '../assets/Cutter Blade/blade-1.png';
-import blade2 from '../assets/Cutter Blade/blade-2.png';
-import blade3 from '../assets/Cutter Blade/blade-3.png';
-import blade4 from '../assets/Cutter Blade/blade-4.png';
-import blade5 from '../assets/Cutter Blade/blade-5.png';
+import blade1 from '../assets/Cutter Blade/blade-1.jpeg';
+import blade2 from '../assets/Cutter Blade/blade-2.jpeg';
+// import blade3 from '../assets/Cutter Blade/blade-3.jpeg';
+import blade4 from '../assets/Cutter Blade/blade-4.jpeg';
+import blade5 from '../assets/Cutter Blade/blade-5.jpeg';
 import polishingPadImg from '../assets/Cutter Blade/POLISHING PAD.jpeg';
-import corebitSegment1 from '../assets/Drilling Tools/Corebit segment/corebit-segment-1.png';
+import corebitSegment1 from '../assets/Drilling Tools/Corebit segment/corebit-segment-1.jpeg';
 import coredrillImg from '../assets/Drilling Tools/Corebit/corebit-1.jpeg';
 
 const CuttingTools = () => {
   return (
     <div className="bg-[#0B1F33] min-h-screen">
       {/* ── Hero Banner ── */}
-      <div className="relative w-full h-[280px] md:h-[360px] overflow-hidden">
-        <img
-          src={blade3}
-          alt="Cutting Tools Banner"
-          className="w-full h-full object-cover object-center"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#04203B]/95 via-[#04203B]/72 to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0B1F33]/45 to-transparent" />
-        <div className="absolute inset-0 flex flex-col justify-center">
-          <Container>
-            <div className="flex items-center gap-2 text-white/60 text-[11px] font-medium mb-5">
-              <Link to="/" className="hover:text-white transition-colors">Home</Link>
-              <span>/</span>
-              <Link to="/#products" className="hover:text-white transition-colors">Products</Link>
-              <span>/</span>
-              <span className="text-white">Cutting Tools</span>
-            </div>
-            <span className="inline-block bg-white/15 backdrop-blur-sm text-white text-[10px] font-bold uppercase tracking-[0.18em] px-3 py-1.5 rounded-full border border-white/30 mb-4">
-              Blades & Tools
-            </span>
-            <h1 className="text-[36px] md:text-[52px] font-bold text-white leading-[1.05] tracking-tight">
-              Cutting Tools
-            </h1>
-            <p className="text-white/75 text-[14px] font-medium mt-3 max-w-lg leading-relaxed">
-              Cutting-edge diamond tools engineered for precision and long lifespan.
-            </p>
-          </Container>
-        </div>
+      <div className="w-full bg-[#04203B] py-12 md:py-16 border-b border-white/10">
+        <Container>
+          <div className="flex items-center gap-2 text-white/50 text-[11px] font-medium mb-5">
+            <Link to="/" className="hover:text-white transition-colors">Home</Link>
+            <span>/</span>
+            <Link to="/#products" className="hover:text-white transition-colors">Products</Link>
+            <span>/</span>
+            <span className="text-white">Cutting Tools</span>
+          </div>
+          <span className="inline-block bg-[#F97316]/20 text-[#F97316] text-[10px] font-bold uppercase tracking-[0.18em] px-3 py-1.5 rounded-full border border-[#F97316]/30 mb-4">
+            Blades & Tools
+          </span>
+          <h1 className="text-[36px] md:text-[48px] font-bold text-white leading-[1.05] tracking-tight">
+            Cutting Tools
+          </h1>
+          <p className="text-white/65 text-[14px] font-medium mt-3 max-w-lg leading-relaxed">
+            Cutting-edge diamond tools engineered for precision and long lifespan.
+          </p>
+        </Container>
       </div>
 
       {/* ── Back Button ── */}
@@ -86,7 +77,7 @@ const CuttingTools = () => {
       {/* ── Main Content ── */}
       <Container>
         <div className="py-12 md:py-16 flex flex-col gap-0">
-          
+
           {/* Polishing Pad */}
           <ToolCategoryCard
             id="polishing-pad"
