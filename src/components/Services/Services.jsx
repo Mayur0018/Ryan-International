@@ -52,7 +52,7 @@ const Services = () => {
   return (
     <section id="services" className="bg-[#F8FAFC] py-20 md:py-28 relative overflow-hidden">
       <Container className="relative z-10">
-        
+
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
           <div className="flex items-center justify-center gap-4 mb-4">
@@ -69,7 +69,24 @@ const Services = () => {
             At RYAN INTERNATIONAL, we believe successful international trade depends on reliability, transparency, communication, and timely execution.
           </p>
         </div>
+      </Container>
 
+      {/* Import to Doorstep Banner - FULL WIDTH */}
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.1 }}
+        transition={{ duration: 0.7 }}
+        className="w-full overflow-hidden mb-24 shadow-[0_10px_40px_rgba(4,32,59,0.15)]"
+      >
+        <img
+          src={bannerImg}
+          alt="Import to Doorstep - We handle it all, you receive with ease"
+          className="w-full h-auto object-cover"
+        />
+      </motion.div>
+
+      <Container className="relative z-10">
         {/* Services Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-24">
           {services.map((service, index) => (
@@ -94,26 +111,13 @@ const Services = () => {
           ))}
         </div>
 
-        {/* Import to Doorstep Banner */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.1 }}
-          transition={{ duration: 0.7 }}
-          className="w-full rounded-[24px] overflow-hidden mb-24 shadow-[0_10px_40px_rgba(4,32,59,0.15)]"
-        >
-          <img 
-            src={bannerImg} 
-            alt="Import to Doorstep - We handle it all, you receive with ease" 
-            className="w-full h-auto object-cover"
-          />
-        </motion.div>
+
 
         {/* Why Choose Us & Approach Layout */}
         <div className="bg-[#04203B] rounded-[24px] overflow-hidden flex flex-col lg:flex-row relative shadow-[0_10px_40px_rgba(4,32,59,0.2)]">
           {/* Subtle Background Pattern */}
           <div className="absolute inset-0 opacity-[0.03] pointer-events-none" style={{ backgroundImage: 'radial-gradient(circle at 2px 2px, white 1px, transparent 0)', backgroundSize: '24px 24px' }}></div>
-          
+
           <div className="lg:w-1/2 p-10 md:p-16 relative z-10">
             <h3 className="text-[#38BDF8] font-bold text-[13px] uppercase tracking-[0.15em] mb-4">Our Approach</h3>
             <h4 className="text-white font-bold text-[28px] md:text-[32px] leading-[1.2] mb-6">
@@ -122,7 +126,7 @@ const Services = () => {
             <p className="text-[#94A3B8] text-[15px] leading-[1.7] mb-8">
               We work closely with clients, suppliers, shipping partners, freight forwarders, and customs-related stakeholders to coordinate each stage of the shipment process. We aim to build long-term business relationships by delivering professional coordination, dependable service, and practical solutions for international trade.
             </p>
-            
+
             <a href="#contact" className="inline-flex items-center gap-2 bg-[#F97316] hover:bg-[#EA580C] text-white font-bold px-8 py-4 rounded-lg transition-colors uppercase tracking-[0.08em] text-[13px]">
               Discuss Your Project
             </a>
