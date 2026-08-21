@@ -4,18 +4,15 @@ import Container from '../Container/Container';
 import { ArrowRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 
-// Cutting Tools images
-import blade1Img from '../../assets/Cutter Blade/blade-1.jpeg';
-
-// Drilling Tools images
-import corebit1Img from '../../assets/Drilling Tools/Corebit/corebit-1.jpeg';
+import home1Img from '../../assets/homeimg/home1.jpeg';
+import home2Img from '../../assets/homeimg/home2.jpeg';
 
 const productsList = [
   {
     id: 1,
     title: 'Drilling Tools',
     subtitle: 'Core Bits, Cutters & More',
-    image: corebit1Img,
+    image: home1Img,
     link: '/products/drilling-tools',
     tag: 'Industrial Grade',
     tagColor: '#1E5C96',
@@ -24,7 +21,7 @@ const productsList = [
     id: 2,
     title: 'Cutting Tools',
     subtitle: 'Blades, Polishing Pads & More',
-    image: blade1Img,
+    image: home2Img,
     link: '/products/cutting-tools',
     tag: 'Premium Quality',
     tagColor: '#F97316',
@@ -60,7 +57,7 @@ const Products = () => {
         </motion.div>
 
         {/* Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-4xl mx-auto">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-2xl mx-auto">
           {productsList.map((product, index) => (
             <motion.div
               key={product.id}
@@ -74,7 +71,7 @@ const Products = () => {
                 className="group flex flex-col bg-white rounded-2xl border border-[rgba(0,0,0,0.06)] shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_12px_40px_rgba(0,0,0,0.12)] hover:-translate-y-1 transition-all duration-300 overflow-hidden"
               >
                 {/* Tag */}
-                <div className="px-6 pt-5 flex items-center justify-between">
+                <div className="px-5 pt-4 flex items-center justify-between">
                   <span
                     className="text-[11px] font-bold uppercase tracking-[0.12em] px-3 py-1 rounded-full"
                     style={{ backgroundColor: `${product.tagColor}15`, color: product.tagColor }}
@@ -90,16 +87,16 @@ const Products = () => {
                 </div>
 
                 {/* Main Image */}
-                <div className="w-full aspect-[4/3] bg-[#F1F5F9] overflow-hidden px-8 pt-4 flex items-center justify-center">
+                <div className="w-full aspect-square bg-[#F1F5F9] overflow-hidden flex items-center justify-center">
                   <img
                     src={product.image}
                     alt={product.title}
-                    className="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                 </div>
 
                 {/* Content */}
-                <div className="px-6 py-5">
+                <div className="px-5 py-4">
                   <div className="w-8 h-1 rounded-full mb-3" style={{ backgroundColor: product.tagColor }} />
                   <h3 className="font-bold text-[#0F172A] text-[20px] mb-1 group-hover:text-[#1E5C96] transition-colors">
                     {product.title}
@@ -110,7 +107,7 @@ const Products = () => {
 
                 {/* Footer */}
                 <div
-                  className="mx-6 mb-6 mt-2 flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.08em] transition-colors duration-300"
+                  className="mx-5 mb-5 mt-1 flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.08em] transition-colors duration-300"
                   style={{ color: product.tagColor }}
                 >
                   View All Products <ArrowRight size={14} strokeWidth={2.5} />
