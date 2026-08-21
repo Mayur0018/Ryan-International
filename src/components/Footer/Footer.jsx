@@ -95,7 +95,7 @@ const Footer = () => {
               </Link>
 
               <p className="text-[#475569] text-[13px] font-medium leading-[1.7] mb-8">
-                <Ifr></Ifr>ndustries with premium quality drilling and
+                Industries with premium quality drilling and
                 cutting tools since 2009.
               </p>
 
