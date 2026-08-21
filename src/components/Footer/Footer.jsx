@@ -207,12 +207,12 @@ const Footer = () => {
                       <MapPin size={14} className="text-[#475569]" />
                     </div>
                     <a
-                      href="https://www.google.com/maps/place/PNTC/@23.0094163,72.5204003,17z"
+                      href="https://www.google.com/maps/search/?api=1&query=D-707,+Titanium+Business+Park,+near+Makarba,+Ahmedabad,+Gujarat+380051"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="hover:text-[#F97316] transition-colors leading-[1.6]"
                     >
-                      C-1009 PNTC, Times of India Press Road,<br />Prahladnagar, Ahmedabad,<br />Gujarat - 380051
+                      D - 707, Titanium Business Park,<br />near Makarba, Ahmedabad,<br />Gujarat - 380051
                     </a>
                   </div>
                 </li>

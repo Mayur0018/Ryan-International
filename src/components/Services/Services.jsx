@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Ship, Globe2, Truck, FileCheck, ClipboardList, ShieldCheck, Clock, Users, Headphones, Anchor } from 'lucide-react';
 import Container from '../Container/Container';
+import bannerImg from '../../assets/ServiceBanner.png';
 
 const services = [
   {
@@ -92,6 +93,21 @@ const Services = () => {
             </motion.div>
           ))}
         </div>
+
+        {/* Import to Doorstep Banner */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.1 }}
+          transition={{ duration: 0.7 }}
+          className="w-full rounded-[24px] overflow-hidden mb-24 shadow-[0_10px_40px_rgba(4,32,59,0.15)]"
+        >
+          <img 
+            src={bannerImg} 
+            alt="Import to Doorstep - We handle it all, you receive with ease" 
+            className="w-full h-auto object-cover"
+          />
+        </motion.div>
 
         {/* Why Choose Us & Approach Layout */}
         <div className="bg-[#04203B] rounded-[24px] overflow-hidden flex flex-col lg:flex-row relative shadow-[0_10px_40px_rgba(4,32,59,0.2)]">

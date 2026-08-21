@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import Container from '../Container/Container';
 import { Phone, Mail, ArrowRight, User, MessageSquare, CheckCircle, Send, Loader2 } from 'lucide-react';
 import { motion } from 'framer-motion';
+import emailjs from '@emailjs/browser';
 
 const CTA = () => {
   const [formData, setFormData] = useState({
@@ -21,23 +22,23 @@ const CTA = () => {
     e.preventDefault();
     setIsSubmitting(true);
 
-    // Using FormSubmit for zero-configuration background emails
-    fetch("https://formsubmit.co/ajax/theryan0007@gmail.com", {
-      method: "POST",
-      headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json'
-      },
-      body: JSON.stringify({
-        name: formData.name,
-        email: formData.email,
-        phone: formData.phone,
-        message: formData.message,
-        _subject: `New Enquiry from ${formData.name}`,
-      })
-    })
-      .then(response => response.json())
-      .then(data => {
+    const templateParams = {
+      name: formData.name,
+      email: formData.email,
+      phone: formData.phone,
+      message: formData.message,
+      title: `New Enquiry from ${formData.name}`,
+      time: new Date().toLocaleString(),
+    };
+
+    // Please replace 'YOUR_TEMPLATE_ID' with your actual EmailJS Template ID
+    emailjs.send(
+      'service_0dpjr7b',
+      'template_uj7inqb',
+      templateParams,
+      'dSOPLogxNodMxv5AJ'
+    )
+      .then((response) => {
         setIsSubmitting(false);
         setIsSubmitted(true);
         setTimeout(() => {
@@ -45,9 +46,9 @@ const CTA = () => {
           setFormData({ name: '', phone: '', email: '', message: '' });
         }, 4000);
       })
-      .catch(error => {
+      .catch((error) => {
         setIsSubmitting(false);
-        console.error('FormSubmit error:', error);
+        console.error('EmailJS error:', error);
         // Fallback if network fails
         const subject = `Enquiry from ${formData.name}`;
         const body = `Name: ${formData.name}%0D%0APhone: ${formData.phone}%0D%0AEmail: ${formData.email}%0D%0A%0D%0AMessage:%0D%0A${formData.message}`;
@@ -141,7 +142,7 @@ const CTA = () => {
                     <CheckCircle size={32} className="text-[#10B981]" strokeWidth={2} />
                   </div>
                   <h3 className="font-bold text-[#0F172A] text-[22px] mb-2">Enquiry Sent!</h3>
-                  <p className="text-[#64748B] text-[14px] font-medium">Your email client should open shortly. We'll get back to you soon.</p>
+                  <p className="text-[#64748B] text-[14px] font-medium">We have received your message and will get back to you shortly.</p>
                 </motion.div>
               ) : (
                 <>
