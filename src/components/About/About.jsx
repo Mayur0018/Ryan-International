@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, Users, Globe, Award, Package } from 'lucide-react';
+import { Users, Globe, Award, Package } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 const stats = [
@@ -42,9 +42,6 @@ const About = () => {
           With a strong focus on coordination, documentation, timely execution, and customer service, we work to simplify the complexities of international trade and provide a smooth end-to-end experience.
         </p>
 
-        <button className="flex items-center gap-3 bg-[#F97316] text-white font-bold text-[13px] uppercase tracking-wider py-4 px-8 rounded-md w-fit hover:bg-[#EA580C] hover:shadow-lg transition-all">
-          Know More About Us <ArrowRight size={16} strokeWidth={2.5} className="text-white" />
-        </button>
       </motion.div>
 
       {/* ——— Right: Stats (Light) ——— */}

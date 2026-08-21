@@ -6,14 +6,9 @@ import { motion } from 'framer-motion';
 
 // Cutting Tools images
 import blade1Img from '../../assets/Cutter Blade/blade-1.jpeg';
-import blade2Img from '../../assets/Cutter Blade/blade-2.jpeg';
-import blade4Img from '../../assets/Cutter Blade/blade-4.jpeg';
-import polishingPadImg from '../../assets/Cutter Blade/POLISHING PAD.jpeg';
 
 // Drilling Tools images
 import corebit1Img from '../../assets/Drilling Tools/Corebit/corebit-1.jpeg';
-import corebit2Img from '../../assets/Drilling Tools/Corebit/corebit-2.jpeg';
-import corebitJpeg1 from '../../assets/Drilling Tools/Corebit/corebit-1.jpeg';
 
 const productsList = [
   {
@@ -21,7 +16,6 @@ const productsList = [
     title: 'Drilling Tools',
     subtitle: 'Core Bits, Cutters & More',
     image: corebit1Img,
-    gallery: [corebit1Img, corebit2Img, corebitJpeg1],
     link: '/products/drilling-tools',
     tag: 'Industrial Grade',
     tagColor: '#1E5C96',
@@ -31,7 +25,6 @@ const productsList = [
     title: 'Cutting Tools',
     subtitle: 'Blades, Polishing Pads & More',
     image: blade1Img,
-    gallery: [blade1Img, blade2Img, blade4Img, polishingPadImg],
     link: '/products/cutting-tools',
     tag: 'Premium Quality',
     tagColor: '#F97316',
@@ -113,22 +106,6 @@ const Products = () => {
                   </h3>
                   <p className="text-[#64748B] text-[13px] font-medium mb-4">{product.subtitle}</p>
 
-                  {/* Thumbnail Gallery */}
-                  <div className="flex gap-2">
-                    {product.gallery.slice(0, 4).map((img, i) => (
-                      <div
-                        key={i}
-                        className="w-12 h-12 rounded-lg bg-[#F8FAFC] border border-[rgba(0,0,0,0.07)] overflow-hidden flex items-center justify-center flex-shrink-0"
-                      >
-                        <img src={img} alt="" className="w-full h-full object-cover" />
-                      </div>
-                    ))}
-                    {product.gallery.length > 4 && (
-                      <div className="w-12 h-12 rounded-lg bg-[#F1F5F9] border border-[rgba(0,0,0,0.07)] flex items-center justify-center flex-shrink-0">
-                        <span className="text-[11px] font-bold text-[#64748B]">+{product.gallery.length - 4}</span>
-                      </div>
-                    )}
-                  </div>
                 </div>
 
                 {/* Footer */}
