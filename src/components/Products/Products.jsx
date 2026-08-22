@@ -78,12 +78,12 @@ const Products = () => {
                   >
                     {product.tag}
                   </span>
-                  <div
+                  {/* <div
                     className="w-8 h-8 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300"
                     style={{ backgroundColor: product.tagColor }}
                   >
                     <ArrowRight size={15} strokeWidth={2.5} className="text-white" />
-                  </div>
+                  </div> */}
                 </div>
 
                 {/* Main Image */}
