@@ -7,6 +7,7 @@ import Services from '../components/Services/Services';
 import Founder from '../components/Founder/Founder';
 import Certificates from '../components/Certificates/Certificates';
 import CTA from '../components/CTA/CTA';
+import Reviews from '../components/Reviews/Reviews';
 
 const Home = () => {
   return (
@@ -18,6 +19,7 @@ const Home = () => {
       <Services />
       <Founder />
       <Certificates />
+      <Reviews />
       <CTA />
     </>
   );

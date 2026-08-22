@@ -1,71 +1,16 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { Phone, Mail, ChevronRight, MapPin } from "lucide-react";
+import { FaFacebookF, FaInstagram, FaLinkedinIn, FaWhatsapp } from "react-icons/fa";
 import Container from "../Container/Container";
 import logoImg from "../../assets/Logo.png";
-
-/* ── Instagram SVG icon ── */
-const InstagramIcon = ({ size = 20 }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-  </svg>
-);
-
-/* ── Custom SVG brand icons ── */
-const LinkedInIcon = ({ size = 20 }) => (
-  <svg
-    width={size}
-    height={size}
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-    <rect x="2" y="9" width="4" height="12" />
-    <circle cx="4" cy="4" r="2" />
-  </svg>
-);
-
-const FacebookIcon = ({ size = 20 }) => (
-  <svg
-    width={size}
-    height={size}
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
-  </svg>
-);
-
-const WhatsAppIcon = ({ size = 20 }) => (
-  <svg
-    width={size}
-    height={size}
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-  </svg>
-);
 
 const Footer = () => {
   const quickLinks = [
     { label: "Home", href: "/" },
     { label: "Services", href: "#services" },
     { label: "About Us", href: "#about" },
+    { label: "Reviews", href: "#reviews" },
     { label: "Contact Us", href: "#contact" },
   ];
 
@@ -75,10 +20,10 @@ const Footer = () => {
   ];
 
   const socials = [
-    { icon: <InstagramIcon size={16} />, href: "https://www.instagram.com/ryan0007_r/", label: "Instagram" },
-    { icon: <LinkedInIcon size={16} />, href: "https://www.linkedin.com/in/hemmali-j-2893b1138", label: "LinkedIn" },
-    { icon: <FacebookIcon size={16} />, href: "https://www.facebook.com/profile.php?id=61585877746223", label: "Facebook" },
-    { icon: <WhatsAppIcon size={16} />, href: "https://wa.me/918799600155", label: "WhatsApp" },
+    { icon: <FaInstagram size={17} />, href: "https://www.instagram.com/ryan0007_r/", label: "Instagram", color: "#E4405F" },
+    { icon: <FaLinkedinIn size={17} />, href: "https://www.linkedin.com/in/hemmali-j-2893b1138", label: "LinkedIn", color: "#0A66C2" },
+    { icon: <FaFacebookF size={17} />, href: "https://www.facebook.com/profile.php?id=61585877746223", label: "Facebook", color: "#1877F2" },
+    { icon: <FaWhatsapp size={17} />, href: "https://wa.me/918799600155", label: "WhatsApp", color: "#25D366" },
   ];
 
   return (
@@ -101,16 +46,17 @@ const Footer = () => {
 
               {/* Social icons */}
               <div className="flex gap-3">
-                {socials.map(({ icon, href, label }) => (
+                {socials.map(({ icon, href, label, color }) => (
                   <a
                     key={label}
                     href={href}
                     aria-label={label}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-9 h-9 bg-[#F8FAFC] border border-[#DCE3EA] rounded flex items-center justify-center text-[#475569] hover:bg-[#F97316] hover:text-white hover:border-[#F97316] transition-all duration-300"
+                    className="group/social flex h-10 w-10 items-center justify-center rounded-full border border-[#DCE3EA] bg-[#F8FAFC] transition-all duration-300 hover:-translate-y-1 hover:border-transparent hover:bg-[#0F172A]"
+                    style={{ color }}
                   >
-                    {icon}
+                    <span className="transition-transform duration-300 group-hover/social:scale-110">{icon}</span>
                   </a>
                 ))}
               </div>

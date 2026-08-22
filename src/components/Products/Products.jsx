@@ -71,7 +71,7 @@ const Products = () => {
                 className="group flex min-w-0 flex-col bg-white rounded-xl sm:rounded-2xl border border-[rgba(0,0,0,0.06)] shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_12px_40px_rgba(0,0,0,0.12)] hover:-translate-y-1 transition-all duration-300 overflow-hidden"
               >
                 {/* Tag */}
-                <div className="px-4 sm:px-5 pt-4 flex items-center justify-between gap-3">
+                <div className="min-h-[66px] px-4 sm:px-5 py-4 flex items-center justify-between gap-3 bg-white border-b border-[#EEF2F6]">
                   <span
                     className="min-w-0 truncate text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.12em] px-3 py-1 rounded-full"
                     style={{ backgroundColor: `${product.tagColor}15`, color: product.tagColor }}
