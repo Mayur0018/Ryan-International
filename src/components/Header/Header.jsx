@@ -7,6 +7,7 @@ import logoImg from "../../assets/Logo.png";
 
 const Header = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isProductsOpen, setIsProductsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
@@ -14,6 +15,29 @@ const Header = () => {
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  useEffect(() => {
+    if (!isMobileMenuOpen) {
+      document.body.style.overflow = "";
+      return undefined;
+    }
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") setIsMobileMenuOpen(false);
+    };
+
+    document.body.style.overflow = "hidden";
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = "";
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isMobileMenuOpen]);
+
+  const closeMobileMenu = () => {
+    setIsMobileMenuOpen(false);
+    setIsProductsOpen(false);
+  };
 
   const navLinks = [
     { name: "HOME", path: "/" },
@@ -101,7 +125,10 @@ const Header = () => {
 
           {/* ── Mobile Hamburger ── */}
           <button
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            onClick={() => {
+              if (isMobileMenuOpen) closeMobileMenu();
+              else setIsMobileMenuOpen(true);
+            }}
             aria-label="Toggle menu"
             className="lg:hidden flex items-center justify-center w-10 h-10 text-[#0F172A] hover:bg-[#F1F5F9] rounded-md transition-colors"
           >
@@ -139,26 +166,39 @@ const Header = () => {
               <nav className="flex flex-col p-4">
                 {navLinks.map((link, index) => (
                   <React.Fragment key={index}>
-                    <a
-                      href={link.path}
-                      className="flex items-center justify-between px-4 py-3 mx-2 my-1 text-[14px] font-bold text-[#0F172A] rounded-md hover:bg-orange-50 hover:text-[#F97316] transition-colors"
-                      onClick={() => setIsMobileMenuOpen(false)}
-                    >
-                      {link.name}
+                    <div className="flex items-center px-2 mx-2 my-1 rounded-md hover:bg-orange-50 group">
+                      <a
+                        href={link.path}
+                        className="flex-1 px-2 py-3 text-[14px] font-bold text-[#0F172A] group-hover:text-[#F97316] transition-colors"
+                        onClick={closeMobileMenu}
+                      >
+                        {link.name}
+                      </a>
                       {link.children ? (
-                        <ChevronDown size={16} className="text-[#5F6B76]" />
+                        <button
+                          type="button"
+                          aria-label={`${isProductsOpen ? "Collapse" : "Expand"} products menu`}
+                          aria-expanded={isProductsOpen}
+                          onClick={() => setIsProductsOpen((isOpen) => !isOpen)}
+                          className="flex items-center justify-center w-10 h-10 text-[#5F6B76] hover:text-[#F97316]"
+                        >
+                          <ChevronDown
+                            size={16}
+                            className={`transition-transform ${isProductsOpen ? "rotate-180" : ""}`}
+                          />
+                        </button>
                       ) : (
-                        <ChevronRight size={16} className="text-[#5B9BD5]" />
+                        <ChevronRight size={16} className="mr-2 text-[#5B9BD5]" />
                       )}
-                    </a>
-                    {link.children && (
+                    </div>
+                    {link.children && isProductsOpen && (
                       <div className="ml-4 pl-4 border-l border-[#DCE3EA] my-1">
                         {link.children.map((child, ci) => (
                           <Link
                             key={ci}
                             to={child.path}
                             className="flex items-center gap-2 px-4 py-2 my-1 text-[13px] font-semibold text-[#475569] rounded-md hover:text-[#F97316] hover:bg-orange-50 transition-colors"
-                            onClick={() => setIsMobileMenuOpen(false)}
+                            onClick={closeMobileMenu}
                           >
                             <span className="w-1.5 h-1.5 rounded-full bg-[#F97316] shrink-0" />
                             {child.name}
@@ -174,6 +214,7 @@ const Header = () => {
                 <a
                   href="tel:+918799600155"
                   className="btn-primary w-full justify-center text-[14px]"
+                  onClick={closeMobileMenu}
                 >
                   <Phone size={16} strokeWidth={2} />
                   +91 8799600155

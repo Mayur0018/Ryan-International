@@ -84,9 +84,9 @@ const Footer = () => {
   return (
     <footer>
       {/* ── Main Footer ── */}
-      <div className="bg-white pt-16 pb-10 border-t border-[#DCE3EA]">
+      <div className="bg-white pt-12 sm:pt-16 pb-8 sm:pb-10 border-t border-[#DCE3EA]">
         <Container>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 mb-10 sm:mb-12">
             {/* Brand block */}
             <div className="sm:col-span-2 lg:col-span-1">
               {/* Logo */}
@@ -193,7 +193,7 @@ const Footer = () => {
                 <li>
                   <a
                     href="mailto:theryan0007@gmail.com"
-                    className="flex items-center gap-3 text-[#475569] text-[13px] font-medium hover:text-[#F97316] transition-colors break-all group"
+                    className="flex min-w-0 items-center gap-3 text-[#475569] text-[13px] font-medium hover:text-[#F97316] transition-colors break-all group"
                   >
                     <div className="w-8 h-8 bg-[#F8FAFC] border border-[#DCE3EA] rounded flex items-center justify-center flex-shrink-0 group-hover:bg-[#F97316] group-hover:border-[#F97316] transition-all duration-300">
                       <Mail size={14} className="text-[#475569] group-hover:text-white transition-colors" />
@@ -210,7 +210,7 @@ const Footer = () => {
                       href="https://www.google.com/maps/search/?api=1&query=D-707,+Titanium+Business+Park,+near+Makarba,+Ahmedabad,+Gujarat+380051"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="hover:text-[#F97316] transition-colors leading-[1.6]"
+                      className="min-w-0 break-words hover:text-[#F97316] transition-colors leading-[1.6]"
                     >
                       D - 707, Titanium Business Park,<br />near Makarba, Ahmedabad,<br />Gujarat - 380051
                     </a>

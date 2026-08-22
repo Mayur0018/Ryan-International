@@ -31,7 +31,7 @@ const productsList = [
 
 const Products = () => {
   return (
-    <section id="products" className="py-16 md:py-24 bg-[#F8FAFC]">
+    <section id="products" className="py-12 sm:py-16 md:py-24 bg-[#F8FAFC]">
       <Container>
         {/* Heading */}
         <motion.div
@@ -39,7 +39,7 @@ const Products = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
-          className="text-center mb-16"
+          className="text-center mb-10 sm:mb-16"
         >
           <div className="flex items-center justify-center gap-4 mb-4">
             <div className="w-12 h-[1px] bg-[#94A3B8]" />
@@ -57,7 +57,7 @@ const Products = () => {
         </motion.div>
 
         {/* Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-2xl mx-auto">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 max-w-2xl mx-auto">
           {productsList.map((product, index) => (
             <motion.div
               key={product.id}
@@ -68,12 +68,12 @@ const Products = () => {
             >
               <Link
                 to={product.link}
-                className="group flex flex-col bg-white rounded-2xl border border-[rgba(0,0,0,0.06)] shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_12px_40px_rgba(0,0,0,0.12)] hover:-translate-y-1 transition-all duration-300 overflow-hidden"
+                className="group flex min-w-0 flex-col bg-white rounded-xl sm:rounded-2xl border border-[rgba(0,0,0,0.06)] shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_12px_40px_rgba(0,0,0,0.12)] hover:-translate-y-1 transition-all duration-300 overflow-hidden"
               >
                 {/* Tag */}
-                <div className="px-5 pt-4 flex items-center justify-between">
+                <div className="px-4 sm:px-5 pt-4 flex items-center justify-between gap-3">
                   <span
-                    className="text-[11px] font-bold uppercase tracking-[0.12em] px-3 py-1 rounded-full"
+                    className="min-w-0 truncate text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.12em] px-3 py-1 rounded-full"
                     style={{ backgroundColor: `${product.tagColor}15`, color: product.tagColor }}
                   >
                     {product.tag}
@@ -87,7 +87,7 @@ const Products = () => {
                 </div>
 
                 {/* Main Image */}
-                <div className="w-full aspect-square bg-[#F1F5F9] overflow-hidden flex items-center justify-center">
+                <div className="w-full aspect-[4/3] sm:aspect-square bg-[#F1F5F9] overflow-hidden flex items-center justify-center">
                   <img
                     src={product.image}
                     alt={product.title}
@@ -96,9 +96,9 @@ const Products = () => {
                 </div>
 
                 {/* Content */}
-                <div className="px-5 py-4">
+                <div className="px-4 sm:px-5 py-4">
                   <div className="w-8 h-1 rounded-full mb-3" style={{ backgroundColor: product.tagColor }} />
-                  <h3 className="font-bold text-[#0F172A] text-[20px] mb-1 group-hover:text-[#1E5C96] transition-colors">
+                  <h3 className="font-bold text-[#0F172A] text-[19px] sm:text-[20px] mb-1 group-hover:text-[#1E5C96] transition-colors">
                     {product.title}
                   </h3>
                   <p className="text-[#64748B] text-[13px] font-medium mb-4">{product.subtitle}</p>
@@ -107,7 +107,7 @@ const Products = () => {
 
                 {/* Footer */}
                 <div
-                  className="mx-5 mb-5 mt-1 flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.08em] transition-colors duration-300"
+                  className="mx-4 sm:mx-5 mb-5 mt-1 flex items-center gap-2 text-[12px] sm:text-[13px] font-bold uppercase tracking-[0.08em] transition-colors duration-300"
                   style={{ color: product.tagColor }}
                 >
                   View All Products <ArrowRight size={14} strokeWidth={2.5} />

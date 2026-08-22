@@ -64,9 +64,9 @@ const CTA = () => {
   const inputBaseClass = "w-full px-4 h-[48px] bg-[#F8FAFC] text-[#0F172A] placeholder:text-[#94A3B8] border border-[rgba(0,0,0,0.08)] focus:outline-none focus:border-[#1E5C96] focus:bg-white focus:shadow-[0_0_0_3px_rgba(30,92,150,0.08)] text-[14px] font-medium transition-all rounded-lg";
 
   return (
-    <section id="contact" className="relative py-16 md:py-24 overflow-hidden bg-white">
+    <section id="contact" className="relative py-12 sm:py-16 md:py-24 overflow-hidden bg-white">
       <Container className="relative z-10">
-        <div className="flex flex-col lg:flex-row items-start gap-12 sm:gap-16 lg:gap-20">
+        <div className="flex min-w-0 flex-col lg:flex-row items-start gap-10 sm:gap-16 lg:gap-20">
 
           {/* ——— Left Text ——— */}
           <motion.div
@@ -125,10 +125,10 @@ const CTA = () => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.7, delay: 0.2, ease: "easeOut" }}
-            className="w-full lg:w-1/2"
+            className="w-full min-w-0 lg:w-1/2"
           >
             <div
-              className="bg-white p-8 sm:p-10 md:p-12 relative rounded-2xl border border-[rgba(0,0,0,0.05)] shadow-[0_8px_30px_rgba(0,0,0,0.06)]"
+              className="relative min-w-0 rounded-2xl border border-[rgba(0,0,0,0.05)] bg-white p-5 sm:p-8 md:p-12 shadow-[0_8px_30px_rgba(0,0,0,0.06)]"
             >
               <div className="absolute top-0 left-0 right-0 h-[4px] bg-[#1E5C96] rounded-t-2xl" />
 
@@ -263,7 +263,7 @@ const CTA = () => {
                 href="http://www.theryaninternational.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block text-center text-[#1E5C96] text-[13px] font-semibold hover:text-[#04203B] transition-colors mt-6"
+                className="block break-all text-center text-[#1E5C96] text-[13px] font-semibold hover:text-[#04203B] transition-colors mt-6"
               >
                 www.theryaninternational.com
               </a>

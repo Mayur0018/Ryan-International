@@ -72,7 +72,7 @@ const ToolCategoryCard = ({
         {/* Main image viewer */}
         <div
             className="relative w-full flex items-center justify-center"
-          style={{ height: 'clamp(280px, 36vw, 380px)' }}
+            style={{ height: 'clamp(220px, 70vw, 380px)' }}
         >
           <img
             src={allImages[selected]}

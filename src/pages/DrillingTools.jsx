@@ -4,10 +4,10 @@ import { ArrowLeft, Phone, Mail, Globe } from 'lucide-react';
 import Container from '../components/Container/Container';
 import ToolCategoryCard from '../components/ToolCategoryCard/ToolCategoryCard';
 
-import corebit1 from '../assets/Drilling Tools/Corebit/corebit-1.jpeg';
-import corebit2 from '../assets/Drilling Tools/Corebit/corebit-2.jpeg';
-import corebit3 from '../assets/Drilling Tools/Corebit/corebit-3.jpeg';
-import blade1 from '../assets/Cutter Blade/blade-1.jpeg';
+import corebit1 from '../assets/Drilling Tools/Corebit/corebit-1.png';
+import corebit2 from '../assets/Drilling Tools/Corebit/corebit-2.png';
+import corebit3 from '../assets/Drilling Tools/Corebit/corebit-3.png';
+import blade1 from '../assets/Cutter Blade/blade-1.png';
 
 const DrillingTools = () => {
   return (
@@ -110,19 +110,19 @@ const DrillingTools = () => {
       {/* ── Contact Strip ── */}
       <div className="bg-[#263746] border-t border-[rgba(255,255,255,0.1)] py-6">
         <Container>
-          <div className="flex flex-wrap items-center gap-6">
+          <div className="flex flex-col items-start gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-6">
             <p className="text-[13px] font-semibold text-white">Get in touch for pricing & custom orders:</p>
-            <div className="flex flex-wrap gap-5">
+            <div className="flex min-w-0 w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:gap-5">
               <a href="tel:+918799600155" className="flex items-center gap-2 text-[12px] text-[#D9E1E8] hover:text-white transition-colors font-medium">
                 <Phone size={13} className="text-[#D9E1E8]" /> +91 8799600155
               </a>
               <a href="tel:+919510105435" className="flex items-center gap-2 text-[12px] text-[#D9E1E8] hover:text-white transition-colors font-medium">
                 <Phone size={13} className="text-[#D9E1E8]" /> +91 9510105435
               </a>
-              <a href="mailto:theryan0007@gmail.com" className="flex items-center gap-2 text-[12px] text-[#D9E1E8] hover:text-white transition-colors font-medium">
+              <a href="mailto:theryan0007@gmail.com" className="flex min-w-0 items-center gap-2 break-all text-[12px] text-[#D9E1E8] hover:text-white transition-colors font-medium">
                 <Mail size={13} className="text-[#D9E1E8]" /> theryan0007@gmail.com
               </a>
-              <a href="http://www.theryaninternational.com" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-[12px] text-[#D9E1E8] hover:text-white transition-colors font-medium">
+              <a href="http://www.theryaninternational.com" target="_blank" rel="noopener noreferrer" className="flex min-w-0 items-center gap-2 break-all text-[12px] text-[#D9E1E8] hover:text-white transition-colors font-medium">
                 <Globe size={13} className="text-[#D9E1E8]" /> theryaninternational.com
               </a>
             </div>
