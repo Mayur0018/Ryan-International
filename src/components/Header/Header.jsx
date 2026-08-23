@@ -299,6 +299,20 @@ const Header = () => {
             </a>
           </div>
 
+          {/* ── Mobile Search ── */}
+          <button
+            type="button"
+            onClick={() => {
+              setIsMobileMenuOpen(true);
+              setIsSearchOpen(true);
+            }}
+            aria-label="Search products"
+            title="Search products"
+            className="ml-auto flex h-10 w-10 shrink-0 items-center justify-center rounded-md text-[#0F172A] transition-colors hover:bg-[#F1F5F9] hover:text-[#F97316] lg:hidden"
+          >
+            <Search size={21} strokeWidth={2} />
+          </button>
+
           {/* ── Mobile Hamburger ── */}
           <button
             onClick={() => {
@@ -306,7 +320,7 @@ const Header = () => {
               else setIsMobileMenuOpen(true);
             }}
             aria-label="Toggle menu"
-            className="ml-auto flex h-10 w-10 shrink-0 items-center justify-center rounded-md text-[#0F172A] transition-colors hover:bg-[#F1F5F9] lg:hidden"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md text-[#0F172A] transition-colors hover:bg-[#F1F5F9] lg:hidden"
           >
             {isMobileMenuOpen ? (
               <X size={24} strokeWidth={2} />
