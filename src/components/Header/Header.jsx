@@ -128,6 +128,7 @@ const Header = () => {
                   key={item.path}
                   to={item.path}
                   onMouseEnter={() => setActiveSearchIndex(index)}
+                  onFocus={() => setActiveSearchIndex(index)}
                   onClick={() => {
                     setIsSearchOpen(false);
                     setSearchQuery("");
@@ -135,7 +136,7 @@ const Header = () => {
                   }}
                   role="option"
                   aria-selected={index === activeSearchIndex}
-                  className={`group flex min-w-0 items-center gap-3 border-l-2 px-3 py-3 transition-colors sm:px-6 ${index === activeSearchIndex ? "border-[#F97316] bg-[#FFF7ED]" : "border-transparent hover:border-[#F97316] hover:bg-[#FFF7ED]"}`}
+                  className={`group flex min-w-0 items-center gap-3 border-l-2 border-transparent px-3 py-3 transition-colors hover:border-[#F97316] hover:bg-[#FFF7ED] focus-visible:border-[#F97316] focus-visible:bg-[#FFF7ED] focus-visible:outline-none sm:px-6 ${index === activeSearchIndex ? "border-[#F97316] bg-[#FFF7ED]" : ""}`}
                 >
                   <span className="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-md bg-white ring-1 ring-[#E5E7EB] transition-transform duration-200 group-hover:scale-105">
                     <SearchResultImage src={item.image} />
