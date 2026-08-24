@@ -162,3 +162,14 @@
   }
 }
 
+@keyframes searchImageShimmer {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+
+.search-image-shimmer {
+  background: linear-gradient(100deg, #f1f5f9 20%, #ffffff 45%, #f1f5f9 70%);
+  background-size: 200% 100%;
+  animation: searchImageShimmer 1.2s ease-in-out infinite;
+}
+

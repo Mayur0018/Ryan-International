@@ -77,6 +77,9 @@ const ToolCategoryCard = ({
           <img
             src={allImages[selected]}
             alt={`${badgeLabel} view ${selected + 1}`}
+            width="1200"
+            height="1200"
+            decoding="async"
             className="relative z-[1] w-full h-full object-contain"
             style={{
               opacity: visible ? 1 : 0,
@@ -136,7 +139,15 @@ const ToolCategoryCard = ({
                   }`}
                 style={{ height: 'clamp(56px, 8vw, 72px)' }}
               >
-                <img src={img} alt={`thumb ${i + 1}`} className="w-full h-full object-contain p-1" />
+                <img
+                  src={img}
+                  alt={`thumb ${i + 1}`}
+                  width="72"
+                  height="72"
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-contain p-1"
+                />
               </button>
             ))}
           </div>

@@ -4,14 +4,14 @@ import { ArrowLeft, Phone, Mail, Globe } from 'lucide-react';
 import Container from '../components/Container/Container';
 import ToolCategoryCard from '../components/ToolCategoryCard/ToolCategoryCard';
 
-import blade1 from '../assets/Cutter Blade/blade-1.png';
-import blade2 from '../assets/Cutter Blade/blade-2.png';
+import blade1 from '../assets/Cutter Blade/blade-1.webp';
+import blade2 from '../assets/Cutter Blade/blade-2.webp';
 // import blade3 from '../assets/Cutter Blade/blade-3.jpeg';
-import blade4 from '../assets/Cutter Blade/blade-4.png';
-import blade5 from '../assets/Cutter Blade/blade-5.png';
-import polishingPadImg from '../assets/Cutter Blade/POLISHING PAD.png';
-import corebitSegment1 from '../assets/Drilling Tools/Corebit segment/corebit-segment-1.png';
-import coredrillImg from '../assets/Drilling Tools/Corebit/corebit-1.png';
+import blade4 from '../assets/Cutter Blade/blade-4.webp';
+import blade5 from '../assets/Cutter Blade/blade-5.webp';
+import polishingPadImg from '../assets/Cutter Blade/POLISHING PAD.webp';
+import corebitSegment1 from '../assets/Drilling Tools/Corebit segment/corebit-segment-1.webp';
+import coredrillImg from '../assets/Drilling Tools/Corebit/corebit-1.webp';
 
 const CuttingTools = () => {
   return (
@@ -191,6 +191,10 @@ Suitable for both professional stone fabricators and surface-restoration applica
                 <img
                   src={coredrillImg}
                   alt="Drilling Tools"
+                  width="90"
+                  height="70"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-contain group-hover:scale-[1.05] transition-transform duration-300"
                 />
               </div>

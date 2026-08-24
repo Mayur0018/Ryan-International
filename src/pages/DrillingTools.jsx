@@ -4,10 +4,10 @@ import { ArrowLeft, Phone, Mail, Globe } from 'lucide-react';
 import Container from '../components/Container/Container';
 import ToolCategoryCard from '../components/ToolCategoryCard/ToolCategoryCard';
 
-import corebit1 from '../assets/Drilling Tools/Corebit/corebit-1.png';
-import corebit2 from '../assets/Drilling Tools/Corebit/corebit-2.png';
-import corebit3 from '../assets/Drilling Tools/Corebit/corebit-3.png';
-import blade1 from '../assets/Cutter Blade/blade-1.png';
+import corebit1 from '../assets/Drilling Tools/Corebit/corebit-1.webp';
+import corebit2 from '../assets/Drilling Tools/Corebit/corebit-2.webp';
+import corebit3 from '../assets/Drilling Tools/Corebit/corebit-3.webp';
+import blade1 from '../assets/Cutter Blade/blade-1.webp';
 
 const DrillingTools = () => {
   return (
@@ -143,6 +143,10 @@ const DrillingTools = () => {
                 <img
                   src={blade1}
                   alt="Cutting Tools"
+                  width="90"
+                  height="70"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-contain group-hover:scale-[1.05] transition-transform duration-300"
                 />
               </div>

@@ -4,12 +4,33 @@ import { Menu, X, Phone, ChevronRight, ChevronDown, Search, ArrowUpRight } from 
 import Container from "../Container/Container";
 import { motion, AnimatePresence } from "framer-motion";
 import logoImg from "../../assets/Logo.png";
-import cuttingToolsImg from "../../assets/Cutter Blade/blade-1.png";
-import polishingPadImg from "../../assets/Cutter Blade/POLISHING PAD.png";
-import corebitSegmentImg from "../../assets/Drilling Tools/Corebit segment/corebit-segment-1.png";
-import drillingToolsImg from "../../assets/Drilling Tools/Corebit/corebit-1.png";
-import cuttingBladeImg from "../../assets/Cutter Blade/blade-4.png";
-import metalCuttingImg from "../../assets/Cutter Blade/blade-5.png";
+import cuttingToolsImg from "../../assets/Cutter Blade/blade-1.webp";
+import polishingPadImg from "../../assets/Cutter Blade/POLISHING PAD.webp";
+import corebitSegmentImg from "../../assets/Drilling Tools/Corebit segment/corebit-segment-1.webp";
+import drillingToolsImg from "../../assets/Drilling Tools/Corebit/corebit-1.webp";
+import cuttingBladeImg from "../../assets/Cutter Blade/blade-4.webp";
+import metalCuttingImg from "../../assets/Cutter Blade/blade-5.webp";
+
+const SearchResultImage = ({ src }) => {
+  const [isLoaded, setIsLoaded] = useState(false);
+
+  return (
+    <>
+      {!isLoaded && <span aria-hidden="true" className="absolute inset-0 search-image-shimmer" />}
+      <img
+        src={src}
+        alt=""
+        width="48"
+        height="48"
+        loading="lazy"
+        decoding="async"
+        onLoad={() => setIsLoaded(true)}
+        onError={() => setIsLoaded(true)}
+        className={`h-full w-full object-contain p-1 transition-opacity duration-300 ${isLoaded ? "opacity-100" : "opacity-0"}`}
+      />
+    </>
+  );
+};
 
 const Header = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -116,8 +137,8 @@ const Header = () => {
                   aria-selected={index === activeSearchIndex}
                   className={`group flex min-w-0 items-center gap-3 border-l-2 px-3 py-3 transition-colors sm:px-6 ${index === activeSearchIndex ? "border-[#F97316] bg-[#FFF7ED]" : "border-transparent hover:border-[#F97316] hover:bg-[#FFF7ED]"}`}
                 >
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-md bg-white ring-1 ring-[#E5E7EB] transition-transform duration-200 group-hover:scale-105">
-                    <img src={item.image} alt="" className="h-full w-full object-contain p-1" />
+                  <span className="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-md bg-white ring-1 ring-[#E5E7EB] transition-transform duration-200 group-hover:scale-105">
+                    <SearchResultImage src={item.image} />
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-[13px] font-bold text-[#0F172A] transition-colors group-hover:text-[#C2410C]">{item.title}</span>
