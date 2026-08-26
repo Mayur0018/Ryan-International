@@ -53,10 +53,10 @@ const Footer = () => {
                     aria-label={label}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group/social flex h-10 w-10 items-center justify-center rounded-full border border-[#DCE3EA] bg-[#F8FAFC] transition-all duration-300 hover:-translate-y-1 hover:border-transparent hover:bg-[#0F172A]"
-                    style={{ color }}
+                    className="group/social flex h-10 w-10 items-center justify-center rounded-full border-2 shadow-[0_4px_12px_rgba(15,23,42,0.08)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_18px_rgba(15,23,42,0.14)]"
+                    style={{ color, backgroundColor: `${color}15`, borderColor: `${color}55` }}
                   >
-                    <span className="transition-transform duration-300 group-hover/social:scale-110">{icon}</span>
+                    <span className="transition-transform duration-300 group-hover/social:scale-110">{React.cloneElement(icon, { size: 17 })}</span>
                   </a>
                 ))}
               </div>
