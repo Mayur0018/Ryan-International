@@ -61,8 +61,8 @@ const Hero = () => {
   return (
     <section className="w-full bg-[#F8FAFC]">
 
-      {/* ── Desktop Layout (lg and up) ── */}
-      <div className="hidden lg:block relative w-full">
+      {/* ── Desktop Layout (xl and up) ── */}
+      <div className="hidden xl:block relative w-full">
         <img
           src={heroBannerBg}
           alt="Ryan International - Industrial Tools"
@@ -77,8 +77,8 @@ const Hero = () => {
         </div>
       </div>
 
-      {/* ── Mobile & Tablet Layout (below lg) ── */}
-      <div className="flex flex-col lg:hidden w-full pt-10 overflow-hidden">
+      {/* ── Mobile & Tablet Layout (below xl) ── */}
+      <div className="flex flex-col xl:hidden w-full pt-10 overflow-hidden">
         <Container>
           <HeroText />
         </Container>
