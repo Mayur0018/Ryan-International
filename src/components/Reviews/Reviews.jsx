@@ -21,14 +21,6 @@ const starterReviews = [
     status: 'approved',
   },
   {
-    id: 'demo-jay-khodiyar-sales-service',
-    name: 'Jay Khodiyaar Sales and Service',
-    companyOrRole: 'Valued Buyer & Client',
-    review: 'RYAN INTERNATIONAL provides high-quality, durable cutters with excellent performance and professional service. We highly recommend them.',
-    rating: 5,
-    status: 'approved',
-  },
-  {
     id: 'demo-oasis-concrete-solutions',
     name: 'Oasis Concrete Solutions',
     companyOrRole: 'Valued Buyer & Client',
@@ -39,6 +31,7 @@ const starterReviews = [
 ];
 
 const storageKey = 'customer_reviews';
+const starterReviewIds = new Set(starterReviews.map((review) => review.id));
 
 const normalizeReview = (review, index) => {
   if (!review || typeof review !== 'object') return null;
@@ -84,7 +77,9 @@ const getStoredReviews = () => {
       return starterReviews;
     }
 
-    const validReviews = parsedReviews.map(normalizeReview).filter(Boolean);
+    const validReviews = parsedReviews
+      .map(normalizeReview)
+      .filter((review) => review && review.status === 'approved' && starterReviewIds.has(review.id));
     if (validReviews.length > 0) {
       window.localStorage.setItem(storageKey, JSON.stringify(validReviews));
       return validReviews;

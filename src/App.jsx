@@ -60,42 +60,14 @@ const FloatingScrollToTop = () => {
 
 // Floating WhatsApp button — always visible on every page
 const FloatingWhatsApp = () => {
-  const [isTooltipVisible, setIsTooltipVisible] = useState(false);
-
-  useEffect(() => {
-    // Show tooltip after 3 seconds
-    const timer = setTimeout(() => setIsTooltipVisible(true), 3000);
-    // Hide tooltip after 8 seconds
-    const hideTimer = setTimeout(() => setIsTooltipVisible(false), 8000);
-    return () => { clearTimeout(timer); clearTimeout(hideTimer); };
-  }, []);
-
   return (
     <div className="fixed bottom-6 left-6 md:bottom-8 md:left-8 z-[90] flex items-end gap-3">
-      {/* Tooltip */}
-      <AnimatePresence>
-        {isTooltipVisible && (
-          <motion.div
-            initial={{ opacity: 0, x: -10, scale: 0.9 }}
-            animate={{ opacity: 1, x: 0, scale: 1 }}
-            exit={{ opacity: 0, x: -10, scale: 0.9 }}
-            transition={{ duration: 0.3 }}
-            className="bg-white rounded-lg shadow-[0_4px_20px_rgba(0,0,0,0.12)] px-4 py-2.5 mb-1 max-w-[200px] border border-[rgba(0,0,0,0.06)]"
-          >
-            <p className="text-[12px] font-semibold text-[#0F172A] leading-tight">Need help? Chat with us on WhatsApp!</p>
-            <div className="absolute bottom-3 -left-1.5 w-3 h-3 bg-white border-l border-b border-[rgba(0,0,0,0.06)] rotate-45" />
-          </motion.div>
-        )}
-      </AnimatePresence>
-
       {/* WhatsApp Button */}
       <a
         href="https://wa.me/918799600155?text=Hi%2C%20I%20would%20like%20to%20enquire%20about%20your%20products%2Fservices."
         target="_blank"
         rel="noopener noreferrer"
-        onMouseEnter={() => setIsTooltipVisible(true)}
-        onMouseLeave={() => setIsTooltipVisible(false)}
-        className="relative w-14 h-14 bg-[#25D366] text-white rounded-full shadow-[0_4px_15px_rgba(37,211,102,0.4)] flex items-center justify-center hover:bg-[#1fb855] hover:shadow-[0_8px_25px_rgba(37,211,102,0.5)] hover:-translate-y-1 hover:scale-105 transition-all cursor-pointer"
+        className="relative w-14 h-14 bg-[#25D366] text-white rounded-full shadow-[0_4px_15px_rgba(37,211,102,0.4)] flex items-center justify-center cursor-pointer"
         aria-label="Chat on WhatsApp"
       >
         {/* Pulse ring animation */}
