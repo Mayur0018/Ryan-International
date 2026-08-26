@@ -15,22 +15,64 @@ const CTA = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    const { name, value } = e.target;
+    const filteredValue = name === 'name'
+      ? value.replace(/[^a-zA-Z ]/g, '').replace(/\s{2,}/g, ' ')
+      : name === 'phone'
+        ? value.replace(/\D/g, '').slice(0, 15)
+        : name === 'email'
+          ? value.toLowerCase()
+          : value;
+
+    setFormData({ ...formData, [name]: filteredValue });
+  };
+
+  const handlePhonePaste = (e) => {
+    e.preventDefault();
+    const pastedPhone = e.clipboardData.getData('text').replace(/\D/g, '').slice(0, 15);
+    setFormData((currentFormData) => ({ ...currentFormData, phone: pastedPhone }));
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    const phoneInput = e.currentTarget.elements.phone;
+    const trimmedFormData = {
+      ...formData,
+      name: formData.name.trim(),
+      phone: formData.phone.trim(),
+      email: formData.email.trim().toLowerCase(),
+      message: formData.message.trim(),
+    };
+
+    if (
+      !trimmedFormData.name ||
+      !/^[a-zA-Z]+(?: [a-zA-Z]+)*$/.test(trimmedFormData.name) ||
+      !/^\d{10,15}$/.test(trimmedFormData.phone) ||
+      !/^[a-zA-Z0-9._%+-]+@gmail\.com$/.test(trimmedFormData.email) ||
+      !trimmedFormData.message
+    ) {
+      phoneInput.setCustomValidity(
+        /^\d{10,15}$/.test(trimmedFormData.phone)
+          ? ''
+          : 'Please enter a valid phone number with 10 to 15 digits.'
+      );
+      e.currentTarget.reportValidity();
+      return;
+    }
+
+    phoneInput.setCustomValidity('');
+
     setIsSubmitting(true);
 
     const templateParams = {
-      name: formData.name,
-      email: formData.email,
-      phone: formData.phone,
-      phone_number: formData.phone,
-      phoneNumber: formData.phone,
-      user_phone: formData.phone,
-      message: formData.message,
-      title: `New Enquiry from ${formData.name}`,
+      name: trimmedFormData.name,
+      email: trimmedFormData.email,
+      phone: trimmedFormData.phone,
+      phone_number: trimmedFormData.phone,
+      phoneNumber: trimmedFormData.phone,
+      user_phone: trimmedFormData.phone,
+      message: trimmedFormData.message,
+      title: `New Enquiry from ${trimmedFormData.name}`,
       time: new Date().toLocaleString(),
     };
 
@@ -53,8 +95,8 @@ const CTA = () => {
         setIsSubmitting(false);
         console.error('EmailJS error:', error);
         // Fallback if network fails
-        const subject = `Enquiry from ${formData.name}`;
-        const body = `Name: ${formData.name}%0D%0APhone: ${formData.phone}%0D%0AEmail: ${formData.email}%0D%0A%0D%0AMessage:%0D%0A${formData.message}`;
+        const subject = `Enquiry from ${trimmedFormData.name}`;
+        const body = `Name: ${trimmedFormData.name}%0D%0APhone: ${trimmedFormData.phone}%0D%0AEmail: ${trimmedFormData.email}%0D%0A%0D%0AMessage:%0D%0A${trimmedFormData.message}`;
         window.location.href = `mailto:theryan0007@gmail.com?subject=${encodeURIComponent(subject)}&body=${body}`;
       });
   };
@@ -168,18 +210,26 @@ const CTA = () => {
                           onChange={handleChange}
                           placeholder="Your Name"
                           required
+                          pattern="[A-Za-z]+(?: [A-Za-z]+)*"
+                          title="Please enter a name using letters and single spaces only."
                           className={`${inputBaseClass} !pl-11`}
                         />
                       </div>
                       <div className="flex-1 relative">
                         <Phone size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-[#94A3B8] pointer-events-none" strokeWidth={2} />
                         <input
-                          type="tel"
+                          type="text"
                           name="phone"
                           value={formData.phone}
                           onChange={handleChange}
+                          onPaste={handlePhonePaste}
                           placeholder="Phone Number"
                           required
+                          inputMode="numeric"
+                          minLength={10}
+                          maxLength={15}
+                          pattern="[0-9]{10,15}"
+                          title="Please enter 10 to 15 digits only."
                           className={`${inputBaseClass} !pl-11`}
                         />
                       </div>
@@ -195,6 +245,8 @@ const CTA = () => {
                         onChange={handleChange}
                         placeholder="Email Address"
                         required
+                        pattern="[A-Za-z0-9._%+-]+@gmail\.com"
+                        title="Please enter a valid Gmail address ending in @gmail.com."
                         className={`${inputBaseClass} !pl-11`}
                       />
                     </div>
@@ -209,6 +261,8 @@ const CTA = () => {
                         placeholder="Tell us about your requirements..."
                         rows={4}
                         required
+                        pattern="[\s\S]*\S[\s\S]*"
+                        title="Please enter your requirements."
                         className="w-full px-4 pl-11 py-3 bg-[#F8FAFC] text-[#0F172A] placeholder:text-[#94A3B8] border border-[rgba(0,0,0,0.08)] focus:outline-none focus:border-[#1E5C96] focus:bg-white focus:shadow-[0_0_0_3px_rgba(30,92,150,0.08)] text-[14px] font-medium transition-all rounded-lg resize-none"
                       />
                     </div>

@@ -64,7 +64,7 @@ const ToolCategoryCard = ({
 
   /* ---------- render ---------- */
   return (
-    <div id={id} className="grid grid-cols-1 lg:grid-cols-[1.08fr_0.92fr] gap-6 xl:gap-10 items-center py-2">
+    <div id={id} className="scroll-mt-[140px] grid grid-cols-1 lg:grid-cols-[1.08fr_0.92fr] gap-6 xl:gap-10 items-center py-2">
 
       {/* ── Left / Right: Gallery ── */}
       <div className={`flex flex-col gap-3 w-full ${flip ? 'lg:order-2' : ''}`}>

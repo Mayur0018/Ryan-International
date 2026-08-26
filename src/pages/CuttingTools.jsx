@@ -110,7 +110,7 @@ Suitable for both professional stone fabricators and surface-restoration applica
           <div className="h-px bg-[rgba(255,255,255,0.1)] my-8" />
 
           {/* Cutter Blade */}
-          <div id="cutter-blade" className="flex flex-col gap-8">
+          <div id="cutter-blade" className="scroll-mt-[140px] flex flex-col gap-8">
             <ToolCategoryCard
               name="Cutter Blade"
               headline="14 Inch Marble Granite Cutter"

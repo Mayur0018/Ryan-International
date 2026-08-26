@@ -1,6 +1,6 @@
 import React from 'react';
 import Container from '../Container/Container';
-import { ArrowRight, Quote } from 'lucide-react';
+import { Quote } from 'lucide-react';
 import ceoImg from '../../assets/ceo.png';
 import { motion } from 'framer-motion';
 
@@ -88,9 +88,6 @@ const Founder = () => {
               strategies, managing business relationships, and establishing immediate rapport with potential clients.
             </p>
 
-            <button className="flex items-center gap-3 bg-[#F97316] text-white font-bold text-[12px] uppercase tracking-wider py-3.5 px-8 rounded hover:bg-[#EA580C] transition-all">
-              Know More <ArrowRight size={16} strokeWidth={2.5} className="text-white" />
-            </button>
           </motion.div>
 
         </div>
